@@ -1,3 +1,11 @@
+# Copyright (c) 2026 Huawei Technologies Co., Ltd.
+# This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+# CANN Open Software License Agreement Version 2.0 (the "License").
+# Please refer to the License for details. You may not use this file except in compliance with the License.
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+# See LICENSE in the root of the software repository for the full text of the License.
+
 """CANNJudge project packaging. Only editable source files enter submissions."""
 
 import hashlib
@@ -125,11 +133,13 @@ def collect_kernel_files(project_dir, template, problem_id):
     if not required:
         raise ValueError('核函数模板没有可编辑文件，停止提交')
     base = Path(project_dir).resolve()
-    for manifest in (base / MANIFEST, base.parent / MANIFEST):
+    root = locate_root(base, required)
+    manifests = (base / MANIFEST, base.parent / MANIFEST,
+                 root / MANIFEST, root.parent / MANIFEST)
+    for manifest in dict.fromkeys(manifests):
         if manifest.is_file():
             if json.loads(manifest.read_text(encoding='utf-8')).get('problem_id') != problem_id:
                 raise ValueError('工程所属题目与提交目标不同')
-    root = locate_root(base, required)
     for name, item in items.items():
         if not item['editable'] and (root / name).is_file():
             # Newline normalization permits Git/Windows checkouts.

@@ -1,3 +1,11 @@
+# Copyright (c) 2026 Huawei Technologies Co., Ltd.
+# This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+# CANN Open Software License Agreement Version 2.0 (the "License").
+# Please refer to the License for details. You may not use this file except in compliance with the License.
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+# INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+# See LICENSE in the root of the software repository for the full text of the License.
+
 """Offline project transport and authentication protocol regression coverage."""
 import io
 import json
@@ -254,3 +262,33 @@ def test_package_created_during_extraction_is_preserved(tmp_path, monkeypatch):
         extract_package(data.getvalue(), tmp_path)
     assert (tmp_path / 'project.zip').read_bytes() == b'existing package'
     assert list(tmp_path.iterdir()) == [tmp_path / 'project.zip']
+
+
+@pytest.fixture(params=['', 'code/'])
+def downloaded_project(tmp_path, request):
+    package = io.BytesIO()
+    with zipfile.ZipFile(package, 'w') as archive:
+        for item in template()['data']['files']:
+            archive.writestr(request.param + item['path'], item['content'])
+    output = tmp_path / 'download'
+    directory = Path(extract_package(
+        package.getvalue(), output,
+        problem={'_id': 'problem-a', 'code_template': 'npu_kernel_dev'},
+        template=template()))
+    return output, directory
+
+
+@pytest.mark.parametrize('input_level', ['project', 'download'])
+def test_downloaded_project_rejects_a_different_problem(downloaded_project, input_level):
+    output, directory = downloaded_project
+    input_dir = directory if input_level == 'project' else output
+    with pytest.raises(ValueError, match='题目'):
+        collect_kernel_files(input_dir, template(), 'problem-b')
+
+
+@pytest.mark.parametrize('input_level', ['project', 'download'])
+def test_downloaded_project_accepts_its_matching_problem(downloaded_project, input_level):
+    output, directory = downloaded_project
+    input_dir = directory if input_level == 'project' else output
+    assert collect_kernel_files(input_dir, template(), 'problem-a') == [
+        {'path': 'kernel.asc', 'content': '// implement'}]
