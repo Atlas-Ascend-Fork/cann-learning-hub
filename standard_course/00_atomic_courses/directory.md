@@ -288,7 +288,7 @@ tutorials/<层>/<方向>/<课程>/
 | sft_training_pipeline | `02_ai_frameworks/03_training_techniques/`（SFT 部分，支撑 L2-20） | L1-24（大模型微调技术，Wordle 场景实践素材） |
 | rl_training_pipeline | `02_ai_frameworks/03_training_techniques/`（第 1~4 章支撑 L2-20，第 5~8 章支撑 L2-21/22） | L1-28（对齐与 RLHF，GRPO 素材）；L2-18（强化学习进阶，GRPO/PPO 部分） |
 | ascendc_operator_development | `04_ops_programming/01_ascendc/01~09、14/`（章节级拆分迁入对应主题目录：导论→01、编程模型→02、Memory 矢量→03、矩阵→05、融合→06、调试→09、PyTorch 调用→14） | — |
-| ascendc_operator_development_light | `04_ops_programming/01_ascendc/01_quick_start/`（并入快速入门课，作为轻量平行内容） | 02.06 kernel_pytorch_call → L4-14 素材 |
+| ascendc_operator_development_light | `04_ops_programming/01_ascendc/01_quick_start/`（并入快速入门课，作为轻量平行内容） | 07.02 kernel_pytorch_call → L4-14 素材 |
 | conv_operator_development | `04_ops_programming/01_ascendc/05_simd_cube_operator/conv_operator_development/`（Conv 专项子目录） | 同时支撑 L4-05（`05_simd_cube_operator/`） |
 | MC2_fused_operator_development | `03_acceleration_libs/03_communication/04_mc2_fused_operator/` | L4-06/L4-17（Matmul+MTE 通信融合素材） |
 | hccl_development | `03_acceleration_libs/03_communication/01_hccl_usage_guide/`（初级）与 `02_asc_custom_communication_ops/`（中级） | 中级 AICPU_TS/CCU 算子开发 → L4-17 素材 |

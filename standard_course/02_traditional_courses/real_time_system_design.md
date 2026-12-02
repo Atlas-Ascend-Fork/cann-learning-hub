@@ -121,10 +121,10 @@
 | 课次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
 | 1 | Ascend C 快速入门 | **易**：导论篇跟练；**中**：改写示例核函数参数并仿真运行；**难**：跑通编译全流程并解释各阶段产物 | `tutorials/ascendc_operator_development_light/01_basic_overview` |
-| 2 | Memory 矢量算子 | **易**：矢量算子跟练（Add）；**中**：Add 改 Softmax/减法变体；**难**：Add 泛化判题（任意 data_len，尾块掩码） | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 3 | 矩阵与融合算子 | **易**：Matmul basic 跟练；**中**：修改 Tiling 分块对比性能；**难**：Matmul 判题 / Matmul+LeakyRelu 融合 | `tutorials/ascendc_operator_development_light/03_simple_operator_practice` |
-| 4 | 调试调优实战 | **易**：Profile/仿真调优跟练；**中**：解读剖析报告并指出瓶颈；**难**：慢算子诊断并优化达标（附前后数据） | `tutorials/ascendc_operator_development_light/04_debug` |
-| 5 | 框架接入与智能开发 | **易**：单算子调用跟练；**中**：自定义算子注册调用；**难**：CANN Bot 生成-校验-优化闭环一道判题 | `tutorials/ascendc_operator_development_light/02_AscendC_basic`、`tutorials/CANNBot` |
+| 2 | Memory 矢量算子 | **易**：矢量算子跟练（Add）；**中**：Add 改 Softmax/减法变体；**难**：Add 泛化判题（任意 data_len，尾块掩码） | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 3 | 矩阵与融合算子 | **易**：Matmul basic 跟练；**中**：修改 Tiling 分块对比性能；**难**：Matmul 判题 / Matmul+LeakyRelu 融合 | `tutorials/ascendc_operator_development_light/03_simd_cube_operator`、`tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
+| 4 | 调试调优实战 | **易**：Profile/仿真调优跟练；**中**：解读剖析报告并指出瓶颈；**难**：慢算子诊断并优化达标（附前后数据） | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
+| 5 | 框架接入与智能开发 | **易**：单算子调用跟练；**中**：自定义算子注册调用；**难**：CANN Bot 生成-校验-优化闭环一道判题 | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`、`tutorials/CANNBot` |
 | 6 | —（纯理论课） | — | — |
 
 > **方案二（950 主线）实践安排**：第 2/5/6 次课内含 1 课时实践，主题与方案一对应课次相同（Reg 矢量算子 / 调试调优实战 / 框架接入与智能开发），实践路径同上复用；第 1/3/4 次课为**课后实践**（编程模型跟练 / 矩阵与融合算子 / SIMT 与混合编程），950 专属 Notebook 路径待补充，可先复用上表对应章节并以仿真运行验证。

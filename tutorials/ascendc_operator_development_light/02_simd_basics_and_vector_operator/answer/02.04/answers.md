@@ -1,4 +1,6 @@
-# 2.5 静态 Tensor 课后实践参考答案
+# 02.04 自主分配内存与同步管理：课后实践参考答案
+
+课程：[02.04 自主分配内存与同步管理](../../02.04_manual_memory_allocation_and_sync_management.ipynb) · [第2章说明](../../README.md)
 
 完整实现见 [sub_static.asc](./sub_static.asc)。该源码与课堂 Add 使用相同的单 buffer 切分和显式同步，计算指令改为 `AscendC::Sub`，Host 侧用 `x - y` 计算 Golden。
 
@@ -18,4 +20,4 @@ cmake --build build/02.04_answer -j2
 [PASS] Sub blocks=8 tiles/core=8 elements=16384 max_error=0
 ```
 
-`sub_static.asc` 包含完整的 Device 与 Host 代码，CMake 配置来自 `src/02.04`。
+`sub_static.asc` 包含完整的 Device 与 Host 代码，CMake 配置来自本章的 [src/02.04](../../src/02.04)。

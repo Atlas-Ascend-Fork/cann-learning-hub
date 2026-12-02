@@ -154,12 +154,12 @@
 | 第 4 讲 | 推理优化实践 | Profiling 采集 + 量化 / 融合 / 图模式等优化手段验证 | `tutorials/llm_inference/qwen3_1.7B` |
 | 第 5~6 讲 | 大模型推理综合实践 | 基线推理 → 量化 / 优化手段验证 → 判题（D3 下午 4h 纯实践） | `tutorials/llm_inference/qwen3_1.7B` |
 | 第 7 讲 | Ascend C 快速入门 | Add 算子跟练跑通 | `tutorials/ascendc_operator_development_light/01_basic_overview` |
-| 第 8 讲 | 编程模型上机 | 向量加法算子完整实现 | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 9~10 讲 | 矢量算子编程 | Softmax 跟练 → 独立实现 → 判题（D5 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 11~12 讲 | 矩阵算子编程 | Matmul 跟练 → GEMM 独立实现 → 判题（D6 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/03_simple_operator_practice` |
-| 第 13~14 讲 | 融合算子编程 | Matmul+LeakyReLU 跟练 → 独立实现 → 判题（D7 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/03_simple_operator_practice` |
-| 第 15~16 讲 | 调试调优实战 | 仿真 / 板调 + msprof 性能分析 → 瓶颈定位与优化 | `tutorials/ascendc_operator_development_light/04_debug` |
-| 第 17~18 讲 | PyTorch 接入 | 算子注册与单算子调用 → 端到端验证（D9 下午 3h 纯实践） | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
+| 第 8 讲 | 编程模型上机 | 向量加法算子完整实现 | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 9~10 讲 | 矢量算子编程 | Softmax 跟练 → 独立实现 → 判题（D5 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 11~12 讲 | 矩阵算子编程 | Matmul 跟练 → GEMM 独立实现 → 判题（D6 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
+| 第 13~14 讲 | 融合算子编程 | Matmul+LeakyReLU 跟练 → 独立实现 → 判题（D7 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
+| 第 15~16 讲 | 调试调优实战 | 仿真 / 板调 + msprof 性能分析 → 瓶颈定位与优化 | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
+| 第 17~18 讲 | PyTorch 接入 | 算子注册与单算子调用 → 端到端验证（D9 下午 3h 纯实践） | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call` |
 | 第 19~20 讲 | AclGraph / GE 图接入 | 算子入图 → 图执行端到端验证（D10 下午 3h 纯实践，覆盖 AclGraph 与 GE 两种图模式） | `tutorials/ge_development` |
 | 第 21 讲 | CANNBot 智能开发 | CANNBot 生成 / 调试 / 优化算子 + 更改 skill 优化算子记录 | `tutorials/CANNBot` |
 | 第 22 讲 | 矢量算子极致性能 | Softmax V00～V06 逐版本实现与验证，比较短 / 中 / 长行性能并提交优化报告 | [全版本练习仓](https://gitcode.com/xujiachen8/softmax-demo-dav2201-practise)（补齐 TODO 并运行 `bash test.sh`）；[官方样例](https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/softmax_membase_story) |

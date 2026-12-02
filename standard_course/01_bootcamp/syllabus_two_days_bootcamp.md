@@ -96,8 +96,8 @@
 | 第 1 讲 | NPU 环境初体验 | 跑通 PyTorch NPU HelloWorld + MNIST 单 epoch 训练 | `quick_start/cann_basics/` |
 | 第 2 讲 | 大模型基线推理 | Qwen3-1.7B 部署与基线推理跑通 | `tutorials/llm_inference/qwen3_1.7B` |
 | 第 3 讲 | 推理优化实践 | Profiling 采集 + 量化 / 融合 / 图模式等优化手段验证 | `tutorials/llm_inference/qwen3_1.7B` |
-| 第 4 讲 | 矢量算子开发 | Add 算子跟练 → 变体改造 → 独立实现（支撑推理模型优化场景） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 5 讲 | 算子接入与智能开发 | 自定义算子 PyTorch 注册与调用；CANNBot 生成算子并对比 | `tutorials/ascendc_operator_development_light/02_AscendC_basic`、`tutorials/CANNBot` |
+| 第 4 讲 | 矢量算子开发 | Add 算子跟练 → 变体改造 → 独立实现（支撑推理模型优化场景） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 5 讲 | 算子接入与智能开发 | 自定义算子 PyTorch 注册与调用；CANNBot 生成算子并对比 | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`、`tutorials/CANNBot` |
 | 第 6 讲 | 结业作业冲刺 | `add_rms_norm` 开发、集成与展示（判题由 CANNJudge 承载，见第六章） | — |
 
 > **实践目录说明：** 「实践路径」列为 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub/) 教程仓（本仓库）`quick_start/`、`tutorials/` 下的实际教程目录，进入对应目录即可跟练 Notebook。

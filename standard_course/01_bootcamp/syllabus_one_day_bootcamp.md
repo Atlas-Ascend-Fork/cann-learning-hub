@@ -92,7 +92,7 @@
 | 讲次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
 | 第 1 讲 | NPU 环境初体验 | 跑通 PyTorch NPU HelloWorld，验证环境与算力 | `quick_start/cann_basics/` |
-| 第 2 讲 | Ascend C 矢量算子上机 | Add 算子跟练 → 变体改造 → 过渡独立实现（1h） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_AscendC_basic` |
+| 第 2 讲 | Ascend C 矢量算子上机 | Add 算子跟练 → 变体改造 → 过渡独立实现（1h） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
 | 第 3 讲 | CANNBot 算子生成体验 | 用 CANNBot 生成一个矢量算子，与手写版本对比 | `tutorials/CANNBot` |
 | 第 4 讲 | 结业作业冲刺 | `add_rms_norm` 功能实现与验证（判题由 CANNJudge 承载，见第六章） | — |
 

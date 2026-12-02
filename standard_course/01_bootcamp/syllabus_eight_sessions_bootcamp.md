@@ -104,9 +104,9 @@
 | 第 2 次 | 大模型基线推理 | Qwen3-1.7B 部署与基线推理跑通 | `tutorials/llm_inference/qwen3_1.7B` |
 | 第 3 次 | 推理优化方法演示（理论课内嵌） | 讲师演示 Profiling 采集与瓶颈定位，学员课后可预跑对应 Notebook | `tutorials/llm_inference/qwen3_1.7B` |
 | 第 4 次 | 推理优化实践 | Profiling 采集 + 量化 / 融合 / 图模式等优化手段验证 | `tutorials/llm_inference/qwen3_1.7B` |
-| 第 5 次 | 矢量算子开发演示（理论课内嵌） | 讲师演示 HelloWorld → Add 核函数开发流程，学员课后可预跑 | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 6 次 | 矢量算子开发实践 | Add 算子跟练 → 变体改造 → Softmax 独立实现 | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 7 次 | 算子接入与智能开发 | 自定义算子 PyTorch 注册与调用（Kernel 直调）；CANNBot 生成算子并对比 | `tutorials/ascendc_operator_development_light/02_AscendC_basic`（2.7 PyTorch 框架下 Kernel 直调）、`tutorials/CANNBot` |
+| 第 5 次 | 矢量算子开发演示（理论课内嵌） | 讲师演示 HelloWorld → Add 核函数开发流程，学员课后可预跑 | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 6 次 | 矢量算子开发实践 | Add 算子跟练 → 变体改造 → Softmax 独立实现 | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 7 次 | 算子接入与智能开发 | 自定义算子 PyTorch 注册与调用（Kernel 直调）；CANNBot 生成算子并对比 | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`（07.02 PyTorch 框架下 Kernel 直调）、`tutorials/CANNBot` |
 | 第 8 次 | 结业作业冲刺 | `sigmoid` 等结业算子开发、集成与展示（判题由 CANNJudge 承载，见第六章） | — |
 
 > **实践目录说明：** 「实践路径」列为 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub/) 教程仓（本仓库）`quick_start/`、`tutorials/` 下的实际教程目录，进入对应目录即可跟练 Notebook。

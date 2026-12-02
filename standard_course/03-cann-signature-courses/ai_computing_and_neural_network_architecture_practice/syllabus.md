@@ -141,12 +141,12 @@
 | 讲次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
 | 第 6 讲 | Ascend C 快速入门 | **易**：导论篇跟练；**中**：改写示例核函数参数并仿真运行；**难**：跑通编译全流程并解释各阶段产物 | `tutorials/ascendc_operator_development_light/01_basic_overview` |
-| 第 7 讲 | Memory 矢量编程 | **易**：矢量算子跟练（Add）；**中**：Add 改 Softmax/减法变体；**难**：Add 泛化算子判题（任意 data_len，含尾块掩码处理） | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 8 讲 | 矩阵算子编程 | **易**：Matmul basic 跟练；**中**：修改 Tiling 分块参数对比性能；**难**：Matmul 判题（性能达基线 x%） | `tutorials/ascendc_operator_development_light/03_simple_operator_practice` |
-| 第 9 讲 | 融合算子编程 | **易**：融合算子开发跟练；**中**：手工 AIC/AIV 分离改造；**难**：Matmul+LeakyRelu 融合并实测访存收益 | `tutorials/ascendc_operator_development_light/03_simple_operator_practice` |
-| 第 10 讲 | 调试调优实战 | **易**：Profile/仿真调优跟练；**中**：解读剖析报告并指出瓶颈；**难**：慢算子诊断并优化达标（附前后数据） | `tutorials/ascendc_operator_development_light/04_debug` |
-| 第 11 讲 | PyTorch 单算子调用 | **易**：单算子调用跟练；**中**：自定义算子注册调用；**难**：调用精度/性能双校验报告 | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 12 讲 | 图模式接入 | **易**：入图流程跟练；**中**：自定义算子入图验证；**难**：算子入图（PyTorch-AclGraph-GE）并端到端验证 | `tutorials/ascendc_operator_development_light/02_AscendC_basic` |
+| 第 7 讲 | Memory 矢量编程 | **易**：矢量算子跟练（Add）；**中**：Add 改 Softmax/减法变体；**难**：Add 泛化算子判题（任意 data_len，含尾块掩码处理） | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 8 讲 | 矩阵算子编程 | **易**：Matmul basic 跟练；**中**：修改 Tiling 分块参数对比性能；**难**：Matmul 判题（性能达基线 x%） | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
+| 第 9 讲 | 融合算子编程 | **易**：融合算子开发跟练；**中**：手工 AIC/AIV 分离改造；**难**：Matmul+LeakyRelu 融合并实测访存收益 | `tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
+| 第 10 讲 | 调试调优实战 | **易**：Profile/仿真调优跟练；**中**：解读剖析报告并指出瓶颈；**难**：慢算子诊断并优化达标（附前后数据） | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
+| 第 11 讲 | PyTorch 单算子调用 | **易**：单算子调用跟练；**中**：自定义算子注册调用；**难**：调用精度/性能双校验报告 | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call` |
+| 第 12 讲 | 图模式接入 | **易**：入图流程跟练；**中**：自定义算子入图验证；**难**：算子入图（PyTorch-AclGraph-GE）并端到端验证 | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`、`tutorials/ascendc_operator_development_light/08_operator_graph_integration` |
 | 第 13 讲 | Ascend C算子优化实践 | **易**：MatMul 基线版本跑通并校验；**中**：单变量迭代复现优化路径；**难**：Matmul 判题（性能达基线 x%） | `tutorials/ascendc_operator_development` |
 | 第 14 讲 | CANN Bot 智能开发 | **易**：CANNBot 教程跟练；**中**：Agent 生成算子并人工校验；**难**：生成-校验-优化闭环完成一道判题 | `tutorials/CANNBot` |
 

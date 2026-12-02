@@ -149,9 +149,9 @@
 
 | 讲次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
-| 第 11 讲 | 矢量算子编程 | **易**：`01_basic_overview` 基础算子跟练；**中**：Add 改 ReLU/GELU 变体；**难**：Add/ReLU 泛化算子判题（任意 shape/数据类型） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_AscendC_basic` |
-| 第 12 讲 | 调试调优实战 | **易**：调优章节跟练；**中**：剖析报告解读并指出瓶颈；**难**：慢算子诊断优化达标（附前后对比） | `tutorials/ascendc_operator_development_light/04_debug` |
-| 第 13 讲 | 单算子调用与入图 | **易**：单算子调用/入图跟练；**中**：自定义算子注册调用与入图验证；**难**：矢量算子判题（含 Tiling 与性能要求） | `tutorials/ascendc_operator_development_light/02_AscendC_basic`、`tutorials/ge_development` |
+| 第 11 讲 | 矢量算子编程 | **易**：`01_basic_overview` 基础算子跟练；**中**：Add 改 ReLU/GELU 变体；**难**：Add/ReLU 泛化算子判题（任意 shape/数据类型） | `tutorials/ascendc_operator_development_light/01_basic_overview`、`tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
+| 第 12 讲 | 调试调优实战 | **易**：调优章节跟练；**中**：剖析报告解读并指出瓶颈；**难**：慢算子诊断优化达标（附前后对比） | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
+| 第 13 讲 | 单算子调用与入图 | **易**：单算子调用/入图跟练；**中**：自定义算子注册调用与入图验证；**难**：矢量算子判题（含 Tiling 与性能要求） | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`、`tutorials/ascendc_operator_development_light/08_operator_graph_integration`、`tutorials/ge_development` |
 | 选修 | Ascend C 950 算子编程 | **易**：950 选修章节跟练；**中**：Reg 矢量（950）与 Memory 矢量（A2/A3）同题对比；**难**：融合与 SIMT 混合算子进阶判题 | 待补充（950 专属实践路径建设中） |
 
 ### 5.4 第四部分：结业大作业
@@ -182,7 +182,7 @@
 | 第 11 讲 | 异构计算与 Ascend C 编程模型概念题 | SIMD Hello World & Add 算子快速入门 | `01_simd_cpp_api/00_introduction` | 待补充 |
 | 第 12 讲 | 调试工具链操作题（Profile/仿真） | Profile 使用方法、仿真性能统计方法、SIMD 算子最佳实践 | `01_simd_cpp_api/01_utilities/04_profiling`、`01_simd_cpp_api/01_utilities/08_simulator`、`01_simd_cpp_api/05_best_practices` | 待补充 |
 | 第 13 讲 | 算子注册与入图流程题 | PyTorch 单算子调用实践、Ascend C 算子入图实践 | `01_simd_cpp_api/02_features/00_framework/00_pytorch`、`04_aclgraph`、`03_ge` | 待补充 |
-| 选修 | — | 学有余力者可挑战进阶判题（题号待补充） | learning-hub: `tutorials/ascendc_operator_development_light/02_AscendC_basic`、`tutorials/ascendc_operator_development_light/03_simple_operator_practice` | 待补充 |
+| 选修 | — | 学有余力者可挑战进阶判题（题号待补充） | learning-hub: `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator`、`tutorials/ascendc_operator_development_light/03_simd_cube_operator` | 待补充 |
 
 ### 6.2 结业大作业（三项）
 
