@@ -33,7 +33,7 @@ Ascend AI Core
 - Matrix assembly: represented by `XyceApplicationWrapper`, which builds `b = A*x_true`.
 - Sparse matrix representation: represented by `XyceSparseMatrixAdapter`, using CSR `row_ptr`, `col_idx`, `values`.
 - Linear solve interface: represented by `XyceLinearSolverAdapter::solve(A,b,x)`.
-- Device GMRES backend: reused from the chapter 07 `dis_gmres` runtime.
+- Device GMRES backend: reused from the chapter 09 `dis_gmres` runtime.
 - Matrix and Krylov vectors remain in Device memory for the solve; Host keeps only Hessenberg/Givens scalars.
 
 ## Solver Replacement
