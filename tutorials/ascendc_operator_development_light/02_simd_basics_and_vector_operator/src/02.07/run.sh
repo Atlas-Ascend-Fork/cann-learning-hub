@@ -1,3 +1,5 @@
+set -euo pipefail
+
 rm -rf build
 mkdir -p build && cd build
 cmake -DCMAKE_ASC_ARCHITECTURES=dav-2201 .. && make -j
@@ -11,6 +13,8 @@ python3 ../scripts/gen_data.py --shape 999 999 --case-num 2 --dtype float
 ./demo
 
 # 验证输出结果是否正确，确认算法逻辑正确
-python3 ../scripts/verify_result.py output/output_case0.bin output/golden_case0.bin float
-python3 ../scripts/verify_result.py output/output_case1.bin output/golden_case1.bin float16
-python3 ../scripts/verify_result.py output/output_case2.bin output/golden_case2.bin float
+status=0
+python3 ../scripts/verify_result.py output/output_case0.bin output/golden_case0.bin float || status=1
+python3 ../scripts/verify_result.py output/output_case1.bin output/golden_case1.bin float16 || status=1
+python3 ../scripts/verify_result.py output/output_case2.bin output/golden_case2.bin float || status=1
+exit $status
