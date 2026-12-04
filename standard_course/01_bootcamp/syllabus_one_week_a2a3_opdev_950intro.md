@@ -1,6 +1,6 @@
-# 《启航营（一周 · 两天启航营进阶版）》课程大纲
+# 《CANN 一周进阶课：A2/A3 算子开发与极致性能（含 950 简介）》课程大纲
 
-> 本课程为 **[两天启航营](./syllabus_two_days_bootcamp.md) 的进阶课程**：在两天营完成「生态认知 + 大模型部署推理 + 矢量算子入门 + PyTorch 接入」的基础上，进阶到大模型量化基础与优化、调试调优与矢量 / 矩阵 / 融合算子极致性能，并引入 Ascend 950 SIMD/SIMT 新同构编程，实现从「会写算子」到「写得快、调得优」的跨越。
+> 本课程为 **[两天启航营](./syllabus_two_days_bootcamp.md) 的进阶课程**，以 **A2/A3 算子开发**为主体（调试调优 + 矢量 / 矩阵 / 融合算子极致性能），前接推理高级（量化基础与优化），末尾**简介 Ascend 950**（SIMD/SIMT 新同构编程概述与仿真体验）——实现从「会写算子」到「写得快、调得优」的跨越。
 
 ---
 
@@ -8,12 +8,12 @@
 
 | 项目 | 内容 |
 |------|------|
-| **课程名称** | 启航营（一周 · 两天启航营进阶版）：CANN 算子开发进阶与极致性能 |
+| **课程名称** | CANN 一周进阶课：A2/A3 算子开发与极致性能（含 950 简介） |
 | **课程类型** | 短期进阶集训营（两天启航营进阶课程 / 高校夏令营进阶班 / 竞赛备赛强化） |
 | **学时安排** | **5 天（10 个半天）≈ 30 小时**（理论 10h + 实践 17h，上午理论 / 下午实践与案例；另含结业作业 2~3h） |
 | **授课对象** | 已完成两天启航营（或具备同等基础）的学员 |
 | **先修要求** | 完成两天启航营或具备同等基础（Ascend C 矢量算子开发 + 大模型部署推理）；Python/C/C++ 基础；了解Makefile/GIT操作等 |
-| **配套讲义** | [tutorials/llm_inference](../../tutorials/llm_inference/)（量化讲义 1 份 + Notebook）＋ [a2a3 原子课程](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/)（5 份）＋ [Ascend 950 算子编程概述](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950_ascend_c_operator_programming_overview.pptx)（D5 第 9 讲）＋ [ascend950 原子课程](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950/)（第 10 讲参考） |
+| **配套讲义** | [tutorials/llm_inference](../../tutorials/llm_inference/)（量化讲义 1 份 + Notebook）＋ [a2a3 原子课程](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/)（6 份：调试调优 / Softmax 极致性能 / 矩阵算子编程 / Matmul 极致性能 / 融合算子编程 / Matmul+LeakyReLU 融合极致性能）＋ [Ascend 950 算子编程概述](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950_ascend_c_operator_programming_overview.pptx)（D5 第 9 讲）；第 10 讲无教材 PPT |
 | **实践平台** | cann-learning-hub（教程型跟练 Notebook）＋ CANNJudge（判题型自动评测）＋ 仿真环境 |
 | **结业标准** | 独立完成量化矩阵算子 `quant_matmul` 开发（Qwen3 模型匹配）并通过判题，可选集成到 Qwen3 网络模型、持续优化算子与整网性能 |
 
@@ -84,17 +84,17 @@
 | **D2 上午** | 第 3 讲 | Ascend C A2/A3 调试调优与最佳实践（理论） | 调试工具链（仿真 / 板调）；msprof 性能分析；Roofline；常见瓶颈定位 | 2h, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/06_a2a3_ascend_c_operator_debugging_tuning_and_best_practices.pptx) |
 | **D2 下午** | 第 4 讲 | Ascend C A2/A3 矢量算子 Softmax 如何逐步实现极致性能（理论 + 实践） | Softmax 分块 / 双缓冲 / 访存优化逐步剖析；性能数据采集与对比 | 3h（理论 + 实践）, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/a2a3_softmax_membase_optimization_2h.pptx) |
 | **D3 上午** | 第 5 讲 | Ascend C A2/A3 矩阵算子编程（理论） | Cube 单元与 L0A/L0B/L0C；Matmul 分块 Tiling；NZ 数据布局 | 2h, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/04_a2a3_ascend_c_simd_matrix_operator_programming.pptx) |
-| **D3 下午** | 第 6 讲 | Ascend C A2/A3 矩阵算子 Matmul 如何逐步实现极致性能（实践） | Matmul 分块 / 流水 / 访存优化逐步剖析；性能对比与判题 | 3h 实践, 讲义建设中（待补充） |
+| **D3 下午** | 第 6 讲 | Ascend C A2/A3 矩阵算子 Matmul 如何逐步实现极致性能（实践） | Matmul 分块 / 流水 / 访存优化逐步剖析；性能对比与判题（[Matmul](https://cannjudge.cn/public/cube/matmul)、[QuantBatchMatmulV3PerToken](https://cannjudge.cn/public/cube/quantbatchmatmulv3pertoken)、[Mul](https://cannjudge.cn/public/vector/mul)） | 3h 实践, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/a2a3_matmul_optimization.pptx) |
 | **D4 上午** | 第 7 讲 | Ascend C A2/A3 融合算子编程（理论） | 融合算子模式；AIC/AIV 分离；Cube+Vector 协同 | 2h, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/05_a2a3_ascend_c_simd_fused_operator_programming.pptx) |
 | **D4 下午** | 第 8 讲 | Ascend C A2/A3 融合算子（Matmul+LeakyRelu）案例与优化实践 | Matmul+LeakyReLU 融合案例剖析；访存 / 计算优化实践 | 3h 实践, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/a2a3_matmul_leakyrelu_fusion_optimization.pptx) |
 | **D5 上午** | 第 9 讲 | Ascend C 950 SIMD/SIMT 新同构编程概述 | 950 架构升级；SIMD 与 SIMT 双执行模型；VF 粒度切换 | 2h, [PPT](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950_ascend_c_operator_programming_overview.pptx) |
-| **D5 下午** | 第 10 讲 | Ascend C 950 算子编程实践（基于仿真环境） | Reg 矢量算子编程；SIMT 算子；仿真运行验证 | 3h 实践, 讲义待定（参考 [ascend950](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950/)） |
+| **D5 下午** | 第 10 讲 | Ascend C 950 算子编程实践（基于仿真环境） | Reg 矢量算子编程；SIMT 算子；仿真运行验证 | 实践, 共用上述PPT |
 
 > **关键节点说明：**
 > - 节奏为「上午理论 2h + 下午实践 3h」，实践占比约 60%，与进阶课程「重实践、重极致性能」的定位一致；
 > - **D2 / D3 / D4 下午为极致性能实践**，沿「逐步实现极致性能」主线，从 Softmax → Matmul → 融合算子层层递进，是区别于两天营的核心进阶内容；
-> - **D5 为 Ascend 950 新架构日**，第 9 讲概述讲义已确定（[950 算子编程概述 PPT](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950_ascend_c_operator_programming_overview.pptx)），第 10 讲仿真实践讲义与课后判题资源**待定更新**；
-> - **D3 下午 Matmul 极致性能讲义建设中**，实践以 `04_matmul_basic` + `08_performance_optimization` 跟练 Notebook 与判题承载，进阶可参考 `qwen3_8b/06_custom_matmul`（自定义 Matmul 集成 Qwen3-8B），讲义上线后同步补充。
+> - **D5 为 Ascend 950 新架构日**，第 9 讲概述讲义已确定（[950 算子编程概述 PPT](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950_ascend_c_operator_programming_overview.pptx)），第 10 讲**无教材 PPT**，实践以 CANNLab ＋ [asc-devkit 样例](https://gitcode.com/cann/asc-devkit/tree/master/examples)（含 SIMT Gather、Reg 矢量 Softmax、Matmul 等）承载，课后判题资源待定更新；
+> - **D3 下午 Matmul 极致性能**已挂 [Matmul 极致性能案例 PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/a2a3_matmul_optimization.pptx)（优化路径：基线高阶 API → Cube 多核切分 → 蛇形窗口喂数 → 错位分核 → 低阶 API 流水编排 → L1 四级缓冲 → shape 泛化），实践配合 `tutorials/ascendc_operator_development_light/03_simd_cube_operator` + `06_simd_best_practices` 跟练 Notebook 与判题承载，进阶可参考 `qwen3_8b/06_custom_matmul`（自定义 Matmul 集成 Qwen3-8B）。
 
 ---
 
@@ -106,22 +106,22 @@
 |------|---------|---------|------------------------------|
 | 第 1 讲 | 量化基础认知 | 量化原理（PTQ / QAT）演示 + 量化方法梳理 | `tutorials/llm_inference/qwen3_8b` |
 | 第 2 讲 | 量化优化实践 | Qwen3-8B 量化跟练 + 量化前后精度 / 性能对比 | `tutorials/llm_inference/qwen3_8b`（05_quantization_qwen3_8b） |
-| 第 3 讲 | 调试调优认知 | 仿真 / 板调流程演示 + msprof 采集分析 | `tutorials/ascendc_operator_development/07_Troubleshooting` |
-| 第 4 讲 | Softmax 极致性能 | Softmax 逐步优化 → 性能对比 → 数据报告 | `tutorials/ascendc_operator_development/08_performance_optimization` |
-| 第 5 讲 | 矩阵算子认知 | Matmul 分块 / 布局演示 | `tutorials/ascendc_operator_development/04_matmul_basic` |
-| 第 6 讲 | Matmul 极致性能 | Matmul 逐步优化 → 独立实现 → 判题（进阶：集成 Qwen3-8B） | `tutorials/ascendc_operator_development/04_matmul_basic`、`08_performance_optimization`、`tutorials/llm_inference/qwen3_8b`（06_custom_matmul） |
-| 第 7 讲 | 融合算子认知 | 融合模式演示 + AIC/AIV 分离 | `tutorials/ascendc_operator_development/05_fused_operator_development` |
-| 第 8 讲 | 融合算子优化 | Matmul+LeakyReLU 跟练 → 优化 → 判题 | `tutorials/ascendc_operator_development/05_fused_operator_development`（05.04_cv_fused） |
-| 第 9 讲 | 950 新同构认知 | SIMD/SIMT 双执行模型演示 | 待补充（仿真环境） |
-| 第 10 讲 | 950 算子编程（仿真） | Reg 矢量算子 / SIMT 算子仿真运行验证 | 待补充（仿真环境） |
+| 第 3 讲 | 调试调优认知 | 仿真 / 板调流程演示 + msprof 采集分析 | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
+| 第 4 讲 | Softmax 极致性能 | Softmax 逐步优化 → 性能对比 → 数据报告 |  [SoftmaxRowFP32 判题](https://cannjudge.cn/public/vector/softmaxrowfp32) |
+| 第 5 讲 | 矩阵算子认知 | Matmul 分块 / 布局演示 | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
+| 第 6 讲 | Matmul 极致性能 | Matmul 逐步优化 → 独立实现 → 判题（进阶：集成 Qwen3-8B） | `tutorials/ascendc_operator_development_light/03_simd_cube_operator`、`06_simd_best_practices`（06_custom_matmul）＋ [Matmul 极致性能案例 PPT](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/a2a3_matmul_optimization.pptx) ＋ CANNJudge 判题：[Matmul](https://cannjudge.cn/public/cube/matmul) / [QuantBatchMatmulV3PerToken](https://cannjudge.cn/public/cube/quantbatchmatmulv3pertoken) / [Mul](https://cannjudge.cn/public/vector/mul) |
+| 第 7 讲 | 融合算子认知 | 融合模式演示 + AIC/AIV 分离 | `tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
+| 第 8 讲 | 融合算子优化 | Matmul+LeakyReLU 跟练 → 优化 → 判题 | `tutorials/ascendc_operator_development_light/04_simd_mix_operator`（04.03/04.04_cv_fused） |
+| 第 9 讲 | 950 新同构认知 | SIMD/SIMT 双执行模型演示 | CANNLab ＋ [asc-devkit 样例](https://gitcode.com/cann/asc-devkit/tree/master/examples)（含 SIMT Gather、Reg 矢量 Softmax、Matmul 等） |
+| 第 10 讲 | 950 算子编程（仿真） | Reg 矢量算子 / SIMT 算子仿真运行验证 | CANNLab ＋ [asc-devkit 样例](https://gitcode.com/cann/asc-devkit/tree/master/examples)（含 SIMT Gather、Reg 矢量 Softmax、Matmul 等） |
 
-> **实践目录说明：** 「实践路径」列为 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub/) 教程仓（本仓库）`quick_start/`、`tutorials/` 下的实际教程目录，进入对应目录即可跟练 Notebook；Ascend 950 实践路径待仿真教程补充后同步。
+> **实践目录说明：** 「实践路径」列为 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub/) 教程仓（本仓库）`quick_start/`、`tutorials/` 下的实际教程目录，进入对应目录即可跟练 Notebook；第 9~10 讲（Ascend 950）实践路径为 CANNLab ＋ [asc-devkit 样例](https://gitcode.com/cann/asc-devkit/tree/master/examples)（外部资源，含 SIMT Gather、Reg 矢量 Softmax、Matmul 等）。
 
 ---
 
 ## 六、课后习题与作业（CANNJudge 承载）
 
-> 课后习题用于每讲结束后的即时巩固（在线题库 / 判题），小作业用于实践产出验收（判题型，易=跟练跑通 / 中=变体改造 / 难=独立实现+性能要求）；结业大作业为课程最终产出。**当前各讲课后习题、小作业及结业判题作业的 CANNJudge 题目链接均缺失**，待平台上线后补充。
+> 课后习题用于每讲结束后的即时巩固（在线题库 / 判题），小作业用于实践产出验收（判题型，易=跟练跑通 / 中=变体改造 / 难=独立实现+性能要求）；结业大作业为课程最终产出。**第 4 讲已提供 CANNJudge SoftmaxRowFP32 判题入口，第 5~6 讲已提供 Matmul / QuantBatchMatmulV3PerToken / Mul 判题入口，其余题目链接待补充**。
 
 ### 6.1 每讲课后习题与小作业
 
@@ -131,8 +131,8 @@
 |------|------------------------------|------------------------|-------------|---------------|
 | 第 1~2 讲 | 量化概念题（PTQ / QAT、低比特量化） | Qwen3-8B 量化实践 + 精度 / 性能对比简报 | learning-hub: `tutorials/llm_inference/qwen3_8b` | 待补充 |
 | 第 3 讲 | 调试工具链操作题（仿真 / 板调 / msprof） | Profiling 采集 + 瓶颈定位简报 | `01_simd_cpp_api/01_utilities/04_profiling`、`01_simd_cpp_api/01_utilities/08_simulator` | 待补充 |
-| 第 4 讲 | 矢量算子极致性能 | Softmax 优化前后性能对比 + 优化路径说明 | `01_simd_cpp_api/05_best_practices` | 待补充 |
-| 第 5~6 讲 | Ascend C 矩阵算子开发 | Matmul 算子判题（性能达基线） | `01_simd_cpp_api/00_introduction` | 待补充 |
+| 第 4 讲 | 矢量算子极致性能 | Softmax 优化前后性能对比 + 优化路径说明 | `01_simd_cpp_api/05_best_practices` | [SoftmaxRowFP32](https://cannjudge.cn/public/vector/softmaxrowfp32) |
+| 第 5~6 讲 | Ascend C 矩阵算子开发 | Matmul 算子判题（性能达基线） | `01_simd_cpp_api/00_introduction` | [Matmul](https://cannjudge.cn/public/cube/matmul)、[QuantBatchMatmulV3PerToken](https://cannjudge.cn/public/cube/quantbatchmatmulv3pertoken)、[Mul](https://cannjudge.cn/public/vector/mul) |
 | 第 7~8 讲 | Ascend C 融合算子开发 | Matmul+LeakyReLU 算子判题 | `01_simd_cpp_api/00_introduction/03_fusion_operation/matmul_leakyrelu_basic_api` | 待补充 |
 | 第 9~10 讲 | 950 SIMD/SIMT 编程概念题 | Reg 矢量算子仿真运行验证（仿真环境） | 待补充 | 待补充 |
 

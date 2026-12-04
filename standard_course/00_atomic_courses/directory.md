@@ -237,7 +237,7 @@ tutorials/<层>/<方向>/<课程>/
 **文件级规划样例**（其余课程遵循同样模板）：
 
 <details>
-<summary>样例 1：L4-02 Ascend C SIMD 编程模型（对应现有 ascendc_operator_development/02 章）</summary>
+<summary>样例 1：L4-02 Ascend C SIMD 编程模型（对应现有 ascendc_operator_development_light/02 章）</summary>
 
 ```text
 04_ops_programming/01_ascendc/02_simd_programming_model/

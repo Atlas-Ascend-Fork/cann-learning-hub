@@ -18,7 +18,7 @@
 | # | 专题 | 大纲状态 | 素材参考 |
 |---|------|---------|---------|
 | 1 | **模型部署与优化专题** | **已就绪**——《AI 模型部署与工程实践》（4 次课 × 4h ≈ 16h，理论 : 实践 1:1，面向大模型推理优化与昇腾 NPU 入门） | [ai_model_deployment_and_engineering_practice.md](./ai_model_deployment_and_engineering_practice.md) |
-| 2 | **Ascend C 算子（A2/A3）开发与优化专题** | 大纲待规划 | [01_ascendc/a2a3](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/)（11 份讲义可作素材） |
+| 2 | **Ascend C 算子（A2/A3）开发与优化专题** | [大纲已就绪](./syllabus_a2a3_operator_dev_optimization_1week.md)（5 天培训 + 2 天校园赛：编程模型 → 矢量/矩阵算子 → 调试调优 → 极致性能双案例） | [01_ascendc/a2a3](../00_atomic_courses/04_ops_programming/01_ascendc/a2a3/)（7 份讲义已对应） |
 | 3 | **Ascend C 算子（Ascend 950）开发与优化专题** | 大纲待规划 | [01_ascendc/ascend950](../00_atomic_courses/04_ops_programming/01_ascendc/ascend950/)（12 份讲义可作素材） |
 | 4 | **PyPTO 算子开发与优化专题** | 大纲待规划 | [02_pypto](../00_atomic_courses/04_ops_programming/02_pypto/)（含 PyPTO Pro 11 门） |
 | 5 | **CANNBot DSL 算子开发与优化专题** | 大纲待规划 | CANNBot 智能体平台（cannbot / cannbot-skills 仓） |
@@ -36,10 +36,11 @@
 | **目标学员** | 零基础、时间有限、希望一天体验 NPU 算子开发的工程师 | 有 C/C++ 基础、希望快速了解 NPU 算子开发的工程师 | 有一定编程基础、希望系统掌握 NPU 算子开发与优化的工程师 | 有一定编程基础、希望系统完整掌握 CANN 训推与算子开发全流程的工程师（无需先修其他启航营） |
 | **前置要求** | C/C++ 基础；了解Makefile/GIT操作等 | C/C++ 基础；了解Makefile/GIT操作等 | C/C++ 基础；了解Makefile/GIT操作等 | C/C++ 基础；了解Makefile/GIT操作等 |
 | **结业标准** | 独立完成矢量算子开发，功能跑通 | 独立完成矢量算子开发（Qwen3-1.7B 场景），理解 NPU 编程模型 | 独立完成矢量+矩阵双算子开发，并集成到 PyTorch 框架 | 独立完成 `add_rms_norm` 开发（QWen3-1.7B）、整网集成与性能优化，并完成一项社区任务 |
-| **课程大纲** | [一天营详细大纲](./syllabus_one_day_bootcamp.md) | [两天营详细大纲](./syllabus_two_days_bootcamp.md) | [两周营详细大纲](./syllabus_two_weeks_bootcamp.md) | [四周营详细大纲](./syllabus_four_weeks_bootcamp.md) |
-| **讲义目录** | 共 4 份：[two_days_course/](./two_days_course/) 2 份 + 原子课程 2 份（与两天营共用） | 共 7 份（6 讲）：[two_days_course/](./two_days_course/) 5 份 + 原子课程 2 份 | 共 14 份支撑 18 讲次：[two_weeks_course/](./two_weeks_course/) 5 份 + 原子课程 9 份（AI 基础 1 + a2a3 系列 7 + 950 入图 1） | 共 17 份支撑 28 讲次：[two_weeks_course/](./two_weeks_course/) 5 份 + 原子课程 12 份（AI 基础 1 + a2a3 系列 10 + 950 入图 1）；其余专属讲义建设中 |
+| **课程大纲** | [一天营详细大纲](./syllabus_one_day_bootcamp.md) | [两天营详细大纲](./syllabus_two_days_bootcamp.md) | [两周营详细大纲](./syllabus_two_weeks_bootcamp.md) | [四周营详细大纲](./syllabus_four_weeks_bootcamp.md) | | [**四周 16 次课大纲**](./syllabus_four_weeks_16_sessions.md) | [**A2/A3 算子开发与优化专题**](./syllabus_a2a3_operator_dev_optimization_1week.md) | [**一周进阶课**](./syllabus_one_week_a2a3_opdev_950intro.md) |
+| **讲义目录** | 共 4 份：[two_days_course/](./two_days_course/) 2 份 + 原子课程 2 份（与两天营共用） | 共 7 份（6 讲）：[two_days_course/](./two_days_course/) 5 份 + 原子课程 2 份 | 共 14 份支撑 18 讲次：[two_weeks_course/](./two_weeks_course/) 5 份 + 原子课程 9 份（AI 基础 1 + a2a3 系列 7 + 950 入图 1） | 共 18 份支撑 28 讲次：[two_weeks_course/](./two_weeks_course/) 5 份 + 原子课程 13 份（AI 基础 1 + a2a3 系列 10 + 950 入图 1 + PyPTO 1）；Transformer 架构讲义建设中 |
 
 > 另有周期班形式：[启航营（8 次课）详细大纲](./syllabus_eight_sessions_bootcamp.md)（8 次课 × 2 课时，建议按周排课）。
+> 另有进阶课：[一周进阶课详细大纲](./syllabus_one_week_a2a3_opdev_950intro.md)（两天营进阶：A2/A3 算子开发与极致性能，含 950 简介，5 天 × 上下午各 3h）。
 
 ---
 
@@ -167,8 +168,8 @@
 
 | 资源类型 | 说明 | 获取方式 |
 |---------|------|---------|
-| **课程讲义 PPTX** | 营内专用讲义按时间段英文子目录存放，可复用讲义统一维护在原子课程目录 | 一天营与两天营共用 [two_days_course/](./two_days_course/)；两周营 [two_weeks_course/](./two_weeks_course/)；四周营复用 two_weeks_course/ 与原子课程讲义；Transformer 架构 / PyPTO / 矩阵算子极致性能案例讲义建设中 |
-| **详细课程大纲** | 含每节课程介绍、实践内容与链接、进一步学习参考 | [syllabus_one_day_bootcamp.md](./syllabus_one_day_bootcamp.md) / [syllabus_two_days_bootcamp.md](./syllabus_two_days_bootcamp.md) / [syllabus_two_weeks_bootcamp.md](./syllabus_two_weeks_bootcamp.md) / [syllabus_four_weeks_bootcamp.md](./syllabus_four_weeks_bootcamp.md) |
+| **课程讲义 PPTX** | 营内专用讲义按时间段英文子目录存放，可复用讲义统一维护在原子课程目录 | 一天营与两天营共用 [two_days_course/](./two_days_course/)；两周营 [two_weeks_course/](./two_weeks_course/)；四周营复用 two_weeks_course/ 与原子课程讲义；Transformer 架构讲义建设中 |
+| **详细课程大纲** | 含每节课程介绍、实践内容与链接、进一步学习参考 | [syllabus_one_day_bootcamp.md](./syllabus_one_day_bootcamp.md) / [syllabus_two_days_bootcamp.md](./syllabus_two_days_bootcamp.md) / [syllabus_two_weeks_bootcamp.md](./syllabus_two_weeks_bootcamp.md) / [syllabus_four_weeks_bootcamp.md](./syllabus_four_weeks_bootcamp.md) / [syllabus_four_weeks_16_sessions.md](./syllabus_four_weeks_16_sessions.md) / [syllabus_a2a3_operator_dev_optimization_1week.md](./syllabus_a2a3_operator_dev_optimization_1week.md) / [syllabus_one_week_a2a3_opdev_950intro.md](./syllabus_one_week_a2a3_opdev_950intro.md) |
 | **实践作业平台** | CANNJudge 自动判题系统，提供正确性与性能反馈 | [第 22 讲 SoftmaxRowFP32](https://cannjudge.cn/public/vector/softmaxrowfp32)；其余题目链接待补充 |
 | **跟练 Notebook** | cann-learning-hub 教程型 Notebook，配合每讲实践使用 | <https://gitcode.com/cann/cann-learning-hub/> |
 | **算子样例仓库** | 各领域算子参考实现，用于结业作业参考 | <https://gitcode.com/cann/cann-samples/tree/master/Samples/> |
