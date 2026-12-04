@@ -21,19 +21,21 @@ https://arxiv.org/pdf/2512.24880
 ## Highlights
 
 - 整体部署策略沿用DeepSeek的EP并行方案，针对模型的新结构特征，设计实现NPU亲和的并行策略，支持`Atlas A3`和`950PR/DT`多代际昇腾芯片部署，提供长达1M序列的高性能推理能力。模型推理代码已在本仓开源，同时也适配了主流开源推理框架vLLM和SGLang。模型推理代码：
-https://gitcode.com/cann/cann-recipes-infer/blob/master/models/deepseek-v4/README.md
+https://gitcode.com/cann/cann-recipes-infer/blob/master/models/deepseek_v4/README.md
 
 - 基于Ascend C开源发布HC Pre和HC Post融合算子，高性能计算mHC的前后处理流程。Ascend C Kernel技术文档和代码已开源。Ascend C Kernel技术文档：
-https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek-v4/deepseek_v4_mHC_guide.md
+https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek_v4/deepseek_v4_mHC_guide.md
 代码：
 https://gitcode.com/cann/cann-recipes-infer/blob/master/ops/ascendc/README.md
 
 - 基于PyPTO发布HC Pre和MLAProlog融合算子，提高融合算子的编程易用性，算子前端无需感知芯片的代际差异，后端通过pass IR和PTO-ISA指令进行区分，实现代际兼容。PyPTO Kernel技术文档、PTO-ISA的使用指南和代码已开源。
-PyPTO Kernel技术文档：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek-v4/deepseek_v4_pypto_operator_guide.md
+PyPTO Kernel技术文档：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek_v4/deepseek_v4_pypto_operator_guide.md
 PTO-ISA的使用指南：https://gitcode.com/cann/pto-isa/blob/master/README.md
 
 - 开源社区TileLang同步支持了DeepSeek-V4中的所有新增算子开发，并分别对应Tilelang-Ascend的Expert和Developer开发模式，提供Ascend C基础指令和PTO AS两种对接层次，为各种编程前端语言和编译器提供多层开放接口，在tile-ai开源社区发布，TileLang Kernel技术文档和代码已同步开源。
-TileLang Kernel技术文档：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek-v4/deepseek_v4_tilelang_operator_guide.md代码：https://gitcode.com/cann/cann-recipes- infer/blob/master/ops/tilelang/README.md
+TileLang Kernel技术文档：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek_v4/deepseek_v4_tilelang_operator_guide.md
+
+TileLang Kernel 代码：https://gitcode.com/cann/cann-recipes-infer/blob/master/ops/tilelang/README.md
 
 - 基于NpuGraphEx后端，叠加dynamo编译缓存、静态编译等独有特性，释放昇腾算力，实现极致的图模式加速。
 
@@ -371,7 +373,7 @@ DeepSeek-V4 Pro 8K序列场景Decode单卡吞吐，不同Batch Size和序列长�
 
 > 注：Hybrid FP8-MXFP4指转换后的权重中部分Matmul FP8量化 + MoE模块MXFP4量化；Hybrid MXFP8-MXFP4指转换后的权重中部分Matmul MXFP8量化 + MoE模块MXFP4量化，详情见量化策略。
 
-> 量化策略：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek-v4/deepseek_v4_inference_guide.md#%E9%87%8F%E5%8C%96%E7%AD%96%E7%95%A5
+> 量化策略：https://gitcode.com/cann/cann-recipes-infer/blob/master/docs/models/deepseek_v4/deepseek_v4_inference_guide.md#%E9%87%8F%E5%8C%96%E7%AD%96%E7%95%A5
 
 #### Atlas-A3
 
