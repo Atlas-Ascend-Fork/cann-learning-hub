@@ -48,5 +48,5 @@ Multi-Token Prediction（MTP）机制通过增加MTP Module的方式允许在一
 
 ## 总结
 
-除了上述介绍的关键措施外，在昇腾平台上还采用了一些其他的手段例如融合算子替换、cos&sin优化、kv_cache固定大小等优化LongCat-Flash模型，所有代码都已开源在CANN社区，大家可以访问[[https://gitcode.com/cann/cann-recipes-infer/tree/master/docs/models/longcat-flash/longcat_flash_optimization.md](https://gitcode.com/cann/cann-recipes-infer/tree/master/docs/models/longcat-flash/longcat_flash_optimization.md)]查看完整的优化流程和代码。同时此次方案采用的优化措施中SuperKernel和多流并发控核是CANN新推出的功能特性，大家在使用过程中如果发现了问题或者有优化建议也可以反馈到社区中帮助CANN改进，促进生态的良好循环。
+除了上述介绍的关键措施外，在昇腾平台上还采用了一些其他的手段例如融合算子替换、cos&sin优化、kv_cache固定大小等优化LongCat-Flash模型，所有代码都已开源在CANN社区，大家可以访问[[https://gitcode.com/cann/cann-recipes-infer/tree/master/docs/models/longcat_flash/longcat_flash_optimization.md](https://gitcode.com/cann/cann-recipes-infer/tree/master/docs/models/longcat_flash/longcat_flash_optimization.md)]查看完整的优化流程和代码。同时此次方案采用的优化措施中SuperKernel和多流并发控核是CANN新推出的功能特性，大家在使用过程中如果发现了问题或者有优化建议也可以反馈到社区中帮助CANN改进，促进生态的良好循环。
  LongCat-Flash模型在昇腾平台的开源适配取得了TPOT 10ms的优异性能表现，带来了商业上的实际收益。同时受益于开源，开发者们都可以了解详细的模型适配优化过程，将相关经验运用在其他MoE大模型应用中，为社区提供了优秀的MoE大模型优化实践样例。
