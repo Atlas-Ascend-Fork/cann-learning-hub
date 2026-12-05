@@ -47,6 +47,25 @@
 
 > **注意：** 如在本地环境离线体验，需自行安装配套的 CANN 软件，具体请参考 [CANN 快速安装](https://www.hiascend.com/cann/download)。
 
+## 基础概览与快速入门中的 SIMT 内容
+
+| 课程位置 | 入口 | 内容 |
+| --- | --- | --- |
+| 基础概览 | [SIMT 与 SIMD 介绍](00_basic_overview/00.05_simt_simd_introduction.ipynb) | 并行模型、访存模式、选型与后续课程路线 |
+| 快速入门 | [SIMT Gather 示例](01_quick_start/01.04_simt_discrete_vector.ipynb) | 线程索引、越界保护、离散寻址和核函数启动 |
+
+## 最新方案中的 SIMT 编程与 SIMD与SIMT混合编程课程
+
+本次整理仅覆盖第 6、7、9、10、11 章；纯 SIMD 课程不在本次范围内。每章按“章节导读 → 正文课节 → 全章综合练习”组织。
+
+| 章节 | 入口 | 核心内容 |
+| --- | --- | --- |
+| 第 6 章 SIMT 编程模型 | [章节导读](06_simt_programming_model/06.01_chapter_intro.ipynb) | 线程层次、内存、同步和 API |
+| 第 7 章 SIMT 算子编程 | [章节导读](07_simt_operator/07.01_chapter_intro.ipynb) | Transpose 算子开发与性能基线 |
+| 第 9 章 SIMT 最佳实践 | [章节导读](09_simt_best_practices/09.01_chapter_intro.ipynb) | Transpose 深度优化 |
+| 第 10 章 SIMD与SIMT混合编程 | [章节导读](10_simd_simt_hybrid_programming/10.01_chapter_intro.ipynb) | Kernel/VF、UB 和 MTE 数据通路 |
+| 第 11 章 SIMD与SIMT混合算子实践 | [章节导读](11_simd_simt_hybrid_practice/11.01_chapter_intro.ipynb) | Transpose 与 MaxPool 综合实践 |
+
 ## 第一章：前置知识
 
 | Notebook | 状态 |
@@ -127,7 +146,7 @@
 | [7.3 Tensor API MxFP4 高性能矩阵算子开发](07_advanced_operator_practice/07.03_tensor_api_mxfp4_matmul.ipynb) | 🚧 开发中 |
 | [7.4 静态 Tensor CV 融合算子开发](07_advanced_operator_practice/07.04_static_tensor_cv_fusion.ipynb) | 🚧 开发中 |
 | [7.5 SIMT 编程算子开发高阶教程](07_advanced_operator_practice/07.05_simt_transpose.ipynb) | 🚧 开发中 |
-| [7.6 SIMD 与 SIMT 混合编程算子开发高阶教程](07_advanced_operator_practice/07.06_simd_simt_transpose.ipynb) | 🚧 开发中 |
+| [7.6 SIMD与SIMT混合编程算子开发高阶教程](07_advanced_operator_practice/07.06_simd_simt_transpose.ipynb) | 🚧 开发中 |
 | [7.7 SIMD 章节实践](07_advanced_operator_practice/07.07_simd_practice.ipynb) | 🚧 开发中 |
 | [7.8 SIMT 章节实践](07_advanced_operator_practice/07.08_simt_simd_practice.ipynb) | 🚧 开发中 |
 | [7.9 Tensor API BatchMatmul 实践](07_advanced_operator_practice/07.09_tensor_api_batch_matmul.ipynb) | 🚧 开发中 |
