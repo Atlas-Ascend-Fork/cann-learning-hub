@@ -104,8 +104,8 @@
 
 | 讲次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
-| 第 1 讲 | 量化基础认知 | 量化原理（PTQ / QAT）演示 + 量化方法梳理 | `tutorials/llm_inference/qwen3_8b` |
-| 第 2 讲 | 量化优化实践 | Qwen3-8B 量化跟练 + 量化前后精度 / 性能对比 | `tutorials/llm_inference/qwen3_8b`（05_quantization_qwen3_8b） |
+| 第 1 讲 | 量化基础认知 | 量化原理（PTQ / QAT）演示 + 量化方法梳理 | 纯理论无实践  |
+| 第 2 讲 | 量化优化实践 | Qwen3-8B 量化跟练 + 量化前后精度 / 性能对比 | [环境准备](../../tutorials/llm_inference/qwen3_8b/02_baseline_inference.ipynb)+[量化Qwen3-8B模型](../../tutorials/llm_inference/qwen3_8b/05_quantization_qwen3_8b.ipynb) |
 | 第 3 讲 | 调试调优认知 | 仿真 / 板调流程演示 + msprof 采集分析 | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
 | 第 4 讲 | Softmax 极致性能 | Softmax 逐步优化 → 性能对比 → 数据报告 |  [SoftmaxRowFP32 判题](https://cannjudge.cn/public/vector/softmaxrowfp32) |
 | 第 5 讲 | 矩阵算子认知 | Matmul 分块 / 布局演示 | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
@@ -129,7 +129,7 @@
 
 | 讲次 | 课后习题（CANNJudge 在线题库） | 小作业（CANNJudge 判题） | 作业参考资源 | CANNJudge 链接 |
 |------|------------------------------|------------------------|-------------|---------------|
-| 第 1~2 讲 | 量化概念题（PTQ / QAT、低比特量化） | Qwen3-8B 量化实践 + 精度 / 性能对比简报 | learning-hub: `tutorials/llm_inference/qwen3_8b` | 待补充 |
+| 第 1~2 讲 | 量化概念题（PTQ / QAT、低比特量化） | Qwen3-8B 量化实践 + 精度 / 性能对比简报 | learning-hub: `tutorials/llm_inference/qwen3_8b` | [llm_optimization](https://cannjudge.cn/cann-learning-hub/llm_inference/llm_optimization) |
 | 第 3 讲 | 调试工具链操作题（仿真 / 板调 / msprof） | Profiling 采集 + 瓶颈定位简报 | `01_simd_cpp_api/01_utilities/04_profiling`、`01_simd_cpp_api/01_utilities/08_simulator` | 待补充 |
 | 第 4 讲 | 矢量算子极致性能 | Softmax 优化前后性能对比 + 优化路径说明 | `01_simd_cpp_api/05_best_practices` | [SoftmaxRowFP32](https://cannjudge.cn/public/vector/softmaxrowfp32) |
 | 第 5~6 讲 | Ascend C 矩阵算子开发 | Matmul 算子判题（性能达基线） | `01_simd_cpp_api/00_introduction` | [Matmul](https://cannjudge.cn/public/cube/matmul)、[QuantBatchMatmulV3PerToken](https://cannjudge.cn/public/cube/quantbatchmatmulv3pertoken)、[Mul](https://cannjudge.cn/public/vector/mul) |
