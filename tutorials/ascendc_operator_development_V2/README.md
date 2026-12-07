@@ -66,6 +66,15 @@
 | 第 10 章 SIMD与SIMT混合编程 | [章节导读](10_simd_simt_hybrid_programming/10.01_chapter_intro.ipynb) | Kernel/VF、UB 和 MTE 数据通路 |
 | 第 11 章 SIMD与SIMT混合算子实践 | [章节导读](11_simd_simt_hybrid_practice/11.01_chapter_intro.ipynb) | Transpose 与 MaxPool 综合实践 |
 
+## 最新方案中的 SIMD Cube 算子编程与 SIMD 最佳实践课程
+
+本次整理覆盖第 4、8 章；每章按“章节导读 → 正文课节 → 全章综合练习”组织。
+
+| 章节 | 入口 | 核心内容 |
+| --- | --- | --- |
+| 第 4 章 SIMD Cube（矩阵）算子编程 | [章节导读](04_simd_cube_operator/04.01_chapter_intro.ipynb) | Tensor/Layout/copy/mmad、MatMul 切分与双缓冲、BatchMatmul 综合练习 |
+| 第 8 章 SIMD 最佳实践 | [章节导读](08_simd_best_practices/08.01_chapter_intro.ipynb) | Softmax Double Buffer、MxFP4 MatMul、静态 Tensor CV 多级流水、GELU 综合练习 |
+
 ## 第一章：前置知识
 
 | Notebook | 状态 |

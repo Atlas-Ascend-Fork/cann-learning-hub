@@ -1,0 +1,17 @@
+08.05 全章综合练习（GELU）参考答案：章节回顾与思考题
+编程题参考实现见 answer/08.05_gelu/（gelu.asc、gelu.h、CMakeLists.txt）。
+
+一、章节回顾参考答案
+
+1. Double Buffer 需要两份 UB 缓冲，在单核 UB 总量不变的前提下，每个 VF 可用的数据量减半，因此把单 VF 处理行数从 80 行降到 40 行、循环次数从 1024 增加到 2048 次。Double Buffer 让相邻 VF 的 MTE2 搬入、PIPE_V 计算与 MTE3 搬出并行执行，占用的是更多 UB 空间。
+2. 单次搬运数据长度在 16 KB 以上通常能较好地发挥带宽。整块搬运减少了 MTE 搬运指令数和 Scalar 侧的地址计算、循环控制开销。NOTALLOC_KEEP 用于搬入：不分配 L2 Cache，直接从 GM 读取并保持已有 Cache Line 状态不变；NOTALLOC_CLEAN 用于搬出：不分配 L2 Cache，已有同地址缓存行标记为 Clean，移出时直接丢弃。两者都只适合一次性读写、没有数据复用的场景；若算子会重复访问同一 GM 区域，关闭 L2 Cache 会失去缓存收益，因此不能盲目关闭。
+3. Task Duration 是算子端到端耗时；aiv_vec_time、aiv_mte2_time、aiv_mte3_time 分别是 Vector 核 PIPE_V 计算、MTE2（GM→UB 搬入）、MTE3（UB→GM 搬出）的活跃时间。PIPE_MTE2 占比提升到 96.6% 说明其他流水对 MTE2 的等待减少、MTE2 几乎一直在工作，各流水并行度提高，而不是 MTE2 本身变慢。
+4. 两者都用 mutex 保护「同一块缓冲不能被一方写、另一方同时读」的依赖：生产者 asc_lock 后写入、asc_unlock 释放，消费者 asc_lock 后读取。08.03 只在大包边界同步，是因为每个 slot 保护的是一整个大包；在大包内部每个 K block 都加锁只会增加同步指令（Scalar 开销），并不改变实际的依赖关系。
+5. RegBase 把八级算术链的中间结果留在 RegTensor 中，消除了七次显式 PIPE_V 屏障和中间结果的 UB 往返。C API VF 用 vector_float 寄存器承接中间结果，同样只做一次 asc_loadalign 和一次 asc_storealign，中间不回写 UB，思路一致。
+6. 由 Fixpipe 单元在 copy_l0c_to_gm 搬出 L0C 时随路完成 float 到目标类型的转换，不需要额外的 Vector 核参与，也不增加 Kernel 类型和跨核数据交接的开销。
+
+二、思考题参考要点
+
+1. 每分块 6144 个 float 时，Double Buffer 下 UB 占用从 4 × 48 KB = 192 KB 降到 4 × 24 KB = 96 KB，每核 MTE2 搬入次数从 1024 次增加到 2048 次。24 KB 仍高于 16 KB 的经验阈值，带宽利用率变化不大，但搬运指令数和 Scalar 开销上升，预期收益有限甚至可能略有下降。
+2. 可以让前 N-1 个核各处理完整的分块，最后一个核只处理剩余元素，并在核内对最后一个分块按实际长度缩短 repeat 次数或使用 mask；Host 侧按实际需要的核数启动（或仍按固定核数启动，但保证多余的核不写任何数据）。关键是「核 × 分块」的覆盖既不重叠也不遗漏。
+3. 共同点：中间结果不写回 UB，减少了 UB 读写和同步开销。差异：C API VF 是指针加寄存器变量的 C 接口，需要手动管理 repeat 与 mask；RegBase 是基于 Tensor 的 C++ 接口，由编译器生成寄存器依赖链。两者体现了 Ascend C 多层级 API 中「越底层控制力越强、越上层表达越简洁」的取舍。
