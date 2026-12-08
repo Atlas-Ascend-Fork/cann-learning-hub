@@ -461,11 +461,11 @@ git checkout test -- tutorials/sample_course/01_introduction/
 
 ### 方式二：本地文件迁移（适合不熟悉 Git 命令的开发者）
 
-1. 切到 `test` 分支，把课程目录复制到临时目录。
+1. 切到 `test` 分支，把课程目录复制到临时目录（如 `%TEMP%\sample_course`）。
 2. 切回 `master` 并 `git pull` 更新。
 3. 把临时目录中的课程目录复制回 `tutorials/`，`git status` 确认变更范围后提交推送。
 
-> Windows 环境没有 `cp -r`，用资源管理器复制目录，或改用 `robocopy tutorials\sample_course tutorials\sample_course /E`。
+> Windows 环境没有 `cp -r`，用资源管理器复制目录，或改用 `robocopy %TEMP%\sample_course tutorials\sample_course /E`。
 
 ### 关键提醒
 
