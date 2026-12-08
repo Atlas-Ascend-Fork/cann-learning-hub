@@ -188,28 +188,32 @@ for N in sizes:
     c_cpu = torch.matmul(a_cpu, b_cpu)
     t_cpu = time.time() - t0
 
-    # Step 3: NPU 矩阵乘法计时
+    # Step 3: 搬到 NPU 并 warmup（首次调用含设备初始化 / 编译开销，不计时）
     a_npu = a_cpu.npu()
     b_npu = b_cpu.npu()
-    torch.npu.synchronize()  # 确保数据搬运完成
+    for _ in range(3):
+        _ = torch.matmul(a_npu, b_npu)
+    torch.npu.synchronize()
+
+    # Step 4: NPU 矩阵乘法计时
     t0 = time.time()
     c_npu = torch.matmul(a_npu, b_npu)
     torch.npu.synchronize()  # 等待计算完成
     t_npu = time.time() - t0
 
-    # Step 4: 验证结果一致
+    # Step 5: 验证结果一致
     consistent = torch.allclose(c_cpu, c_npu.cpu(), atol=1e-1)
 
     # 打印结果
     speedup = t_cpu / t_npu
-    print(f"{N:>8} | {t_cpu*1000:>10.2f}ms | {t_npu*1000:>10.2f}ms | {speedup:>7.1f}x | {'✓' if consistent else '✗':>8}")
+    print(f"{N:>8} | {t_cpu*1000:>10.2f}ms | {t_npu*1000:>10.2f}ms | {speedup:>7.2f}x | {'✓' if consistent else '✗':>8}")
 ```
 
 **预期输出**（具体数值因环境而异）：
 ```
-     128 |       0.51ms |       0.23ms |     2.2x |        ✓
-     512 |       1.32ms |       0.21ms |     6.3x |        ✓
-    2048 |     128.16ms |       0.44ms |   289.8x |        ✓
+     128 |       0.51ms |       0.23ms |    2.20x |        ✓
+     512 |       1.32ms |       0.21ms |    6.30x |        ✓
+    2048 |     128.16ms |       0.44ms |  289.80x |        ✓
 ```
 
 ### 知识点详解
@@ -245,9 +249,9 @@ for N in sizes:
 
 CPU 和 NPU 使用不同的数学库（CPU 用 OpenBLAS/MKL，NPU 用 CANN 算子库），浮点运算顺序不同，结果有微小差异。`1e-1` 的绝对容差对于随机矩阵乘法是合理的。
 
-#### 3. NPU 首次执行的编译开销
+#### 3. NPU 首次调用的初始化 / 编译开销
 
-NPU 首次执行某个算子时，CANN 需要编译生成 Kernel 指令（JIT 编译）。这会导致首次计时偏高。如果想测纯计算性能，可以先做一次 warmup：
+NPU 首次执行某个算子时，需要设备初始化、算子加载与编译等一次性开销，可达几十毫秒。如果不做 warmup，这笔开销会全部算进第一个规模（N=128）的耗时里，让小矩阵看起来"NPU 比 CPU 慢"（实测加速比可能低至 0.04x）。所以上面的详细答案在计时前先做了 warmup：
 
 ```python
 # Warmup（不计入计时）

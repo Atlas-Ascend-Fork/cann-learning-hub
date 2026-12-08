@@ -83,6 +83,8 @@ def _check_practice_2(g):
             _ = torch.matmul(a_cpu, b_cpu)
             t_cpu = time.time() - t0
             a_npu, b_npu = a_cpu.npu(), b_cpu.npu()
+            # Warmup: 首次调用含设备初始化 / 算子编译开销，先跑几次排除
+            for _ in range(3): _ = torch.matmul(a_npu, b_npu)
             torch.npu.synchronize()
             t0 = time.time()
             _ = torch.matmul(a_npu, b_npu)
@@ -188,13 +190,14 @@ def _print_reference_answers():
 #       b_cpu = torch.randn(N, N, dtype=torch.float32)
 #       c_cpu = torch.matmul(a_cpu, b_cpu)
 #       a_npu, b_npu = a_cpu.npu(), b_cpu.npu()
+#       for _ in range(3): _ = torch.matmul(a_npu, b_npu)   # warmup: 排除首次调用的初始化 / 编译开销
 #       torch.npu.synchronize()
 #       c_npu = torch.matmul(a_npu, b_npu)
 #       torch.npu.synchronize()
 #       consistent = torch.allclose(c_cpu, c_npu.cpu(), atol=1e-1)
 #
 # 第 3 题:
-#   for B in [8,2, 32, 128]:
+#   for B in [8, 32, 128]:
 #       a = torch.randn(B, 256, 256, dtype=torch.float32).npu()
 #       b = torch.randn(B, 256, 256, dtype=torch.float32).npu()
 #       c_bmm = torch.bmm(a, b)
