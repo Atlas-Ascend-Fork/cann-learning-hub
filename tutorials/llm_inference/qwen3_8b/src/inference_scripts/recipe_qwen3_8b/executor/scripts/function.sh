@@ -12,7 +12,8 @@ function launch()
     get_rank
     check_env_vars
     set_hccl
-    launch_infer_task
+    launch_infer_task || return $?
+    check_result
 }
 
 function check_launch()
@@ -35,7 +36,7 @@ function get_rank()
 {
     filename=$(basename "$YAML")
     world_size=$(python3 -c "import yaml; cfg=yaml.safe_load(open('$YAML')); print(cfg.get('parallel_config', {}).get('world_size', cfg.get('world_size')))")
-    platform_version=$(python3 -c "import yaml; print(yaml.safe_load(open('$YAML'))['model_config'].get('platform_version'))")
+    platform_version=$(python3 -c "import yaml; cfg=yaml.safe_load(open('$YAML')); print((cfg.get('model_config') or {}).get('platform_version'))")
     if [ "$platform_version" = "950" ]; then
         chip_num=8
     else
@@ -67,7 +68,7 @@ function check_env_vars()
 
     DATE=$(date +%Y%m%d)
     DIR_PREFIX="res"
-    MODEL_NAME=$(python3 -c "import yaml; cfg=yaml.safe_load(open('$YAML')); print(cfg.get('model_config', {}).get('model_name', cfg.get('model_name')))")
+    MODEL_NAME=$(python3 -c "import yaml; cfg=yaml.safe_load(open('$YAML')); print((cfg.get('model_config') or {}).get('model_name', cfg.get('model_name')))")
     PREFIX=$(basename "$YAML")
     PREFIX="${PREFIX%.*}"
     NAME=${MODEL_NAME}_${PREFIX}
@@ -88,7 +89,7 @@ function set_hccl()
     export HCCL_IF_BASE_PORT=${HCCL_IF_BASE_PORT:-23456}
 
     micro_batch_mode=$(python3 -c "import yaml; \
-        print(yaml.safe_load(open('$YAML')).get('model_config').get('micro_batch_mode', 0))")
+        print((yaml.safe_load(open('$YAML')).get('model_config') or {}).get('micro_batch_mode', 0))")
 
     if [ "$platform_version" != "950" ]; then
         export HCCL_OP_EXPANSION_MODE=AIV
@@ -116,6 +117,8 @@ function launch_infer_task()
     fi
     core_gap=$(expr $avg_core_per_rank \- 1)
 
+    local -a worker_pids=()
+    local worker_pid
     for((i=0; i<${MA_NUM_GPUS}; i++))
     do
         start=$(expr $i \* $avg_core_per_rank)
@@ -125,12 +128,26 @@ function launch_infer_task()
         export RANK_ID=$(expr $i + $RANK_OFFSET)
         cmd=(taskset -c "$cmdopt" python3 "${INFER_PATH}" --yaml_file_path="${YAML}")
         if [ $i -eq 0 ] && [[ ${LAUNCH_MODE:-0} -ne 1 ]]; then
-            "${cmd[@]}" 2>&1 | tee ${WORK_DIR}/${RES_PATH}/log_${LOCAL_RANK}.log &
+            (set -o pipefail; "${cmd[@]}" 2>&1 | tee ${WORK_DIR}/${RES_PATH}/log_${LOCAL_RANK}.log) &
+            worker_pids+=("$!")
         else
             "${cmd[@]}" &> ${WORK_DIR}/${RES_PATH}/log_${LOCAL_RANK}.log &
+            worker_pids+=("$!")
         fi
     done
-    wait
+    local worker_status=0
+    local worker_exit
+    for worker_pid in "${worker_pids[@]}"; do
+        if wait "$worker_pid"; then
+            continue
+        else
+            worker_exit=$?
+            if [ "$worker_status" -eq 0 ]; then
+                worker_status=$worker_exit
+            fi
+        fi
+    done
+    return "$worker_status"
 }
 
 function check_result()
@@ -140,10 +157,11 @@ function check_result()
 
     if [ ! -f "$file" ]; then
         echo "ERROR: 日志 "$file" 不存在。"
-        exit 1
+        return 1
     fi
     error_str=$(grep "ERROR" $file 2>/dev/null)
     if [ -n "$error_str" ]; then
         echo "CASE" ${CASE_NAME} "发现 ERROR，请检查。"
+        return 1
     fi
 }
