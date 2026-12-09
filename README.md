@@ -826,7 +826,7 @@
 ├── reference_practice            # 参考实践
 │   └── ai_application_development # AI 应用开发实践
 │       └── rag_knowledge_base.ipynb # RAG 知识库问答
-├── blogs                         # 技术博客（算子 23 / 推理 23 / 训练 3）
+├── blogs                         # 技术博客（算子 27 / 推理 23 / 训练 4）
 ├── contrib                       # 社区贡献
 │   ├── tutorials                 # 外部教程（15+）
 │   └── blogs/research_cases      # 科研案例（高校教师投稿，含模板）
