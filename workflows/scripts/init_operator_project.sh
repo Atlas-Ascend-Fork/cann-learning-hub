@@ -1,3 +1,4 @@
+#!/bin/bash
 # ----------------------------------------------------------------------------------------------------------
 # Copyright (c) 2026 Huawei Technologies Co., Ltd.
 # This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -8,7 +9,6 @@
 # See LICENSE in the root of the software repository for the full text of the License.
 # ----------------------------------------------------------------------------------------------------------
 
-#!/bin/bash
 # init_operator_project.sh - 初始化算子项目目录结构
 # 使用：bash init_operator_project.sh <operator_name>
 # 示例：bash init_operator_project.sh softmax0309

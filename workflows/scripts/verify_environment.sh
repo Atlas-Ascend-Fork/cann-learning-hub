@@ -1,3 +1,4 @@
+#!/bin/bash
 # ----------------------------------------------------------------------------------------------------------
 # Copyright (c) 2026 Huawei Technologies Co., Ltd.
 # This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -8,7 +9,6 @@
 # See LICENSE in the root of the software repository for the full text of the License.
 # ----------------------------------------------------------------------------------------------------------
 
-#!/bin/bash
 # verify_environment.sh - 验证 Ascend C 开发环境并保存结果（JSON 格式）
 # 使用：bash verify_environment.sh <operator_name>
 # 示例：bash verify_environment.sh softmax0309
