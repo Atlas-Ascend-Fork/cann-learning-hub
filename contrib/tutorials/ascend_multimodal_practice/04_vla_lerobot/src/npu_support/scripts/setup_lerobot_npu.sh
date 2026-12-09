@@ -74,10 +74,11 @@ command -v pip >/dev/null 2>&1 || { echo "错误：需要 pip"; exit 1; }
 mkdir -p "$SRC_ROOT/npu_support"
 
 # ===== 1. 获取 lerobot 源码（固定 commit 58f70b6b）=====
-# GitHub 在 CANNLab 不稳定，改用本课程 GitCode 仓库的 lerobot-source 分支
-# （lerobot 源码已预先上传到 gcw_rz2GAHA1/cann-learning-hub-zy 的 lerobot-source 分支）
+# GitHub 在 CANNLab 不稳定，使用本课程 GitCode 仓库中固定的 LeRobot 镜像快照
+# 镜像提交的 src/ 与上游 LEROBOT_COMMIT 一致
 GITCODE_LEROBOT_URL="https://gitcode.com/gcw_rz2GAHA1/cann-learning-hub-zy.git"
-LEROBOT_BRANCH="lerobot-source"
+# This mirror commit contains the exact LeRobot src/ tree from LEROBOT_COMMIT.
+LEROBOT_MIRROR_COMMIT="61fc02ece966d295dae68c29f63281863e3afdab"
 # lerobot 源码在仓库中的路径（sparse checkout 用）
 LEROBOT_REPO_PATH="contrib/tutorials/ascend_multimodal_practice/04_vla_lerobot/src/npu_support/lerobot"
 
@@ -86,7 +87,7 @@ cd "$SRC_ROOT/npu_support"
 if [[ -d "$LEROBOT_ROOT/src/lerobot" ]]; then
     echo "[INFO] lerobot 源码已存在: $LEROBOT_ROOT"
 else
-    echo "[INFO] 从 GitCode 下载 lerobot 源码（commit $LEROBOT_COMMIT）"
+    echo "[INFO] 从 GitCode 下载 lerobot 源码（镜像提交 $LEROBOT_MIRROR_COMMIT，对应上游 $LEROBOT_COMMIT）"
     echo "[INFO] 用 sparse checkout 只拉 lerobot 目录（约 3MB，GitCode 网络稳定）"
     # 临时目录做 sparse checkout
     TMP_CLONE=$(mktemp -d)
@@ -95,12 +96,12 @@ else
     git remote add origin "$GITCODE_LEROBOT_URL"
     git config core.sparseCheckout true
     echo "$LEROBOT_REPO_PATH" > .git/info/sparse-checkout
-    if ! timeout 180 git fetch origin "$LEROBOT_BRANCH" --depth=1 2>&1; then
+    if ! timeout 180 git fetch origin "$LEROBOT_MIRROR_COMMIT" --depth=1 2>&1; then
         echo "[ERROR] 从 GitCode 拉取失败，请检查网络"
         rm -rf "$TMP_CLONE"
         exit 1
     fi
-    git checkout -q "$LEROBOT_BRANCH"
+    git checkout -q --detach "$LEROBOT_MIRROR_COMMIT"
     # 复制到目标位置
     mkdir -p "$LEROBOT_ROOT"
     cp -R "$LEROBOT_REPO_PATH"/* "$LEROBOT_ROOT"/ 2>/dev/null

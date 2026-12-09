@@ -57,7 +57,7 @@ bash src/npu_support/scripts/setup_lerobot_npu.sh
 ```
 
 脚本会（**已针对 CANNLab 优化**）：
-1. 从 **GitCode 仓库的 `lerobot-source` 分支**下载 lerobot 源码（commit `58f70b6b`，约 3MB）
+1. 从 **GitCode 固定镜像提交 `61fc02ece966d295dae68c29f63281863e3afdab`** 下载 lerobot 源码；其中 `src/` 与上游 commit `58f70b6b` 一致（约 3MB）
    > ⚠️ 不直接 clone GitHub（CANNLab 访问 GitHub 极不稳定，经常卡死）。源码已预先上传到本课程 GitCode 仓库。
 2. 应用 NPU 补丁（让 LeRobot 识别 ascend 设备 + 放宽视频时间戳容差）
 3. 安装 ACT 训练依赖（**保留当前环境的 torch/torch_npu 不变**）
