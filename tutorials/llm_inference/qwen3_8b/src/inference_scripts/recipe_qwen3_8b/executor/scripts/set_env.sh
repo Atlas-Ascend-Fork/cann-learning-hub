@@ -9,7 +9,11 @@
 # See LICENSE in the root of the software repository for the full text of the License.
 
 
-rm -rf /root/atc_data/
+# 清理 ATC 图编译缓存，路径可通过 ATC_DATA_DIR 覆盖；非空且不为根目录时才删除，删除失败不阻断后续环境加载。
+ATC_DATA_DIR="${ATC_DATA_DIR:-/root/atc_data}"
+if [ -n "${ATC_DATA_DIR}" ] && [ "${ATC_DATA_DIR}" != "/" ]; then
+    rm -rf -- "${ATC_DATA_DIR}" || true
+fi
 
 CURRENT_PATH=$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 RECIPES_PATH=$(dirname "$(dirname "$CURRENT_PATH")")
