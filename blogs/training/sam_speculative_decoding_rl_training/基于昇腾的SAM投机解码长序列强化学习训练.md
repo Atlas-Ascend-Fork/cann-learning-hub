@@ -191,6 +191,6 @@ SAM-Decoding 基于昇腾平台成功落地并带来了巨大的性能收益，�
 
 **参考链接**
 
-Qwen3系列模型 RL 训练优化实践样例：[https://gitcode.com/cann/cann-recipes-train/blob/master/llm_rl/qwen3/README.md](https://gitcode.com/cann/cann-recipes-train/blob/master/llm_rl/qwen3/README.md)
+Qwen3系列模型 RL 训练优化实践样例：[https://gitcode.com/cann/cann-recipes-train/blob/master/llm_rl/qwen3/verl-mindspeed/README.md](https://gitcode.com/cann/cann-recipes-train/blob/master/llm_rl/qwen3/verl-mindspeed/README.md)
 
 cann-recipes-train仓库地址：[https://gitcode.com/cann/cann-recipes-train](https://gitcode.com/cann/cann-recipes-train)
