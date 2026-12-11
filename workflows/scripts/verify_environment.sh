@@ -251,6 +251,7 @@ collect_env_info() {
         error "编译器不存在: bisheng"
         ENV_DATA[bisheng_path]=""
         ENV_DATA[bisheng_exists]="false"
+        ENV_DATA[bisheng_executable]="false"
     fi
     
     # 4. 检查头文件
@@ -450,6 +451,9 @@ collect_env_info() {
         error "asc-devkit 目录不存在"
         ENV_DATA[asc_devkit_path]=""
         ENV_DATA[asc_devkit_exists]="false"
+        ENV_DATA[api_docs_exist]="false"
+        ENV_DATA[cmake_config_exists]="false"
+        ENV_DATA[examples_count]="0"
     fi
     
 }
