@@ -65,8 +65,8 @@ pip3 install -r requirements.txt
 bash atc_convert.sh
 
 # 5. 单张图片识别
-python3 infer_single.py --om ../output/simplecnn_mnist_fp32.om --image ../output/test_images/test_00_label0.png
+python3 infer_single.py ../output/simplecnn_mnist_fp32.om ../output/test_images/test_00_label0.png
 
 # 6. 批量图片识别
-python3 infer_batch.py --om ../output/simplecnn_mnist_fp32.om --dir ../output/test_images
+python3 infer_batch.py ../output/simplecnn_mnist_fp32.om ../output/test_images
 ```
