@@ -5,6 +5,7 @@
 # Copyright 2024 NVIDIA CORPORATION & AFFILIATES
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -54,6 +55,20 @@ from diffusion.model.utils import get_weight_dtype, prepare_prompt_ar
 from diffusion.utils.config import SanaVideoConfig, model_video_init_config
 from diffusion.utils.logger import get_root_logger
 from tools.download import find_model
+
+ASPECT_RATIO_VIDEO_TEST_BY_IMAGE_SIZE = {
+    192: ASPECT_RATIO_VIDEO_192_TEST,
+    256: ASPECT_RATIO_VIDEO_256_TEST,
+    336: ASPECT_RATIO_VIDEO_336_TEST,
+    480: ASPECT_RATIO_VIDEO_480_TEST,
+    720: ASPECT_RATIO_VIDEO_720_TEST,
+}
+ASPECT_RATIO_VIDEO_TEST_DIV32_BY_IMAGE_SIZE = {
+    256: ASPECT_RATIO_VIDEO_256_TEST_DIV32,
+    480: ASPECT_RATIO_VIDEO_480_TEST_DIV32,
+    720: ASPECT_RATIO_VIDEO_720_TEST_DIV32,
+    960: ASPECT_RATIO_VIDEO_960_TEST_DIV32,
+}
 
 
 def set_env(seed=0, latent_size=256):
@@ -482,10 +497,17 @@ if __name__ == "__main__":
     config.model.from_pretrained = args.model_path
     config.model.fp32_attention = getattr(config.model, "fp32_attention", False)
     if args.use_resolution_binning and args.custom_height_width is None:
-        if config.vae.vae_downsample_rate in [16, 32]:
-            base_ratios = eval(f"ASPECT_RATIO_VIDEO_{args.image_size}_TEST_DIV32")
-        else:
-            base_ratios = eval(f"ASPECT_RATIO_VIDEO_{args.image_size}_TEST")
+        aspect_ratio_tables = (
+            ASPECT_RATIO_VIDEO_TEST_DIV32_BY_IMAGE_SIZE
+            if config.vae.vae_downsample_rate in [16, 32]
+            else ASPECT_RATIO_VIDEO_TEST_BY_IMAGE_SIZE
+        )
+        if args.image_size not in aspect_ratio_tables:
+            raise ValueError(
+                f"Unsupported image_size {args.image_size} for vae_downsample_rate "
+                f"{config.vae.vae_downsample_rate}; supported image sizes: {sorted(aspect_ratio_tables)}"
+            )
+        base_ratios = aspect_ratio_tables[args.image_size]
         aspect_ratio_key = random.choice(list(base_ratios.keys()))
         video_height, video_width = map(int, base_ratios[aspect_ratio_key])
     elif args.custom_height_width is not None:
@@ -521,7 +543,9 @@ if __name__ == "__main__":
     if config.negative_prompt is None or config.negative_prompt == "None":
         config.negative_prompt = ""
     elif config.negative_prompt.startswith("{") and config.negative_prompt.endswith("}"):
-        negative_prompt_dict = eval(config.negative_prompt)
+        negative_prompt_dict = ast.literal_eval(config.negative_prompt)
+        if not isinstance(negative_prompt_dict, dict):
+            raise ValueError(f"negative_prompt must be a dict literal, got: {config.negative_prompt}")
         negative_parts = []
         for key, value in negative_prompt_dict.items():
             negative_parts.append(f"{key}: {value}")
