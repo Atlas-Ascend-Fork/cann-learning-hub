@@ -45,6 +45,13 @@ std::vector<std::int32_t> sample_unique_columns(std::int32_t cols, std::int32_t 
 }
 
 void adjust_counts_to_target(std::vector<std::int32_t>& counts, std::int64_t target, std::int32_t min_count, std::int32_t max_count) {
+    const std::int64_t reachable_min = static_cast<std::int64_t>(counts.size()) * min_count;
+    const std::int64_t reachable_max = static_cast<std::int64_t>(counts.size()) * max_count;
+    if (target < reachable_min || target > reachable_max) {
+        throw std::invalid_argument(
+            "target nnz " + std::to_string(target) + " is outside the reachable range [" +
+            std::to_string(reachable_min) + ", " + std::to_string(reachable_max) + "]");
+    }
     std::mt19937 rng(42);
     std::vector<std::int32_t> order(counts.size());
     std::iota(order.begin(), order.end(), 0);
