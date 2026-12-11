@@ -100,7 +100,7 @@
 | 讲次 | 实践主题 | 实践内容 | 实践路径（cann-learning-hub） |
 |------|---------|---------|------------------------------|
 | 第 1 讲 | 异构并行计算初体验 | **易**：跑通 NPU 环境与算力验证；**中**：跑通三条加速路径的典型示例（库调用/自定义算子/图编译）并对比感受；**难**：绘制 CANN 加速技术栈全景图并标注适用场景 | `quick_start/cann_basics/` |
-| 第 2 讲 | 加速库快速上手 | **易**：使用 AclNN 实现 GEMM+Add+ReLU 推理流程，理解库调用流程；**中**：使用 C++ 并行算法库完成科学计算任务；**难**：库调用性能优化（参数调优/批量处理）并输出对比报告 | `tutorials/first_operator_api_call` |
+| 第 2 讲 | 加速库快速上手 | **易**：使用 AclNN 实现 GEMM+Add+ReLU 推理流程，理解库调用流程；**中**：使用 C++ 并行算法库完成科学计算任务；**难**：库调用性能优化（参数调优/批量处理）并输出对比报告 | `quick_start/first_operator_api_call` |
 | 第 3 讲 | AsNumpy 加速与多卡通信 | **易**：AsNumpy「改一行 import」完成数据处理加速并对比 CPU/NPU 性能；**中**：使用 HCCL 实现多卡 AllReduce/Broadcast；**难**：基于通信算子实现多卡数据并行/张量并行加速并分析加速比 | `tutorials/asnumpy`、`tutorials/hccl_development` |
 | 第 4 讲 | Ascend C SIMD 算子开发 | **易**：`ascendc_operator_development(_light)` 全流程跟练——完成 Add 矢量算子开发、编译、运行与验证；**中**：实现 Matmul 矩阵算子，调整 Tiling 分块参数对比性能；**难**：完成 Add→Matmul→融合算子的三题组泛化判题（任意 shape/数据类型），追求性能达标 | `tutorials/ascendc_operator_development`、`tutorials/ascendc_operator_development_light` |
 | 第 5 讲 | SIMT 与混合编程 | **易**：SIMT 编程跟练（Gather 类算子）；**中**：SIMD 改 SIMT 同题实现并对比；**难**：SIMD&SIMT 混合算子（离散访存类）开发与判题 | 待补充（950 路线） |
@@ -123,7 +123,7 @@
 | 讲次 | 课后习题（CANNJudge 在线题库） | 小作业（CANNJudge 判题） | 作业参考资源 | CANNJudge 链接 |
 |------|------------------------------|------------------------|-------------|---------------|
 | 第 1 讲 | 异构计算与 CANN 加速路径概念题 | NPU 环境验证：跑通三条加速路径典型示例并提交对比记录 | learning-hub: `quick_start/cann_basics/` | 待补充 |
-| 第 2 讲 | 加速库体系概念题（并行算法库/AclNN） | 库调用加速实践：AclNN/并行算法库实现典型任务 ＋ 性能优化对比报告 | learning-hub: `tutorials/first_operator_api_call` | 待补充 |
+| 第 2 讲 | 加速库体系概念题（并行算法库/AclNN） | 库调用加速实践：AclNN/并行算法库实现典型任务 ＋ 性能优化对比报告 | learning-hub: `quick_start/first_operator_api_call` | 待补充 |
 | 第 3 讲 | AsNumpy 与集合通信概念题 | AsNumpy 加速对比 ＋ 多卡通信组合题（AllReduce/数据并行加速比分析） | learning-hub: `tutorials/asnumpy`、`tutorials/hccl_development` | 待补充 |
 | 第 4 讲 | Ascend C 编程模型概念题（核函数/内存/同步/算子分类） | Add→Matmul→融合算子三题组泛化判题（任意 shape/数据类型，追求性能达标） | learning-hub: `tutorials/ascendc_operator_development`、`tutorials/ascendc_operator_development_light` | 待补充 |
 | 第 5 讲 | SIMT 执行模型与混合编程概念题 | Gather 类 SIMT 算子 ＋ SIMD&SIMT 混合算子判题 | 待补充（950 路线） | 待补充 |
