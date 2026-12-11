@@ -28,4 +28,4 @@ function main()
   ./yolov13_main "${args[@]}"
 }
 
-main
+main "$@"
