@@ -205,10 +205,14 @@ def _print_reference_answers():
 #       consistent = torch.allclose(c_bmm, c_loop, atol=1e-1)
 #
 # 第 4 题:
+#   start = time.time()
 #   blur_cpu = F.conv2d(img_tensor, weight, padding=2, groups=3)
+#   cpu_time = time.time() - start
 #   img_npu = img_tensor.npu()
 #   weight_npu = weight.npu()
 #   torch.npu.synchronize()
+#   start = time.time()
 #   blur_npu = F.conv2d(img_npu, weight_npu, padding=2, groups=3)
 #   torch.npu.synchronize()
+#   npu_time = time.time() - start
 #   result = blur_npu.cpu()
