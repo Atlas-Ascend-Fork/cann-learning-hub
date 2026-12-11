@@ -4,6 +4,7 @@
 #include "tiling/tiling_api.h"
 
 #include <cmath>
+#include <cstdio>
 
 namespace optiling {
 static ge::graphStatus TilingFunc(gert::TilingContext* context)
@@ -12,6 +13,16 @@ static ge::graphStatus TilingFunc(gert::TilingContext* context)
     const gert::StorageShape* qShape = context->GetInputShape(0);
     int32_t seqLen = qShape->GetStorageShape().GetDim(0);
     int32_t dim = qShape->GetStorageShape().GetDim(1);
+
+    // 合法性校验：kernel 用编译期定长 UB 数组承接结果，并按运行时 seqLen/dim 遍历写入，
+    // 超限即越界写坏相邻 UB 内容，必须在 host 侧拦截（同 12 章 moe_router_fused）
+    // - seqLen <= 4096：kernel 内 scoresRow 数组上限（kMaxSeqLen）
+    // - dim <= 64：kernel 内 oRow 数组上限
+    if (seqLen < 1 || seqLen > 4096 || dim < 1 || dim > 64) {
+        fprintf(stderr, "[tiling] validation failed seqLen=%d dim=%d (expect 1<=seqLen<=4096, 1<=dim<=64)\n",
+                seqLen, dim);
+        return ge::GRAPH_FAILED;
+    }
 
     AttentionCustomTilingData *tiling = context->GetTilingData<AttentionCustomTilingData>();
     tiling->seqLen = static_cast<uint32_t>(seqLen);
