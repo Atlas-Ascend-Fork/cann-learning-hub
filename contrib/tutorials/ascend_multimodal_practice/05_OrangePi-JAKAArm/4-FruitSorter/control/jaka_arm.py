@@ -216,7 +216,7 @@ class JakaArm:
                     self.path_to_target.append(point)
                     print(f"[JAKA] 记录路径点: ({point[0]:.1f}, {point[1]:.1f})")
                     print(f"[JAKA] 当前路径点数量: {len(self.path_to_target)}")
-        except:
+        except Exception:
             pass
 
     def _distance(self, point1, point2):
@@ -473,7 +473,7 @@ class JakaArm:
         try:
             pos = self.robot.get_tcp_position()[1]
             print(f"[JAKA] 当前位置: ({pos[0]:.1f}, {pos[1]:.1f}, {pos[2]:.1f})")
-        except:
+        except Exception:
             pass
 
     def get_current_position(self):
@@ -482,7 +482,7 @@ class JakaArm:
             ret = self.robot.get_tcp_position()
             if ret[0] == 0:
                 return [float(ret[1][0]), float(ret[1][1]), float(ret[1][2])]
-        except:
+        except Exception:
             pass
         return None
 
