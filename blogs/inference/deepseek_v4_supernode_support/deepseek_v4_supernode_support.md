@@ -53,7 +53,7 @@ TileLang社区生态：TileLang-Ascend 是 TileLang 针对华为昇腾平台深�
 - DeepSeek-V4 Ascend C 融合算子优化:https://gitcode.com/cann/cann-recipes-infer/tree/master/docs/models/deepseek_v4/deepseek_v4_ascendc_operator_guide.md
 
 - 基于CANN平台的TorchTitan-NPU + AutoFuse 极简训练优化实践：
-https://gitcode.com/cann/cann-recipes-train/blob/master/docs/llm_pretrain/deepseek-v4_torchtitan_npu_autofuse.md
+https://gitcode.com/cann/cann-recipes-docs/blob/master/train/llm_pretrain/deepseek_v4/zh/deepseek-v4_torchtitan_npu_autofuse.md
 
 - 大模型推理引擎 vLLM 及昇腾实现：https://docs.vllm.ai/projects/ascend/en/v0.13.0/tutorials/DeepSeek-V4.html
 
