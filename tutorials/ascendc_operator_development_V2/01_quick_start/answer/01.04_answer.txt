@@ -1,8 +1,8 @@
-参考思路（SIMT 一维 Scatter）：
-__global__ void scatter_1d_custom(float* input, int32_t* index, float* output, uint64_t total_length)
-{
-    int32_t idx = blockIdx.x * blockDim.x + threadIdx.x;
-    if (idx >= total_length) { return; }
-    output[index[idx]] = input[idx];   // 注意：离散写，多线程可能写同地址需 atomic
-}
-// 启动方式与 gather_1d 相同：<<<48, 256, 0, stream>>>
+参考结论：K=512，base_k 从64改为128，K维循环由8次减为4次。
+L0A：128*64*2=16384字节 → 128*128*2=32768字节。
+L0B：64*256*2=32768字节 → 128*256*2=65536字节。
+本例L1保存完整K维数据，因此A/B总容量仍为(128*512+512*256)*2=393216字节；
+L0C仍为128*256*4=131072字节，均不随base_k变化。
+必须确认目标硬件的缓冲容量与整除约束，再重新编译、运行、校验整个输出。
+数学结果应与相同输入的CPU参考矩阵乘一致；实际是否通过须以校验输出为准。
+循环变少不能单独证明性能提高，性能需要测量。
