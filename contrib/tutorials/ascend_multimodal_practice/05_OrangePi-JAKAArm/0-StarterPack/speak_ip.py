@@ -10,13 +10,13 @@ VOICE_DIR = "./voice"
 def log(msg, max_lines=50):
     now = f"[{datetime.now()}] {msg}\n"
     try:
-        if os.path.exists(LOG_PATH):
-            with open(LOG_PATH, "r") as f:
+        if os.path.exists(LOG_PATH) and max_lines > 1:
+            with open(LOG_PATH, "r", encoding="utf-8") as f:
                 lines = f.readlines()[-(max_lines - 1):]
         else:
             lines = []
         lines.append(now)
-        with open(LOG_PATH, "w") as f:
+        with open(LOG_PATH, "w", encoding="utf-8") as f:
             f.writelines(lines)
     except Exception as e:
         print(f"日志写入失败: {e}")
