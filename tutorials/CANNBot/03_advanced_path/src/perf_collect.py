@@ -44,8 +44,10 @@ def main():
     print(f"NPU: {torch.npu.get_device_name(0)}")
     print("采集基线（中位 × 10 轮，warmup 3）：")
     rows = [run_case(name, xs) for name, xs in CASES]
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w") as f:
+    out_dir = os.path.dirname(args.out)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
         json.dump({"op": "gelu_approx", "mode": "baseline", "rows": rows}, f, indent=2)
     print(f"已写入 {args.out}（{len(rows)} 用例）")
 
