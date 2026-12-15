@@ -288,7 +288,13 @@ class USBCameraYOLODetector:
                 out_count *= d
             out_data = out_data[:out_count].reshape(self.output_dims_list[i])
             all_outputs.append(out_data)
-        detections = yolov8_decode_raw(all_outputs, CONF_THRES, IOU_THRES)
+        # 根据模型实际输出数量选择解码器:
+        #   1 输出: 标准 Ultralytics 导出 ([1, 84, 8400]) -> yolov8_decode
+        #   9 输出: 定制导出 (3 尺度 x [box, cls, obj]) -> yolov8_decode_raw
+        if len(all_outputs) == 1:
+            detections = yolov8_decode(all_outputs[0], CONF_THRES, IOU_THRES)
+        else:
+            detections = yolov8_decode_raw(all_outputs, CONF_THRES, IOU_THRES)
         timing['postprocess'] = (time.time() - t0) * 1000
 
         # 坐标还原到原图
