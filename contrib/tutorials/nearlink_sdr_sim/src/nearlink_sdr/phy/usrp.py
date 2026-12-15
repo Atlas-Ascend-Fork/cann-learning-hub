@@ -25,6 +25,7 @@ __all__ = [
     "E310_RX_GAIN_MIN",
     "E310_TX_GAIN_MAX",
     "E310_TX_GAIN_MIN",
+    "LoopbackBuffer",
     "SLE_BANDWIDTHS_MHZ",
     "RXStream",
     "SLETransceiver",
@@ -45,6 +46,8 @@ from nearlink_sdr.phy.freq_hopping import (
     BAND_2400,
     channel_to_freq,
 )
+
+from nearlink_sdr.phy.loopback import LoopbackBuffer
 
 logger = logging.getLogger(__name__)
 
@@ -197,45 +200,6 @@ class MockTXMetadata:
         self.time_spec = None
         self.end_of_burst = False
         self.start_of_burst = False
-
-
-class LoopbackBuffer:
-    """TX→RX 环回缓冲区, 可选信道损伤。
-
-    用于 MockUSRP 的 loopback 模式, 将 TX 发射的 IQ 样本经信道模型
-    送入 RX 接收端, 实现无硬件的端到端仿真。
-    """
-
-    def __init__(self, channel_model: object | None = None, seed: int = 42):
-        self._buffer: list[np.ndarray] = []
-        self._channel = channel_model
-        self._rng = np.random.default_rng(seed)
-
-    def push(self, samples: np.ndarray):
-        """TX 端写入样本。"""
-        sig = np.asarray(samples, dtype=np.complex64).ravel()
-        if self._channel is not None:
-            sig = np.asarray(self._channel.apply_awgn(sig), dtype=np.complex64)
-        self._buffer.append(sig)
-
-    def pull(self, n: int) -> np.ndarray:
-        """RX 端读取最多 n 个样本。"""
-        if not self._buffer:
-            return np.array([], dtype=np.complex64)
-        head = self._buffer[0]
-        if len(head) <= n:
-            self._buffer.pop(0)
-            return head
-        out = head[:n]
-        self._buffer[0] = head[n:]
-        return out
-
-    @property
-    def available(self) -> int:
-        return sum(len(b) for b in self._buffer)
-
-    def clear(self):
-        self._buffer.clear()
 
 
 class MockStreamer:

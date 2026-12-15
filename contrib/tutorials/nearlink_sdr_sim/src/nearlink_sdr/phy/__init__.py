@@ -6,6 +6,7 @@ __all__ = [
     "frame",
     "freq_hopping",
     "gfsk",
+    "loopback",
     "mac_interface",
     "measurement",
     "measurement_frame",
