@@ -59,7 +59,7 @@ Fabric Mem 模式的底层依赖于CANN的Virtual Memory Manager机制, 实现�
 https://gitcode.com/cann/hixl/tree/master/examples/third_parties/mooncake_store/python
 
 直接使用HIXL接口的示例请参考:
-https://gitcode.com/cann/hixl/blob/master/examples/cpp/fabric_mem_d2d.cpp
+https://gitcode.com/cann/hixl/blob/master/examples/cpp/ubmem_d2d.cpp
 
 ## 总结
 

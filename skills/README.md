@@ -250,7 +250,7 @@ ascendc-ops-project/
 - 已配置编译工具链
 
 ### cannjudge-submit 额外要求
-- 已注册 CANNJudge 账号（https://cannjudge.cn）
+- 已注册 [CANNJudge](https://cannjudge.cn) 账号
 - 已安装 Python 3.x、requests
 - 全自动模式（模式 B）额外需要：pycryptodome
 

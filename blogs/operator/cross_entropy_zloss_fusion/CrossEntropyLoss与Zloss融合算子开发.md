@@ -102,7 +102,7 @@ AI Core内部数据处理的基本过程可以分为三个阶段，该过程可�
 
 **开源贡献，回馈社区**
 
-在开发完成并达到预期优化效果后，客户将代码通过PR方式提交到CANN开源社区（参见：https://gitee.com/ascend/cann-ops/tree/master/src/contrib/loss/cross_entropy_loss_with_zloss，后期会迁移到gitcode：https://gitcode.com/cann），完成了从使用开源到贡献开源的过程。这个例子很好的展示了如何基于CANN开源算子优化开发用户自定义算子。
+在开发完成并达到预期优化效果后，客户将代码通过PR方式提交到CANN开源社区（参见：<https://gitee.com/ascend/cann-ops/tree/master/src/contrib/loss/cross_entropy_loss_with_zloss>，后期会迁移到gitcode：<https://gitcode.com/cann>），完成了从使用开源到贡献开源的过程。这个例子很好的展示了如何基于CANN开源算子优化开发用户自定义算子。
 
 **开源共享，生态共赢**
 
