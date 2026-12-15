@@ -584,7 +584,11 @@ def sim_channel_eq_link(
     :returns: {"snr_db": [...], "ber": [...], "fer": [...]}
     """
     from nearlink_sdr.phy.channel import PDP_2TAP, ChannelConfig
-    from nearlink_sdr.phy.equalizer import equalize_1tap, equalize_mmse_freq
+    from nearlink_sdr.phy.equalizer import (
+        equalize_1tap,
+        equalize_mmse_freq,
+        equalize_zf,
+    )
 
     if snr_range_db is None:
         snr_range_db = np.arange(-2, 12, 1)
@@ -616,54 +620,25 @@ def sim_channel_eq_link(
                 seed=frame_seed,
             )
             ch = ChannelModel(config=cfg)
+            rx = ch.apply_fading(tx)
             noise_var = ch.noise_variance
+            taps = ch.last_taps
 
-            if channel_type == "multipath":
-                taps = ch.get_channel_taps(len(tx))
-                # 手动应用多径: 对每条路径做延迟卷积
-                n_sig = len(tx)
-                faded = np.zeros(n_sig, dtype=complex)
-                for tap_i, (delay, _) in enumerate(PDP_2TAP):
-                    if delay < n_sig and tap_i < taps.shape[0]:
-                        shifted = np.zeros(n_sig, dtype=complex)
-                        shifted[delay:] = tx[:n_sig - delay]
-                        faded += taps[tap_i, :n_sig] * shifted
-                # 手动加噪
-                sig_power = np.mean(np.abs(faded) ** 2) if np.mean(np.abs(faded) ** 2) > 1e-20 else 1.0
-                n_power = sig_power / (10.0 ** (float(snr) / 10.0)) if snr > -50 else sig_power * 100
-                noise = np.sqrt(n_power / 2) * (ch._rng.standard_normal(n_sig) + 1j * ch._rng.standard_normal(n_sig))
-                rx = faded + noise
-
-                if eq_method == "none":
-                    eq = rx
-                else:
-                    h_time = taps[:, 0]
-                    h_freq = np.fft.fft(h_time, len(rx))
-                    if eq_method == "mmse":
-                        eq = equalize_mmse_freq(rx, h_freq, noise_var)
-                    else:
-                        from nearlink_sdr.phy.equalizer import equalize_zf
-                        eq = equalize_zf(rx, h_freq)
-            elif channel_type in ("rayleigh", "rician"):
-                taps = ch.get_channel_taps(len(tx))
-                h = taps[0, :]
-                # 手动应用平坦衰落 + 加噪
-                faded = tx * h
-                sig_power = np.mean(np.abs(faded) ** 2) if np.mean(np.abs(faded) ** 2) > 1e-20 else 1.0
-                n_power = sig_power / (10.0 ** (float(snr) / 10.0)) if snr > -50 else sig_power * 100
-                noise = np.sqrt(n_power / 2) * (ch._rng.standard_normal(len(tx)) + 1j * ch._rng.standard_normal(len(tx)))
-                rx = faded + noise
-
-                if eq_method == "none":
-                    eq = rx
-                else:
-                    eq = equalize_1tap(rx, h, noise_var=noise_var, method=eq_method)
-            else:
-                rx = ch.apply_fading(tx)
+            if eq_method == "none" or channel_type not in ("rayleigh", "rician", "multipath"):
                 eq = rx
-
+            elif channel_type == "multipath":
+                assert taps is not None
+                h_time = taps[:, 0]
+                h_freq = np.fft.fft(h_time, len(rx))
+                if eq_method == "mmse":
+                    eq = equalize_mmse_freq(rx, h_freq, noise_var)
+                else:
+                    eq = equalize_zf(rx, h_freq)
+            else:
+                assert taps is not None
+                h = taps[0, :]
+                eq = equalize_1tap(rx, h, noise_var=noise_var, method=eq_method)
             # 软 LLR: BPSK +1→bit0, -1→bit1, LLR = 2*real(y)/sigma^2
-            noise_var = ch.noise_variance
             if noise_var < 1e-10:
                 noise_var = 1e-10
             llr = np.real(eq) * 2.0 / noise_var
@@ -825,18 +800,11 @@ def sim_hopping_link(
                 seed=frame_seed,
             )
             ch = ChannelModel(config=cfg)
+            rx = ch.apply_fading(tx)
             noise_var = ch.noise_variance
-
-            taps = ch.get_channel_taps(len(tx))
+            taps = ch.last_taps
+            assert taps is not None
             h = taps[0, :]
-            faded = tx * h
-            sig_power = max(np.mean(np.abs(faded) ** 2), 1e-20)
-            n_power = sig_power / (10.0 ** (float(snr) / 10.0))
-            noise = np.sqrt(n_power / 2) * (
-                ch._rng.standard_normal(len(tx))
-                + 1j * ch._rng.standard_normal(len(tx))
-            )
-            rx = faded + noise
 
             eq = equalize_1tap(rx, h, noise_var=noise_var, method="mmse")
 

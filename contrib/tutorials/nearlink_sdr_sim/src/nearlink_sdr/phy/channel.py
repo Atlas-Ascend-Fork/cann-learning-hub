@@ -82,6 +82,7 @@ class ChannelModel:
             self.cfg = ChannelConfig(snr_db=snr_db)
         self._rng = np.random.default_rng(self.cfg.seed)
         self._last_taps: np.ndarray | None = None
+        self._last_noise_variance: float | None = None
 
     # ── 公共接口 ──
 
@@ -93,7 +94,7 @@ class ChannelModel:
         return self._add_noise(signal, self.cfg.snr_db, sps)
 
     def apply_fading(self, signal: np.ndarray, sps: int = 1) -> np.ndarray:
-        """按 config 类型应用衰落 + AWGN, 同时缓存信道系数到 last_taps。
+        """按输入信号功率标定 SNR 并应用衰落 + AWGN, 同时缓存信道系数。
 
         :param sps: 每符号采样数, 用于补偿上采样/RRC 摊薄的功率。默认 1。
         """
@@ -105,16 +106,22 @@ class ChannelModel:
         elif ct == "rayleigh":
             h = self._gen_rayleigh_coeffs(n)
             self._last_taps = h.reshape(1, -1)
-            return self._add_noise(signal * h, self.cfg.snr_db, sps)
+            return self._add_noise(
+                signal * h, self.cfg.snr_db, sps, reference_signal=signal,
+            )
         elif ct == "rician":
             h = self._gen_rician_coeffs(n)
             self._last_taps = h.reshape(1, -1)
-            return self._add_noise(signal * h, self.cfg.snr_db, sps)
+            return self._add_noise(
+                signal * h, self.cfg.snr_db, sps, reference_signal=signal,
+            )
         elif ct == "multipath":
             taps = self._gen_multipath_taps(n)
             self._last_taps = taps
             faded = self._apply_multipath_taps(signal, taps)
-            return self._add_noise(faded, self.cfg.snr_db, sps)
+            return self._add_noise(
+                faded, self.cfg.snr_db, sps, reference_signal=signal,
+            )
         else:
             raise ValueError(f"Unknown channel type: {ct}")
 
@@ -143,7 +150,9 @@ class ChannelModel:
 
     @property
     def noise_variance(self) -> float:
-        """AWGN 噪声方差 (单边, 假设单位信号功率)。"""
+        """最近一次加噪的单边方差，调用信道前按单位信号功率估算。"""
+        if self._last_noise_variance is not None:
+            return self._last_noise_variance
         snr_lin = 10.0 ** (self.cfg.snr_db / 10.0)
         return 1.0 / (2.0 * snr_lin) if snr_lin > 0 else 1e10
 
@@ -266,12 +275,21 @@ class ChannelModel:
 
     # ── AWGN ──
 
-    def _add_noise(self, signal: np.ndarray, snr_db: float, sps: int = 1) -> np.ndarray:
+    def _add_noise(
+        self,
+        signal: np.ndarray,
+        snr_db: float,
+        sps: int = 1,
+        reference_signal: np.ndarray | None = None,
+    ) -> np.ndarray:
         snr_linear = 10.0 ** (snr_db / 10.0)
-        signal_power = np.mean(np.abs(signal) ** 2) * sps
+        power_reference = signal if reference_signal is None else reference_signal
+        signal_power = np.mean(np.abs(power_reference) ** 2) * sps
         if signal_power < 1e-20:
+            self._last_noise_variance = 0.0
             return signal.copy()
         noise_power = signal_power / snr_linear
+        self._last_noise_variance = noise_power / 2.0
         noise = np.sqrt(noise_power / 2) * (
             self._rng.standard_normal(signal.shape)
             + 1j * self._rng.standard_normal(signal.shape)
