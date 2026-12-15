@@ -18,6 +18,7 @@ ACL 是昇腾 AI 计算语言库，提供模型加载、推理等 C++/Python 接
 """
 
 import os
+import sys
 import time
 import numpy as np
 from PIL import Image
@@ -207,10 +208,10 @@ def main():
 
     # 测试图片
     test_images = [
-        ('../images/cat1.jpg', 'cat', 0),
-        ('../images/cat2.jpg', 'cat', 0),
-        ('../images/dog1.jpg', 'dog', 1),
-        ('../images/dog2.jpg', 'dog', 1),
+        ('../../../images/cat1.jpg', 'cat', 0),
+        ('../../../images/cat2.jpg', 'cat', 0),
+        ('../../../images/dog1.jpg', 'dog', 1),
+        ('../../../images/dog2.jpg', 'dog', 1),
     ]
 
     class_names = ['cat', 'dog']
@@ -268,6 +269,10 @@ def main():
     print("\n" + "=" * 60)
     if total > 0:
         print(f"推理完成: {correct}/{total} 正确, 准确率={correct/total*100:.1f}%")
+    else:
+        print("推理失败: 没有任何测试图片被处理, 请检查图片路径")
+        print("=" * 60)
+        sys.exit(1)
     print("=" * 60)
 
 
