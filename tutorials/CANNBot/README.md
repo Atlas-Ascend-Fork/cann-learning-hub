@@ -10,7 +10,7 @@
 
 - 无须具备 Agent 或算子开发经验，阶段一从零讲起。
 - 建议了解 Python 基础；希望系统学习 Ascend C 手动开发者，可结合 [Ascend C 算子开发系列教程（Kernel 直调）](../ascendc_operator_development_light/README.md)。
-- 阶段三需先完成阶段一~二（或同等经验），并另有 **Node.js ≥ 20.11 与 tmux** 要求（完整版 harness 依赖）。
+- 阶段一安装插件需 **Node.js ≥ 20**；阶段三需先完成阶段一~二（或同等经验），并另有 **Node.js ≥ 20.11 与 tmux** 要求（完整版 harness 依赖）。
 
 ## 软硬件配套说明
 
@@ -20,7 +20,7 @@
 | CANN 版本 | 9.0.0 及以上（课程实测基于 CANN 9.1） |
 | CLI 工具 | OpenCode / Claude Code / Codex / Trae 任选其一（课程以 OpenCode 为例）；Linux / macOS，Windows 可经 WSL2 使用（[原生安装脚本](https://gitcode.com/cann/cannbot-skills/blob/master/install.ps1)） |
 | Python | 3.11 |
-| Node.js / tmux | 阶段三需要（Node.js ≥ 20.11） |
+| Node.js / tmux | 阶段一安装插件需 Node.js ≥ 20；阶段三另需 Node.js ≥ 20.11 与 tmux |
 
 ## 在线体验环境
 
@@ -76,7 +76,7 @@
 
 ## 参考链接
 
-- [cannbot-skills 仓库](https://gitcode.com/cann/cannbot-skills)：Skills 与 Agents 托管，[安装指南](https://gitcode.com/cann/cannbot-skills/blob/master/docs/installation-guide.md)
-- [cannbot 主仓](https://gitcode.com/cann/cannbot)：完整版插件 v3.0.0（阶段三实操对象）；版本锚定 `cann/cannbot` @ `7cf1845` · `cann/cannbot-skills` @ `94216ba2`（2026-09-30）
+- [cannbot-skills 仓库](https://gitcode.com/cann/cannbot-skills)：共享 Skill 手册库，[安装指南](https://gitcode.com/cann/cannbot-skills/blob/master/docs/installation-guide.md)
+- [cannbot 主仓](https://gitcode.com/cann/cannbot)：官方插件与统一安装器（阶段一 Flash 版、阶段三完整版等）；版本锚定 `cann/cannbot` @ `7cf1845` · `cann/cannbot-skills` @ `94216ba2`（2026-09-30）
 - [Ascend C 算子开发系列教程](../ascendc_operator_development/README.md) · [Kernel 直调版](../ascendc_operator_development_light/README.md)：手动开发与零基础入门
 - [PyPTO 算子开发系列教程](../pypto_development/README.md)
