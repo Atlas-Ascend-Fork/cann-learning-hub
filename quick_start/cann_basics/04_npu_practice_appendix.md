@@ -6,13 +6,15 @@
 
 ## 目录
 
-- [Hello NPU：环境检查与第一个 NPU 程序](#hello-npu环境检查与第一个-npu-程序)
-- [第 1 题（基础）：在 NPU 上计算 z = x² + y](#第-1-题基础在-npu-上计算-z--x²--y)
-- [第 2 题（进阶）：CPU vs NPU 矩阵乘法性能对比](#第-2-题进阶cpu-vs-npu-矩阵乘法性能对比)
-- [第 3 题（挑战）：Batch 矩阵乘法 vs 循环单次矩阵乘法](#第-3-题挑战batch-矩阵乘法-vs-循环单次矩阵乘法)
-- [第 4 题（挑战）：在 NPU 上加速图像高斯模糊](#第-4-题挑战在-npu-上加速图像高斯模糊)
+- [Hello NPU：环境检查与第一个 NPU 程序](#hello-npu)
+- [第 1 题（基础）：在 NPU 上计算 z = x² + y](#q1-npu-z)
+- [第 2 题（进阶）：CPU vs NPU 矩阵乘法性能对比](#q2-npu-matmul)
+- [第 3 题（挑战）：Batch 矩阵乘法 vs 循环单次矩阵乘法](#q3-batch-matmul)
+- [第 4 题（挑战）：在 NPU 上加速图像高斯模糊](#q4-gaussian-blur)
 
 ---
+
+<a id="hello-npu"></a>
 
 ## Hello NPU：环境检查与第一个 NPU 程序
 
@@ -67,6 +69,8 @@ CPU (Host)                          NPU (Device)
 CPU 负责"发任务、传数据、收结果"，NPU 负责"拼命算"。两者通过 `.npu()` / `.cpu()` 进行数据搬运。
 
 ---
+
+<a id="q1-npu-z"></a>
 
 ## 第 1 题（基础）：在 NPU 上计算 z = x² + y
 
@@ -151,6 +155,8 @@ torch.allclose(z, expected)  # 默认 atol=1e-8, rtol=1e-5
 逐元素检查 `|z[i] - expected[i]| ≤ atol + rtol × |expected[i]|`。由于浮点数精度问题，很少用 `==` 判断相等，而是用 `allclose` 允许微小误差。
 
 ---
+
+<a id="q2-npu-matmul"></a>
 
 ## 第 2 题（进阶）：CPU vs NPU 矩阵乘法性能对比
 
@@ -266,6 +272,8 @@ t_npu = time.time() - t0
 ```
 
 ---
+
+<a id="q3-batch-matmul"></a>
 
 ## 第 3 题（挑战）：Batch 矩阵乘法 vs 循环单次矩阵乘法
 
@@ -386,6 +394,8 @@ Python 调用 → torch_npu 适配 → CANN 算子库 → GE 图引擎 → Runti
 - 用算子融合（Operator Fusion）将多个算子合并为一个 Kernel
 
 ---
+
+<a id="q4-gaussian-blur"></a>
 
 ## 第 4 题（挑战）：在 NPU 上加速图像高斯模糊
 
