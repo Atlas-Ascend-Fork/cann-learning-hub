@@ -6,4 +6,4 @@
 
 4. A、B、C。名称形状映射、分片物化和 `update_weights()` 共同决定新 Actor 权重能否进入 rollout；字典内容不属于状态同步。
 
-5. A、B、C。从初始化日志、Ref 前向和 Actor 更新可以看出 TorchTitan Engine 已经进入实际计算；只有代码目录并不能说明 engine 已经运行。
+5. A、D。TorchTitan FSDP2 初始化日志和 NPU 变长注意力初始化日志是 TorchTitan-NPU 后端特有的记录；Ref log-prob 计算和 Actor 前反向与优化器更新在 Verl 自带的 FSDP 后端下同样会出现，不能用来区分后端。
