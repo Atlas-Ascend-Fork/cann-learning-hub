@@ -124,7 +124,7 @@
 
 ## 参考
 
-- [Prime-RL Wordle 示例](https://github.com/PrimeIntellect-ai/prime-rl/tree/main/examples/basic/wordle)
+- [Prime-RL Wordle 示例](https://github.com/PrimeIntellect-ai/prime-rl/tree/main/dev/examples/wordle)
 - [Verifiers Wordle 奖励源码（课程参考版本）](https://github.com/PrimeIntellect-ai/verifiers/blob/8d4b332477aea4a34bbf9fb821e3e3bc8b0e2e74/environments/wordle/wordle.py)
 - [verl](https://github.com/volcengine/verl)
 - [TorchTitan](https://github.com/pytorch/torchtitan)
