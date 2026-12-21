@@ -53,14 +53,14 @@ def load_binary_image(bin_path, shape=(224, 224, 3)):
     return img_array
 
 if __name__ == '__main__':
-    image_path = '/home/foxtrot024/my_mindspore/07_MyLab/lab_06/dog.jpg'
+    image_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'dog.jpg')
     output_bin_path = 'input_dog.bin'
     preprocess_image(image_path, output_bin_path)
 
     loaded_img = load_binary_image(output_bin_path)
     print("加载的图像数据形状:", loaded_img.shape)
 
-    image_path = '/home/foxtrot024/my_mindspore/07_MyLab/lab_06/cat.jpg'
+    image_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images', 'cat.jpg')
     output_bin_path = 'input_cat.bin'
     preprocess_image(image_path, output_bin_path)
 
