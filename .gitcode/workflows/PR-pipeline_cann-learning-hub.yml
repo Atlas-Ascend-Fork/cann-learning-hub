@@ -13,10 +13,10 @@ on:
   pull_request_comment:
     types: [created]
     branches: [ '*' ]
-    comments: [ '^(?:\/)?compile*' ]
+    comments: [ '^/?compile(@[A-Za-z0-9._-]+)?$' ]
   pr_comment:
     types: [ created ]
-    keyword: '^(?:\/)?compile*'
+    keyword: '^/?compile(@[A-Za-z0-9._-]+)?$'
 
 env:
   org_name: ${{ vars.ORG_NAME }}
@@ -32,7 +32,7 @@ stages:
     name: PreBuild
     jobs:
       JOB_image:
-        name: Test_image
+        name: Get_image
         steps:
           - name: revise_image
             identifier: revise_image
@@ -45,7 +45,10 @@ stages:
         container:
           image: swr.cn-north-4.myhuaweicloud.com/ci_cann/ubuntu20.04.05_x86:k8s_v1.1006
       JOB_pre:
-        name: Test_PreBuild
+        permissions:
+          repository: read
+          id-token: write
+        name: PreBuild
         uses: cann/.gitcode/.gitcode/workflows/pre_action.yml@master
     pre:
     - type: auto
@@ -54,6 +57,9 @@ stages:
     name: CodeCheck
     jobs:
       JOB_codecheck:
+        permissions:
+          repository: read
+          id-token: write
         name: CodeCheck
         uses: cann/.gitcode/.gitcode/workflows/codecheck_action.yml@master
         with:
@@ -76,5 +82,5 @@ stages:
 post:
   jobs:
     job_post:
-      name: Test_post
+      name: PostBuild
       uses: cann/.gitcode/.gitcode/workflows/post_action.yml@master
