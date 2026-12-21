@@ -465,9 +465,11 @@ start = time.time()
 blur_cpu = F.conv2d(img_tensor, weight, padding=2, groups=3)
 cpu_time = time.time() - start
 
-# Step 4: NPU 卷积计时
+# Step 4: NPU 卷积计时（首次调用含设备初始化 / 编译开销，先 warmup 3 次，不计时）
 img_npu = img_tensor.npu()
 weight_npu = weight.npu()
+for _ in range(3):
+    _ = F.conv2d(img_npu, weight_npu, padding=2, groups=3)
 torch.npu.synchronize()
 start = time.time()
 blur_npu = F.conv2d(img_npu, weight_npu, padding=2, groups=3)
