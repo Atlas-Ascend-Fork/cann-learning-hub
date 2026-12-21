@@ -129,7 +129,7 @@ vllm_ascend/worker/model_runner_v1.py中适配了无损投机关于 batch size �
 
 以sample_recovered_tokens_pytorch为例，[原生实现](https://github.com/vllm-project/vllm-ascend/blob/v0.11.0rc0/vllm_ascend/sample/rejection_sampler.py#L461)中含有嵌套的for循环操作。这种逐个元素的操作方式无法利用NPU的并行计算能力，并且在循环内部反复创建新张量（如 .clone(), torch.full()），导致效率极低。
 
-方案中优化的核心思想是​**向量化(Vectorization)** ​：去掉所有Python循环，使用PyTorch的张量操作来一次性处理所有数据。首先使用张量操作消除了循环内重复的张量创建，并通过高效的索引和广播实现了关键变量的计算。具体实现可以参考[开源的代码](https://gitcode.com/cann/cann-recipes-train/blob/master/llm_rl/qwen3/patches/vllm_ascend/0009-vllm_ascend-feature-rewrote-rejection-sampler.patch#L215)，后续也可以使用 Triton 对这个模块做进一步的优化。
+方案中优化的核心思想是​**向量化(Vectorization)** ​：去掉所有Python循环，使用PyTorch的张量操作来一次性处理所有数据。首先使用张量操作消除了循环内重复的张量创建，并通过高效的索引和广播实现了关键变量的计算。具体实现可以参考[开源的代码（仓库重构前的历史提交）](https://gitcode.com/cann/cann-recipes-train/blob/7967d336f887e60c098912e8343e166653df9450/llm_rl/qwen3/patches/vllm_ascend/0009-vllm_ascend-feature-rewrote-rejection-sampler.patch#L215)，后续也可以使用 Triton 对这个模块做进一步的优化。
 
 ### 3.2 RL 训练实测收益
 
