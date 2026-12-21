@@ -60,6 +60,8 @@ swanlab login
 学生在 notebook 的 SwanLab 配置 cell 中，将 `workspace` 设为教师创建的组织名：
 
 ```python
+from swanlab.integration.transformers import SwanLabCallback
+
 swanlab_callback = SwanLabCallback(
     workspace="npu-math-class",              # 教师创建的组织名
     project="math-solver-homework",          # 统一项目名（所有学生相同）
