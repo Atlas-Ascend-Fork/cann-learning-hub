@@ -233,5 +233,5 @@ NDDMA是昇腾算子开发中提升性能的利器，尤其是对于数据密集
 
 ## 📚 参考资料
 1. [CANN官方文档：多维数据搬运 (ISASI)](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/900beta2/API/ascendcopapi/atlasascendc_api_07_00131.html)
-2. 昇腾官方样例仓库：[data_copy_gm2ub_nddma](https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/02_features/03_basic_api/00_data_movement/data_copy_gm2ub_nddma/README.md)
+2. 昇腾官方样例仓库：[data_copy_gm2ub_nddma](https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/00_data_movement/data_copy_gm2ub_nddma/README.md)
 3. Ascend C算子开发指南
