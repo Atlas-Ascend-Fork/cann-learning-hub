@@ -8,15 +8,16 @@
  * See LICENSE in the root of the software repository for the full text of the License.
  */
 
-#include <iostream>
-#include <fstream>
-#include <vector>
-#include <algorithm>
-#include <chrono>
-#include <map>
 #include "common/sampleDevice.h"
 #include "common/sampleModel.h"
 #include "common/utils.h"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <vector>
 
 using namespace std;
 bool g_isDevice = false;
@@ -98,12 +99,18 @@ static std::vector<Detection> ParseYoloOutput(float *data, int num_anchors, int 
     float cy = box[num_anchors];            // offset 1 * 8400
     float bw = box[num_anchors * 2];        // offset 2 * 8400
     float bh = box[num_anchors * 3];        // offset 3 * 8400
+    if (!std::isfinite(cx) || !std::isfinite(cy) || !std::isfinite(bw) ||
+        !std::isfinite(bh) || bw <= 0.0f || bh <= 0.0f) {
+      continue;
+    }
     float *scores = box + num_anchors * 4;  // offset 4 * 8400
 
     float max_conf = 0.0f;
     int max_cls = 0;
     for (int c = 0; c < num_classes; c++) {
       float score = scores[c * num_anchors];
+      if (!std::isfinite(score))
+        continue;
       if (score > max_conf) {
         max_conf = score;
         max_cls = c;
@@ -111,10 +118,12 @@ static std::vector<Detection> ParseYoloOutput(float *data, int num_anchors, int 
     }
     if (max_conf < conf_thresh) continue;
 
-    float x1 = std::max(0.0f, cx - bw * 0.5f);
-    float y1 = std::max(0.0f, cy - bh * 0.5f);
-    float x2 = std::min(cx + bw * 0.5f, input_w);
-    float y2 = std::min(cy + bh * 0.5f, input_h);
+    float x1 = std::max(0.0f, std::min(cx - bw * 0.5f, input_w));
+    float y1 = std::max(0.0f, std::min(cy - bh * 0.5f, input_h));
+    float x2 = std::max(0.0f, std::min(cx + bw * 0.5f, input_w));
+    float y2 = std::max(0.0f, std::min(cy + bh * 0.5f, input_h));
+    if (x1 >= x2 || y1 >= y2)
+      continue;
 
     Detection det;
     det.x1 = x1;
