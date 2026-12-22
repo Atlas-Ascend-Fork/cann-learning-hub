@@ -26,7 +26,7 @@
 
 ## 环境准备
 
-LongCat-Next 权重体积大（151GB），首次运行 Notebook 时会**自动从远程下载**（支持断点续传），不适配共享在线体验镜像；请在具备本地 NPU 与足够磁盘空间的主机上运行。第 2 章首次运行时还会把上游 cann-recipes-infer 仓克隆到运行目录（全量约 300MB）并应用单卡推理 patch，此后复用本地克隆，离线可运行。完整步骤：
+LongCat-Next 权重体积大（151GB），首次运行 Notebook 时会**自动从远程下载**（支持断点续传），不适配共享的 Notebook 在线体验镜像；可在 CANNLab 云端环境（建议 A3 规格）中按本章环境准备步骤运行，也可在具备本地 NPU 与足够磁盘空间的主机上运行。第 2 章首次运行时还会把上游 cann-recipes-infer 仓克隆到运行目录（全量约 300MB）并应用单卡推理 patch，此后复用本地克隆，离线可运行。完整步骤：
 
 1. 安装 CANN 软件包并 source 环境（`/usr/local/Ascend/ascend-toolkit/set_env.sh` 或等价脚本）。
 2. 创建独立 conda 环境并安装依赖（torch_npu 需从 gitcode release 手动安装 whl，PyPI 不发布）：
