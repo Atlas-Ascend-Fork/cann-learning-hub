@@ -403,7 +403,8 @@ static OptionParseResult ParseOptionValue(const std::vector<std::string> &argume
                                           std::string &value) {
   const std::string &argument = arguments[index];
   if (argument == longOption || argument == shortOption) {
-    if (++index >= arguments.size()) {
+    if (++index >= arguments.size() ||
+        (!arguments[index].empty() && arguments[index][0] == '-')) {
       return OptionParseResult::kMissingValue;
     }
     value = arguments[index];
