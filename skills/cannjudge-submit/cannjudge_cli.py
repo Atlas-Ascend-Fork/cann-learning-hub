@@ -295,7 +295,10 @@ class CANNJudgeClient:
             output_dir = tempfile.mkdtemp()
         problem = self.get_problem(problem_id) if include_metadata else None
         template = self.get_template(problem_id) if include_metadata else None
-        return extract_package(resp.content, output_dir, problem, template)
+        try:
+            return extract_package(resp.content, output_dir, problem, template)
+        except zipfile.BadZipFile as exc:
+            raise CANNJudgeError("工程 ZIP 文件无效或已损坏，请重新下载") from exc
 
     def prepare_submission(self, problem_id, project_dir, project_type='auto'):
         if project_type == 'auto':

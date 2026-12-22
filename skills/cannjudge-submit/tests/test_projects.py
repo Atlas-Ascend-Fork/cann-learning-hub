@@ -266,6 +266,24 @@ def test_failed_publication_removes_zip_and_allows_retry(tmp_path, monkeypatch):
     assert (tmp_path / 'project.zip').read_bytes() == valid
 
 
+def test_download_cli_reports_invalid_zip(tmp_path, monkeypatch, capsys):
+    from cannjudge_cli import main
+
+    output = tmp_path / 'download'
+    monkeypatch.setattr(sys, 'argv', ['cannjudge_cli.py', 'download', '--problem-id', 'demo',
+                                     '--output', str(output)])
+    client = CANNJudgeClient(tmp_path / 'session')
+    client.load_session = Mock(return_value=False)
+    client.get_problem = Mock(return_value={'_id': 'demo'})
+    client.get_template = Mock(return_value=template())
+    client.session.get = Mock(return_value=Mock(status_code=200, content=b'not a zip'))
+    with patch('cannjudge_cli.CANNJudgeClient', return_value=client):
+        assert main() == 1
+    client.session.get.assert_called_once()
+    assert not output.exists()
+    assert 'ZIP' in capsys.readouterr().err
+
+
 def test_package_created_during_extraction_is_preserved(tmp_path, monkeypatch):
     data = io.BytesIO()
     with zipfile.ZipFile(data, 'w') as archive:
