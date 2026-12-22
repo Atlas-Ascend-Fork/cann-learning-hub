@@ -71,9 +71,11 @@ def _check_practice_2(g):
 
         # 检查最后一次迭代（N=2048）的结果
         consistent = torch.allclose(c_cpu, c_npu.cpu(), atol=1e-1)
+        on_npu = str(c_npu.device).lower().startswith("npu")
         print(f"  c_cpu 形状: {tuple(c_cpu.shape)}")
         print(f"  c_npu 设备: {c_npu.device}")
         print(f"  结果一致: {'✓' if consistent else '✗'}")
+        print(f"  NPU 上计算: {'✓' if on_npu else '✗'}")
 
         # 也自己跑一遍验证概念
         for N in [128, 512, 2048]:
@@ -92,7 +94,7 @@ def _check_practice_2(g):
             t_npu = time.time() - t0
             print(f"  N={N:>4}: CPU={t_cpu*1000:>8.2f}ms  NPU={t_npu*1000:>8.2f}ms  加速比={t_cpu/t_npu:>6.2f}x")
 
-        return consistent
+        return consistent and on_npu
     except Exception as e:
         print(f"  ✗ 验证异常: {e}")
         return False
@@ -110,9 +112,11 @@ def _check_practice_3(g):
 
         # 检查最后一次迭代（B=128）的结果
         consistent = torch.allclose(c_bmm, c_loop, atol=1e-1)
+        on_npu = all(str(tensor.device).lower().startswith("npu") for tensor in (c_bmm, c_loop))
         print(f"  c_bmm 形状: {tuple(c_bmm.shape)}")
         print(f"  c_loop 形状: {tuple(c_loop.shape)}")
         print(f"  结果一致: {'✓' if consistent else '✗'}")
+        print(f"  两种结果均在 NPU 上: {'✓' if on_npu else '✗'}")
 
         # 也自己跑一遍验证概念
         B, M, K, N = 128, 256, 256, 256
@@ -128,7 +132,7 @@ def _check_practice_3(g):
         torch.npu.synchronize(); t_loop = (time.time()-t0)/20*1000
         print(f"  B=128: bmm={t_bmm:.2f}ms loop={t_loop:.2f}ms 加速={t_loop/t_bmm:.1f}x")
 
-        return consistent
+        return consistent and on_npu
     except Exception as e:
         print(f"  ✗ 验证异常: {e}")
         return False
