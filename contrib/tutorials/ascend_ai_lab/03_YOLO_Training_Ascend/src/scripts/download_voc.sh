@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="${VOC_ROOT:-/mnt/workspace/datasets/voc}"
 mkdir -p "${ROOT}"
 cd "${ROOT}"
@@ -40,5 +41,4 @@ extract "VOCtrainval_06-Nov-2007.tar"
 extract "VOCtest_06-Nov-2007.tar"
 extract "VOCtrainval_11-May-2012.tar"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 python "${SCRIPT_DIR}/prepare_voc_yolo.py" --root "${ROOT}"
