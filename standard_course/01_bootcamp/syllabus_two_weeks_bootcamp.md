@@ -118,8 +118,8 @@
 | 第 5 讲 | Ascend C 快速入门 | Add 算子跟练跑通 | `tutorials/ascendc_operator_development_light/01_basic_overview` |
 | 第 6 讲 | 编程模型上机 | 向量加法算子完整实现 | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator` |
 | 第 7~8讲 | 基础 API 矢量编程 | 基础 API跟练  | `tutorials/ascendc_operator_development_light/02_simd_basics_and_vector_operator`（基础 API 路线） |
-| 第 9~10 讲 | 矩阵算子编程 | 基础 API 跟练 → GEMM 独立实现（D6 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
-| 第 11~12 讲 | 融合算子编程 | Matmul+LeakyReLU 跟练 → 独立实现 → 判题（D8 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
+| 第 9~10 讲 | 矩阵算子编程 | 基础 API 跟练 → GEMM 独立实现（D5 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/03_simd_cube_operator` |
+| 第 11~12 讲 | 融合算子编程 | Matmul+LeakyReLU 跟练 → 独立实现 → 判题（D6 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/04_simd_mix_operator` |
 | 第 13~14 讲 | 调试调优实战 | 仿真 / 板调 + msprof 性能分析 → 瓶颈定位与优化 | `tutorials/ascendc_operator_development_light/05_debug_and_profile` |
 | 第 15~16 讲 | PyTorch 集成 | 算子注册与单算子调用 → 入图端到端验证（D8 下午 4h 纯实践） | `tutorials/ascendc_operator_development_light/07_pytorch_single_operator_call`、`tutorials/ascendc_operator_development_light/08_operator_graph_integration`、`tutorials/ge_development` |
 | 第 17 讲 | CANNBot 智能开发 | CANNBot 生成算子 + 人工验证记录 | `tutorials/CANNBot` |
