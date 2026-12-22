@@ -233,6 +233,7 @@ Result Utils::MemcpyFilesToDeviceBuffer(const std::vector<std::string> &fileName
   }
 
   aclError aclRet = ACL_ERROR_NONE;
+  uint32_t batchFileSize = 0U;
   for (size_t idx = 0; idx < batchSize; idx++) {
     void *picData = nullptr;
     uint32_t picDataSize = 0U;
@@ -240,6 +241,15 @@ Result Utils::MemcpyFilesToDeviceBuffer(const std::vector<std::string> &fileName
     auto ret = Utils::ReadBinFile(fileNames[idx], picData, picDataSize, isDevice);
     if (ret != SUCCESS) {
       ERROR_LOG("read bin file failed, file name is %s", fileNames[idx].c_str());
+      return FAILED;
+    }
+
+    if (idx == 0U) {
+      batchFileSize = picDataSize;
+    } else if (picDataSize != batchFileSize) {
+      ERROR_LOG("input file size differs within batch, file name is %s", fileNames[idx].c_str());
+      if (!isDevice) (void)aclrtFreeHost(picData);
+      else (void)aclrtFree(picData);
       return FAILED;
     }
 
