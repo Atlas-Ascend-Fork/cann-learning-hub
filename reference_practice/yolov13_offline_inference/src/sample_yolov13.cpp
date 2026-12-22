@@ -398,13 +398,23 @@ static bool ParseRunCount(const std::string &value, bool allowZero, int &result)
 
 enum class OptionParseResult { kNotMatched, kMatched, kMissingValue };
 
+// Check whether the next argument is another option rather than a value for the
+// current option. Negative number literals (e.g. -1) are treated as values so the
+// caller can report a precise invalid-value error.
+static bool IsOptionToken(const std::string &token) {
+  if (token.empty() || token[0] != '-') {
+    return false;
+  }
+  return token.size() < 2U || token[1] < '0' || token[1] > '9';
+}
+
 static OptionParseResult ParseOptionValue(const std::vector<std::string> &arguments, size_t &index,
                                           const std::string &longOption, const std::string &shortOption,
                                           std::string &value) {
   const std::string &argument = arguments[index];
   if (argument == longOption || argument == shortOption) {
-    if (++index >= arguments.size() ||
-        (!arguments[index].empty() && arguments[index][0] == '-')) {
+    if (++index >= arguments.size() || IsOptionToken(arguments[index])) {
+      ERROR_LOG("option %s/%s requires a value", longOption.c_str(), shortOption.c_str());
       return OptionParseResult::kMissingValue;
     }
     value = arguments[index];
@@ -447,7 +457,10 @@ static bool ParseArgs(const std::vector<std::string> &arguments, Args &args) {
     }
     result = ParseOptionValue(arguments, index, "--warmup-runs", "-w", value);
     if (result != OptionParseResult::kNotMatched) {
-      if (result == OptionParseResult::kMissingValue || !ParseRunCount(value, true, args.warmupRuns)) {
+      if (result == OptionParseResult::kMissingValue) {
+        return false;
+      }
+      if (!ParseRunCount(value, true, args.warmupRuns)) {
         ERROR_LOG("invalid --warmup-runs value: %s", value.c_str());
         return false;
       }
@@ -455,7 +468,10 @@ static bool ParseArgs(const std::vector<std::string> &arguments, Args &args) {
     }
     result = ParseOptionValue(arguments, index, "--runs", "-r", value);
     if (result != OptionParseResult::kNotMatched) {
-      if (result == OptionParseResult::kMissingValue || !ParseRunCount(value, false, args.runs)) {
+      if (result == OptionParseResult::kMissingValue) {
+        return false;
+      }
+      if (!ParseRunCount(value, false, args.runs)) {
         ERROR_LOG("invalid --runs value: %s", value.c_str());
         return false;
       }
