@@ -31,25 +31,32 @@ add_custom_template_pytorch/
     ```
 
 ## 自定义算子入图关键步骤解析
-  - 根据Ascend C工程产生的REG_OP算子原型填充torchair.ge.custom_op的参数。
+  - 根据Ascend C工程产生的算子原型填充torchair.ge.custom_op的参数。本样例工程实际通过 `OP_ADD(AddCustomTemplate)` 注册算子（见 [add_custom_template.cpp](../add_custom_template/op_host/add_custom_template.cpp)），其 GE 原型输入为 `x`、`y`，输出为 `z`。下面用等价的 REG_OP 形式说明：
 
-    AddCustom的REG_OP原型为：
+    AddCustomTemplate 的 REG_OP 原型为：
     ```cpp
-    REG_OP(AddCustom)
+    REG_OP(AddCustomTemplate)
         .INPUT(x, ge::TensorType::ALL())
         .INPUT(y, ge::TensorType::ALL())
         .OUTPUT(z, ge::TensorType::ALL())
-        .OP_END_FACTORY_REG(AddCustom);
+        .OP_END_FACTORY_REG(AddCustomTemplate);
     ```
 
-  - 注册自定义算子converter
+  - 注册自定义算子converter。安装 wheel 后需先导入 `custom_ops_lib`，完成 [`myops::add_custom` 的注册](csrc/registration.cpp)，再注册 converter：
     ```python
+    from typing import Any
+
+    import torch
+    import torch_npu
+    import custom_ops_lib
+    import torchair
     from torchair import register_fx_node_ge_converter
     from torchair.ge import Tensor
+
     @register_fx_node_ge_converter(torch.ops.myops.add_custom.default)
     def convert_npu_add_custom(x: Tensor, y: Tensor, z: Tensor = None, meta_outputs: Any = None):
         return torchair.ge.custom_op(
-            "AddCustom",
+            "AddCustomTemplate",
             inputs={"x": x, "y": y,},
             outputs=['z']
         )
