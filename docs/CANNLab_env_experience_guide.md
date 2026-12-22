@@ -71,7 +71,7 @@ CANNLab 是 CANN 社区推出的基于云开发者空间提供 NPU 算力资源�
 |WebIDE  |轻量开发、跨设备使用  |浏览器直接打开，无需安装任何软件  |
 |Visual Studio Code  |重度开发、习惯本地编辑器  |需安装连接云端开发环境的插件  |
 
-##### 2.2.2.1WebIDE 连接
+##### 2.2.2.1 WebIDE 连接
 
 这里以 WebIDE 连接方式为例，展示如何使用环境体验cann-learning-hub仓课程：
 1. 点击 **"连接"** -> 选择 **"WebIDE"**
