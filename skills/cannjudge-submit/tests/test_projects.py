@@ -122,6 +122,25 @@ def test_invalid_template_metadata_leaves_no_partial_project(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+@pytest.mark.parametrize('input_level', ['project', 'code'])
+def test_registry_problem_binding(tmp_path, input_level):
+    directory = tmp_path / 'project'
+    code = directory / 'code'
+    (code / 'op_host').mkdir(parents=True)
+    (code / 'op_kernel').mkdir()
+    for name in ('op_host/add.cpp', 'op_kernel/add.cpp', 'op_kernel/add_tiling.h'):
+        (code / name).write_text('// add', encoding='utf-8')
+    client = CANNJudgeClient(tmp_path / 'session')
+    source = directory if input_level == 'project' else code
+    expected = client.prepare_submission('problem-a', source, 'registry')
+    assert expected['kernel_cpp'] == '// add'
+    (directory / '.cannjudge-project.json').write_text(
+        json.dumps({'problem_id': 'problem-a'}), encoding='utf-8')
+    assert client.prepare_submission('problem-a', source, 'registry') == expected
+    with pytest.raises(ValueError, match='题目'):
+        client.prepare_submission('problem-b', source, 'registry')
+
+
 def test_ambiguous_registry_files_rejected(tmp_path):
     (tmp_path / 'op_kernel').mkdir()
     for p in ('a_tiling.h', 'b_tiling.h'):

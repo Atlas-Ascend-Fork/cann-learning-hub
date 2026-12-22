@@ -305,7 +305,7 @@ class CANNJudgeClient:
             files = collect_kernel_files(project_dir, self.get_template(problem_id), problem_id)
             return {'problemId': problem_id, 'userId': self.user_id, 'files': files}
         return {'problemId': problem_id, 'userId': self.user_id,
-                **collect_registry_files(project_dir)}
+                **collect_registry_files(project_dir, problem_id)}
 
     def submit_payload(self, payload):
         if not self.user_id or payload.get('userId') != self.user_id:

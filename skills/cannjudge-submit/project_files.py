@@ -127,6 +127,13 @@ def read_source(root, name):
     return path.read_text(encoding='utf-8-sig')
 
 
+def _check_problem_id(manifests, problem_id):
+    for manifest in dict.fromkeys(manifests):
+        if manifest.is_file():
+            if json.loads(manifest.read_text(encoding='utf-8')).get('problem_id') != problem_id:
+                raise ValueError('工程所属题目与提交目标不同')
+
+
 def collect_kernel_files(project_dir, template, problem_id):
     items = template_files(template)
     required = [p for p, item in items.items() if item['editable']]
@@ -136,10 +143,7 @@ def collect_kernel_files(project_dir, template, problem_id):
     root = locate_root(base, required)
     manifests = (base / MANIFEST, base.parent / MANIFEST,
                  root / MANIFEST, root.parent / MANIFEST)
-    for manifest in dict.fromkeys(manifests):
-        if manifest.is_file():
-            if json.loads(manifest.read_text(encoding='utf-8')).get('problem_id') != problem_id:
-                raise ValueError('工程所属题目与提交目标不同')
+    _check_problem_id(manifests, problem_id)
     for name, item in items.items():
         if not item['editable'] and (root / name).is_file():
             # Newline normalization permits Git/Windows checkouts.
@@ -168,10 +172,15 @@ def collect_kernel_files(project_dir, template, problem_id):
     return files
 
 
-def collect_registry_files(project_dir):
+def collect_registry_files(project_dir, problem_id=None):
     root = Path(project_dir).resolve()
     if (root / 'code').is_dir():
         root /= 'code'
+    if problem_id is not None:
+        manifests = [root / MANIFEST]
+        if root.name == 'code':
+            manifests.append(root.parent / MANIFEST)
+        _check_problem_id(manifests, problem_id)
     patterns = {'tiling_h': 'op_kernel/*_tiling.h', 'tiling_key_h': 'op_kernel/tiling_key_*.h',
                 'host_cpp': 'op_host/*.cpp', 'kernel_cpp': 'op_kernel/*.cpp'}
     result = {}
