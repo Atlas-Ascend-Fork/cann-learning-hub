@@ -129,7 +129,7 @@
 
 > 📖 **配套课件**：[SFT 训练流程](./tutorials/sft_training_pipeline/slides/02_sft_training_pipeline.pptx)，[RL 训练流程](./tutorials/rl_training_pipeline/slides/02_rl_training_pipeline.pptx)
 
-| 序号 | 课程 | 课程内容 | 状态 |
+| 序号 | 课程 | 课程内容 | 运行方式 |
 | :---: | :--- | :--- | :---: |
 | 7 | [SFT 训练系列（中阶）](./tutorials/sft_training_pipeline) | Attention 算子优化（SDPA→VarLen）/ Sequence Packing 与 TND 变长注意力 / FSDP·TP·CP 分布式通信与体积分析 / VarLen+CP 协同与 TP2/FSDP2 对比 | [open in CANNLab](https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/sft_training_pipeline/README.md&repo_name=cann/cann-learning-hub) |
 | 8 | [RL 训练系列（中阶）](./tutorials/rl_training_pipeline) | FSDP→TorchTitan-NPU FSDP2 后端切换 / FSDP2·offload·TND 变长注意力核心特性 / Wordle 三步训练实践 / 后端切换总结与排查 | [open in CANNLab](https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/rl_training_pipeline/README.md&repo_name=cann/cann-learning-hub) |
