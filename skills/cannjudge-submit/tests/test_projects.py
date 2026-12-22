@@ -188,10 +188,13 @@ def test_terminal_status_returns_without_unnecessary_wait(tmp_path, status):
     assert client.get_submission.call_count == 1
 
 
-def test_missing_submission_id_does_not_retry_post(tmp_path):
+@pytest.mark.parametrize('response', [
+    {'code': 0}, {'data': None}, {'data': []}, None, []
+])
+def test_missing_submission_id_does_not_retry_post(tmp_path, response):
     client = CANNJudgeClient(tmp_path / 'session')
     client.user_id = 'test-user'
-    client.session.post = Mock(return_value=Mock(status_code=200, json=lambda: {'code': 0}))
+    client.session.post = Mock(return_value=Mock(status_code=200, json=lambda: response))
     with pytest.raises(ValueError, match='重复提交'):
         client.submit_payload({'problemId': 'problem', 'userId': 'test-user', 'files': []})
     assert client.session.post.call_count == 1

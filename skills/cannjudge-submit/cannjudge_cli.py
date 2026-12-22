@@ -316,7 +316,8 @@ class CANNJudgeClient:
         resp = self.session.post(f'{self.BASE_URL}/api/submissions/submit', json=payload, timeout=30)
         self._check_response(resp)
         result = resp.json()
-        submission_id = result.get('data', {}).get('submissionId')
+        data = result.get('data') if isinstance(result, dict) else None
+        submission_id = data.get('submissionId') if isinstance(data, dict) else None
         if not submission_id:
             raise CANNJudgeError('提交响应没有 submissionId；请先查询提交记录，避免重复提交')
         return submission_id
