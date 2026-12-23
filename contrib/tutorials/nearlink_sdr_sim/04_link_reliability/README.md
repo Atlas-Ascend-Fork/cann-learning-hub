@@ -8,8 +8,8 @@
 
 | Notebook | Link | 状态 |
 | -- | -- | -- |
-| 4.1 章节介绍 | - | ✅ 已发布 |
-| 4.2 HARQ、AMC 与流控原理 | - | ✅ 已发布 |
-| 4.3 HARQ 重传仿真 | - | ✅ 已发布 |
-| 4.4 AMC 跟踪与 QoS 流控 | - | ✅ 已发布 |
-| 4.5 章节实践 | - | ✅ 已发布 |
+| 4.1 章节介绍 | [查看](./04.01_chapter_intro.ipynb) | ✅ 已发布 |
+| 4.2 HARQ、AMC 与流控原理 | [查看](./04.02_reliability_theory.ipynb) | ✅ 已发布 |
+| 4.3 HARQ 重传仿真 | [查看](./04.03_harq.ipynb) | ✅ 已发布 |
+| 4.4 AMC 跟踪与 QoS 流控 | [查看](./04.04_amc_and_qos_flow.ipynb) | ✅ 已发布 |
+| 4.5 章节实践 | [查看](./04.05_chapter_test.ipynb) | ✅ 已发布 |

@@ -8,8 +8,8 @@
 
 | Notebook | Link | 状态 |
 | -- | -- | -- |
-| 2.1 章节介绍 | - | ✅ 已发布 |
-| 2.2 信道编码与 Polar 码原理 | - | ✅ 已发布 |
-| 2.3 无编码 BPSK BER 扫描 | - | ✅ 已发布 |
-| 2.4 Polar 编码性能对比与分析 | - | ✅ 已发布 |
-| 2.5 章节实践 | - | ✅ 已发布 |
+| 2.1 章节介绍 | [查看](./02.01_chapter_intro.ipynb) | ✅ 已发布 |
+| 2.2 信道编码与 Polar 码原理 | [查看](./02.02_polar_theory.ipynb) | ✅ 已发布 |
+| 2.3 无编码 BPSK BER 扫描 | [查看](./02.03_uncoded_bpsk.ipynb) | ✅ 已发布 |
+| 2.4 Polar 编码性能对比与分析 | [查看](./02.04_polar_compare.ipynb) | ✅ 已发布 |
+| 2.5 章节实践 | [查看](./02.05_chapter_test.ipynb) | ✅ 已发布 |
