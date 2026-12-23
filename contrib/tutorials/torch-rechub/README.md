@@ -28,8 +28,11 @@ contrib/tutorials/torch-rechub
 ├── 03_MultiTask_MMOE.ipynb
 ├── 04_Experiment_Tracking_Light.ipynb
 ├── 05_Model_Export_and_Serving.ipynb
+├── 06_HSTU_NPU_Inference.ipynb
 └── README.md
 ```
+
+> `06_HSTU_NPU_Inference.ipynb` 不属于上面「迁移说明」的范围：它不是从 `datawhalechina/torch-rechub` 迁移的，而是 [cann-recipes-infer/models/hstu](https://gitcode.com/cann/cann-recipes-infer/tree/main/models/hstu) 的 HSTU 生成式推荐模型 NPU 推理部署教程，环境和依赖跟本目录其它 notebook 完全不同，详见该 notebook 内的环境说明。
 
 ## Notebook 列表
 
@@ -41,6 +44,7 @@ contrib/tutorials/torch-rechub
 | 03 | [多任务学习：MMOE](./03_MultiTask_MMOE.ipynb) | 使用 Ali-CCP 样例数据演示多目标建模、expert、gate 与 tower | [在线体验](https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb) |已迁移 |
 | 04 | [实验跟踪：model_logger](./04_Experiment_Tracking_Light.ipynb) | 演示 WandB / SwanLab / TensorBoardX 等轻量实验跟踪接入方式 | [在线体验](https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb) |已迁移 |
 | 05 | [模型导出与推理验证：ONNX](./05_Model_Export_and_Serving.ipynb) | 演示 DeepFM 与 DSSM 的 ONNX 导出、ONNXRuntime 推理验证和量化入口 | [在线体验](https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/05_Model_Export_and_Serving.ipynb) |已迁移 |
+| 06 | [HSTU 生成式推荐 NPU 推理部署](./06_HSTU_NPU_Inference.ipynb) | 基于 KuaiRand-1K 数据，跑通 HSTU 生成式推荐模型在 Atlas A2 上的推理部署全流程（RecSDK 自定义算子编译 + torchrec NPU 适配），含真实实测 AUC 指标 | [在线体验](https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/06_HSTU_NPU_Inference.ipynb) | ✅ 已实测跑通 |
 
 ## 环境要求
 
