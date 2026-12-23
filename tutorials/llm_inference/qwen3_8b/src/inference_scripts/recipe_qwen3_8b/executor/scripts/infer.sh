@@ -33,9 +33,9 @@ YAML_FILE="qwen3_8b_1tp.yaml"
 # Parse --key value arguments (overrides defaults above).
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --model)   MODEL="$2";     shift 2 ;;
-        --mode)    MODE="$2";      shift 2 ;;
-        --yaml)         YAML_FILE="$2";      shift 2 ;;
+        --model)   MODEL="${2?missing value for $1}";     shift 2 ;;
+        --mode)    MODE="${2?missing value for $1}";      shift 2 ;;
+        --yaml)         YAML_FILE="${2?missing value for $1}";      shift 2 ;;
         -h|--help)
             echo "用法: $0 --model qwen --mode offline --yaml <yaml文件名或绝对路径>"
             echo ""
