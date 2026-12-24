@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CANN 课程知识图谱 · 学习中心</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%235265EF%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/graph.css">
+<link rel="stylesheet" href="css/override.css">
+</head>
+<body>
+
+<!-- 全局 SVG 定义：节点渐变 + 选中描边滤镜 -->
+<svg id="svgDefs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs id="iconDefs"></defs>
+  <defs>
+    <!-- 2px 外描边 #0A59F7（设计稿：矢量 47918 / 47926 stroke 2 OUTSIDE） -->
+    <filter id="fxOutline" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dil"/>
+      <feFlood flood-color="#0A59F7" result="c"/>
+      <feComposite in="c" in2="dil" operator="in" result="ring"/>
+      <feMerge><feMergeNode in="ring"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div id="viewport">
+  <div id="stage" class="stage">
+
+    <!-- ================= 图谱画布（可缩放 / 拖拽） ================= -->
+    <div id="canvasWrap" class="canvas-wrap">
+      <div id="canvas" class="canvas">
+        <svg id="graphSvg" class="graph-svg" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+          <circle id="ringOuter" class="ring-outer" cx="1162" cy="556" r="320"/>
+          <circle id="ringMid" class="ring-mid" cx="1162" cy="556" r="128"/>
+          <g id="linesLayer"></g>
+        </svg>
+        <div id="centerHalo" class="center-halo"></div>
+        <div id="focus" class="focus" aria-hidden="true">
+          <span class="halo"></span>
+          <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+          <span class="fdisc"></span>
+        </div>
+        <div id="discLayer"></div>
+        <svg id="pathSvg" class="graph-svg path-svg" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+          <g id="pathLayer"></g>
+        </svg>
+        <div id="nodeLayer"></div>
+        <svg id="arrowSvg" class="graph-svg arrow-svg" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+          <g id="arrowLayer"></g>
+        </svg>
+      </div>
+      <!-- 其它模块空状态 -->
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-ico" id="emptyIco"></div>
+        <div class="empty-title" id="emptyTitle"></div>
+        <div class="empty-desc">该模块知识图谱正在建设中，当前已开放「CANN 算子」图谱</div>
+        <button class="empty-btn" id="emptyBtn" type="button">查看 CANN 算子图谱</button>
+      </div>
+    </div>
+
+    <!-- ================= 顶部栏 ================= -->
+    <div class="brand">
+      <div class="brand-logo"><svg class="ui-ico" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="8" fill="#5265EF"/><path d="M29 12.5L23 12.5C22.4178 12.5 21.8437 12.6355 21.3229 12.8959C20.8022 13.1563 20.3493 13.5343 20 14C19.6507 13.5343 19.1978 13.1563 18.6771 12.8959C18.1563 12.6355 17.5822 12.5 17 12.5L11 12.5C10.1716 12.5 9.5 13.1716 9.5 14L9.5 26C9.5 26.8284 10.1716 27.5 11 27.5L17 27.5C18.2426 27.5 19.25 28.5074 19.25 29.75C19.25 30.1642 19.5858 30.5 20 30.5C20.4142 30.5 20.75 30.1642 20.75 29.75C20.75 28.5074 21.7574 27.5 23 27.5L29 27.5C29.8284 27.5 30.5 26.8284 30.5 26L30.5 14C30.5 13.1716 29.8284 12.5 29 12.5ZM17 26L11 26L11 14L17 14C18.2426 14 19.25 15.0074 19.25 16.25L19.25 26.75C18.6005 26.2622 17.8123 25.9988 17 26ZM29 26L23 26C22.1877 25.9988 21.3995 26.2622 20.75 26.75L20.75 16.25C20.75 15.0074 21.7574 14 23 14L29 14L29 26ZM23 16.25L26.75 16.25C27.1642 16.25 27.5 16.5858 27.5 17C27.5 17.4142 27.1642 17.75 26.75 17.75L23 17.75C22.5858 17.75 22.25 17.4142 22.25 17C22.25 16.5858 22.5858 16.25 23 16.25ZM27.5 20C27.5 20.4142 27.1642 20.75 26.75 20.75L23 20.75C22.5858 20.75 22.25 20.4142 22.25 20C22.25 19.5858 22.5858 19.25 23 19.25L26.75 19.25C27.1642 19.25 27.5 19.5858 27.5 20ZM27.5 23C27.5 23.4142 27.1642 23.75 26.75 23.75L23 23.75C22.5858 23.75 22.25 23.4142 22.25 23C22.25 22.5858 22.5858 22.25 23 22.25L26.75 22.25C27.1642 22.25 27.5 22.5858 27.5 23Z" fill="#fff"/></svg></div>
+      <div class="brand-text">
+        <div class="brand-title">CANN 课程知识图谱</div>
+        <div class="brand-sub">5 条技术主线 · 19 个阶段 · 定位到每一节课</div>
+      </div>
+    </div>
+
+    <div class="search" id="search">
+      <svg class="ui-ico search-ico" width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.77532 4.22192C4.69182 4.22192 2.19214 6.7216 2.19214 9.8051C2.19214 12.8886 4.69182 15.3883 7.77532 15.3883C10.8588 15.3883 13.3585 12.8886 13.3585 9.8051C13.3585 6.7216 10.8588 4.22192 7.77532 4.22192ZM7.77532 5.22192C10.3065 5.22192 12.3585 7.27388 12.3585 9.8051C12.3585 12.3363 10.3065 14.3883 7.77532 14.3883C5.2441 14.3883 3.19214 12.3363 3.19214 9.8051C3.19214 7.27388 5.2441 5.22192 7.77532 5.22192ZM12.8963 14.1573C12.7008 13.9622 12.3842 13.9626 12.1892 14.1581C11.9941 14.3536 11.9945 14.6702 12.19 14.8652L14.2772 16.9474C14.4727 17.1424 14.7893 17.142 14.9844 16.9465C15.1794 16.751 15.179 16.4345 14.9835 16.2394L12.8963 14.1573Z" fill="#000" fill-opacity=".8" fill-rule="evenodd"/></svg>
+      <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="搜索主线、阶段或课程…" aria-label="搜索节点">
+      <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
+      <ul class="search-list" id="searchList" role="listbox" hidden></ul>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div class="zoom-tools">
+      <button class="float-btn" id="zoomIn" type="button" aria-label="放大" title="放大"><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M2.5 8L13.5 8M8 13.5L8 2.5" stroke="#191919" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="float-btn" id="zoomOut" type="button" aria-label="缩小" title="缩小"><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M2.5 8L13.5 8" stroke="#191919" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="float-btn" id="fullscreen" type="button" aria-label="全屏" title="全屏"><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M2 5.25V4a2 2 0 0 1 2-2h1.25M2 10.75V12a2 2 0 0 0 2 2h1.25M14 5.25V4a2 2 0 0 0-2-2h-1.25M14 10.75V12a2 2 0 0 1-2 2h-1.25" stroke="#191919" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="zoom-level" id="zoomLevel">100%</div>
+
+    <!-- 模块入口 -->
+    <div id="moduleEntries"></div>
+
+    <!-- ================= 左侧面板 ================= -->
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <svg class="ui-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g stroke="#191919"><path d="M8.49835 5L4.50069 7.49965M3.00159 9.9999L4.00027 15.4999M19.4997 9.50001L12.0013 4.5M11.5006 18.0001L10.498 14.0001M19.4986 12L13.5015 18.5M10.0003 18.9997L6 16.9995M18.9986 11L12.9995 11.5007M8.49876 13.0001L5 15.5M9.99973 6L9.999 9M7.9987 10.5L4.50085 8.99977"/><circle cx="3" cy="8" r="2"/><circle cx="21" cy="11" r="2"/><circle cx="10.5" cy="11.5" r="2.5"/><circle cx="10" cy="4" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="12" cy="20" r="2"/></g></svg>
+          <span id="panelTitle">课程掌握状态图谱</span>
+        </div>
+        <button class="icon-btn" id="panelCollapse" type="button" aria-label="收起面板" title="收起面板"><svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M1.58337 1.875L14.4167 1.875M7.12504 5.95833L14.4167 5.95833M7.12504 10.0417L14.4167 10.0417M1.58337 14.125L14.4167 14.125" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width=".9975"/><path d="M5.185 4.913L1.842 7.778a.29.29 0 0 0 0 .443l3.343 2.866a.29.29 0 0 0 .482-.222V5.135a.29.29 0 0 0-.482-.222Z" fill="#191919" stroke="#191919" stroke-linejoin="round" stroke-width=".9975"/></svg></button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+      <button class="primary-btn" id="primaryBtn" type="button">开始课程学习</button>
+    </aside>
+    <button class="float-btn panel-open" id="panelOpen" type="button" aria-label="展开面板" title="展开面板" hidden>
+      <svg class="ui-ico" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M1.58337 1.875L14.4167 1.875M7.12504 5.95833L14.4167 5.95833M7.12504 10.0417L14.4167 10.0417M1.58337 14.125L14.4167 14.125" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width=".9975"/><path d="M5.185 4.913L1.842 7.778a.29.29 0 0 0 0 .443l3.343 2.866a.29.29 0 0 0 .482-.222V5.135a.29.29 0 0 0-.482-.222Z" fill="#191919" stroke="#191919" stroke-linejoin="round" stroke-width=".9975"/></svg>
+    </button>
+
+    <!-- ================= 图例 ================= -->
+    <div class="legend" id="legend">
+      <button type="button" class="legend-item" data-status="done"><i style="background:#09AA71"></i>已掌握</button>
+      <button type="button" class="legend-item" data-status="doing"><i style="background:#0A59F7"></i>进行中</button>
+      <button type="button" class="legend-item" data-status="todo"><i style="background:#777777"></i>未学习</button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

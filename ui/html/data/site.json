@@ -1,0 +1,2371 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-23T11:23:09+00:00",
+    "source": {
+      "name": "cann/cann-learning-hub",
+      "url": "https://gitcode.com/cann/cann-learning-hub",
+      "branch": "master",
+      "commit": "eae8241e2af3",
+      "commitTitle": "docs(计算机组成原理): 修正 README 三处文字缺陷（重复词/术语缺字/量词）",
+      "commitDate": "2026-12-23T17:31:25+08:00",
+      "display": "cann/cann-learning-hub",
+      "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
+    },
+    "cannVersion": "9.0.0",
+    "cannVersionDate": "2026.06.30",
+    "stats": {
+      "blogs": 54,
+      "researchers": 1,
+      "tracks": 5,
+      "collaborations": 13,
+      "atomic": 135,
+      "blogCategories": {
+        "算子": 27,
+        "推理": 23,
+        "训练": 4
+      }
+    },
+    "stageTotal": 17
+  },
+  "intro": "cann-learning-hub 是 CANN（Compute Architecture for Neural Networks）生态的官方开源学习中心仓库，聚焦 NPU 加速计算开发能力培养，汇聚从入门到进阶的全栈学习资源。",
+  "firstCourse": {
+    "eyebrow": "CANN 第一课",
+    "title": "CANN 基础（第一课）",
+    "subtitle": "CANN 基础与环境",
+    "desc": "本课程是 CANN 生态的入门通识课，面向零基础初学者，用大量生活化比喻和图文讲解，让你像读故事一样理解 AI、NPU 和 CANN。课程以 Jupyter Notebook 形式提供，支持在线交互式运行。",
+    "level": "入门级",
+    "duration": "约 2 小时",
+    "count": 5,
+    "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/quick_start/cann_basics",
+    "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/cann_basics&scanFilePath=quick_start/cann_basics/01_ai_basics.ipynb",
+    "lessons": [
+      {
+        "title": "人工智能基础",
+        "desc": "AI 发展历程、算子概念（名称/类型/Tensor/shape）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/cann_basics/01_ai_basics.ipynb",
+        "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/cann_basics&scanFilePath=quick_start/cann_basics/01_ai_basics.ipynb"
+      },
+      {
+        "title": "什么是 NPU",
+        "desc": "昇腾 NPU 硬件架构：DaVinci 核心、AI Core / Vector / Cube 计算单元",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/cann_basics/02_what_is_npu.ipynb",
+        "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/cann_basics&scanFilePath=quick_start/cann_basics/02_what_is_npu.ipynb"
+      },
+      {
+        "title": "什么是 CANN",
+        "desc": "CANN 异构计算架构与软件栈：分层架构、Ascend C、torch_npu 适配",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/cann_basics/03_what_is_cann.ipynb",
+        "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/cann_basics&scanFilePath=quick_start/cann_basics/03_what_is_cann.ipynb"
+      },
+      {
+        "title": "NPU 实践",
+        "desc": "Hello NPU、张量运算、矩阵乘法性能对比、Batch 运算、图像高斯模糊卷积",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/cann_basics/04_npu_practice.ipynb",
+        "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/cann_basics&scanFilePath=quick_start/cann_basics/04_npu_practice.ipynb"
+      },
+      {
+        "title": "MNIST 手写数字识别（可选）",
+        "desc": "你的第一个模型训练：数据加载 → 模型构建 → 训练 → 评估，配套 SwanLab 可视化",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/swanlab_examples/mnist/mnist.ipynb",
+        "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=contrib/tutorials/swanlab_examples/mnist/mnist.ipynb&repo_name=cann/cann-learning-hub"
+      }
+    ]
+  },
+  "news": [
+    {
+      "date": "2026/09",
+      "title": "大模型 RL 训练系列教程",
+      "desc": "使用 verl + GRPO 完成 Qwen3-1.7B Wordle 强化学习训练",
+      "text": "新增大模型 RL 训练系列教程，使用 verl + GRPO 完成 Qwen3-1.7B Wordle 强化学习训练",
+      "tag": "NEW",
+      "url": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline"
+    },
+    {
+      "date": "2026/09",
+      "title": "面向高性能计算的数据结构",
+      "desc": "",
+      "text": "新增面向高性能计算的数据结构课程",
+      "tag": "NEW",
+      "url": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/data_structure_for_hpc"
+    },
+    {
+      "date": "2026/08",
+      "title": "新增 PyPTO、PyASC、CANNBot、TorchAir、GE、AutoFusion、HCCL 系列教程",
+      "desc": "",
+      "text": "新增 PyPTO、PyASC、CANNBot、TorchAir、GE、AutoFusion、HCCL 系列教程",
+      "tag": "NEW",
+      "url": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pypto_development"
+    },
+    {
+      "date": "2026/08",
+      "title": "大模型训练系列课程",
+      "desc": "（SFT 初阶）",
+      "text": "新增大模型训练系列课程（SFT 初阶）",
+      "tag": "NEW",
+      "url": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline"
+    },
+    {
+      "date": "2026/07",
+      "title": "Ascend C 算子开发（Kernel 直调版）",
+      "desc": "大模型推理系列、Conv 算子实战",
+      "text": "新增 Ascend C 算子开发（Kernel 直调版）、大模型推理系列、Conv 算子实战",
+      "tag": "NEW",
+      "url": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development_light"
+    },
+    {
+      "date": "2026/06",
+      "title": "在线体验适配 CANN 9.0.0",
+      "desc": "",
+      "text": "在线体验适配 CANN 9.0.0",
+      "tag": "UPDATE",
+      "url": "https://gitcode.com/cann/cann-learning-hub#news"
+    },
+    {
+      "date": "2026/03",
+      "title": "cann-learning-hub 首次上线",
+      "desc": "",
+      "text": "cann-learning-hub 首次上线",
+      "tag": "HOT",
+      "url": "https://gitcode.com/cann/cann-learning-hub#news"
+    }
+  ],
+  "prerequisites": [
+    {
+      "name": "Python",
+      "need": "变量、函数、类、模块，能读懂并运行脚本",
+      "resource": "廖雪峰 Python 教程 ｜ B站搜索「黑马程序员 Python」",
+      "related": "全部课程"
+    },
+    {
+      "name": "NumPy / PyTorch",
+      "need": "会创建张量、做矩阵运算，了解 Tensor 基本操作",
+      "resource": "NumPy 官方快速入门 ｜ PyTorch 官方教程 ｜ 李沐《动手学深度学习》",
+      "related": "01 人工智能基础、04 NPU 实践、推理/训练/推荐主线"
+    },
+    {
+      "name": "C / C++",
+      "need": "指针、函数、编译链接，能读懂 C++ 源码",
+      "resource": "菜鸟教程 C++ ｜ B站搜索「黑马程序员 C++」",
+      "related": "Ascend C 算子开发主线"
+    },
+    {
+      "name": "Linux 基础",
+      "need": "常用命令、环境变量，能在服务器上运行程序",
+      "resource": "韩顺平《一周学会 Linux》 ｜ 尚硅谷 Linux 教程",
+      "related": "全部实践课程"
+    },
+    {
+      "name": "数学基础",
+      "need": "矩阵运算、梯度概念",
+      "resource": "宋浩《线性代数》 ｜ 备选：MIT 18.06 线性代数（英文）",
+      "related": "深度学习、模型训练"
+    },
+    {
+      "name": "深度学习概念",
+      "need": "神经网络、反向传播，知道模型怎么训练和推理",
+      "resource": "吴恩达《深度学习专项》 ｜ 李沐《动手学深度学习》",
+      "related": "01 人工智能基础、推理/训练主线"
+    },
+    {
+      "name": "Git",
+      "need": "clone / commit / push / pull，会提交 PR",
+      "resource": "廖雪峰 Git 教程 ｜ Pro Git 中文版",
+      "related": "全部课程、社区贡献"
+    },
+    {
+      "name": "社区贡献",
+      "need": "了解社区行为准则、CLA 签署、Issue / PR 提交流程",
+      "resource": "CANN 社区贡献指南",
+      "related": "全部课程、社区共建"
+    }
+  ],
+  "prerequisitesShort": [
+    {
+      "name": "Python",
+      "need": "全部课程，第一课就用到"
+    },
+    {
+      "name": "NumPy / PyTorch",
+      "need": "第一课起，张量与矩阵运算"
+    },
+    {
+      "name": "C / C++",
+      "need": "进入算子开发主线时"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "training",
+      "color": "#4E63EE",
+      "soft": "#EEF1FF",
+      "icon": "layers",
+      "en": "TRAIN",
+      "name": "大模型训练",
+      "audience": "想做模型训练与微调",
+      "duration": "~16h",
+      "output": "SFT/RL 训练与微调能力",
+      "difficulty": 3,
+      "summary": "从微调实战到 SFT/RL 训练全流程，系统掌握大模型训练与性能优化能力。",
+      "stages": [
+        {
+          "title": "微调实战案例（SwanLab 共建）",
+          "duration": "按阶段学习",
+          "level": "初阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "医学模型微调",
+              "desc": "Qwen3 医学领域 SFT + SwanLab 可视化",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/qwen3_medical_sft",
+              "online": ""
+            },
+            {
+              "title": "ms-swift 框架微调",
+              "desc": "ms-swift 框架微调 + SwanLab 可视化",
+              "path": "https://docs.swanlab.cn/course/llm_train_course/03-sft/8.other_frameworks/ms-swift.html",
+              "online": ""
+            },
+            {
+              "title": "Qwen3-smolVLM 多模态微调",
+              "desc": "多模态拼接微调 + SwanLab 可视化",
+              "path": "https://docs.swanlab.cn/course/llm_train_course/06-multillm/2.qwen3_smolvlm_muxi/",
+              "online": ""
+            },
+            {
+              "title": "CosyVoice 语音微调",
+              "desc": "语音模型微调 + SwanLab 可视化",
+              "path": "https://docs.swanlab.cn/course/llm_train_course/07-audio/1.cosyvoice-sft/",
+              "online": ""
+            }
+          ],
+          "id": "微调实战案例（SwanLab 共建）-0",
+          "index": 0
+        },
+        {
+          "title": "SFT/RL 初阶课程",
+          "duration": "按阶段学习",
+          "level": "初阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "SFT 训练系列（初阶）",
+              "desc": "Wordle 任务与 SFT 原理 / TorchTitan-FSDP 框架与环境配置 / Qwen3-1.7B 基线训练与推理评测 / 融合算子接入与 Profiling 分析",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/sft_training_pipeline/README.md&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "RL 训练系列（初阶）",
+              "desc": "verl+vLLM-Ascend 环境与框架概览 / RL+GRPO 核心概念与 KL 稳定性 / Wordle Agent Loop 与奖励函数 / 训练指标监控与崩塌调优",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/rl_training_pipeline/README.md&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "SFT/RL 初阶课程-1",
+          "index": 1
+        },
+        {
+          "title": "SFT/RL 中阶课程",
+          "duration": "按阶段学习",
+          "level": "进阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "SFT 训练系列（中阶）",
+              "desc": "Attention 算子优化（SDPA→VarLen）/ Sequence Packing 与 TND 变长注意力 / FSDP·TP·CP 分布式通信与体积分析 / VarLen+CP 协同与 TP2/FSDP2 对比",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/sft_training_pipeline/README.md&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "RL 训练系列（中阶）",
+              "desc": "FSDP→TorchTitan-NPU FSDP2 后端切换 / FSDP2·offload·TND 变长注意力核心特性 / Wordle 三步训练实践 / 后端切换总结与排查",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/rl_training_pipeline/README.md&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "SFT/RL 中阶课程-2",
+          "index": 2
+        },
+        {
+          "title": "SFT/RL 高阶课程",
+          "duration": "按阶段学习",
+          "level": "高阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "SFT 训练系列（高阶）",
+              "desc": "计算图静态化与 AutoFuse 融合优化，selective AC 显存调优",
+              "path": "",
+              "online": ""
+            },
+            {
+              "title": "RL 训练系列（高阶）",
+              "desc": "性能基线搭建与瓶颈定位，FSDP2/TP/CP/PP 并行调优",
+              "path": "",
+              "online": ""
+            }
+          ],
+          "id": "SFT/RL 高阶课程-3",
+          "index": 3
+        }
+      ]
+    },
+    {
+      "id": "inference",
+      "color": "#088CB9",
+      "soft": "#E8F7FD",
+      "icon": "spark",
+      "en": "INFER",
+      "name": "大模型推理",
+      "audience": "想快速跑通大模型、做推理优化",
+      "duration": "~10h",
+      "output": "端到端推理调优能力",
+      "difficulty": 2,
+      "summary": "以 Qwen3 端到端推理案例为主线，理论课件 + 双模型实践双轨并行，自然贯通「跑通推理 → 发现瓶颈 → 融合优化 → 量化与算子 → 图模式调优」。",
+      "stages": [
+        {
+          "title": "跑通推理",
+          "duration": "约 3-4h",
+          "level": "初阶",
+          "goal": "在 NPU 上跑通大模型推理，建立 Baseline 并完成首次 Profiling。",
+          "courses": [
+            {
+              "title": "章节介绍",
+              "desc": "全流程概览，知道接下来要做什么",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/01_chapter_intro.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/01_chapter_intro.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "Baseline 推理",
+              "desc": "跑通 Qwen3-8B BF16 推理，感知大模型推理",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/02_baseline_inference.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/02_baseline_inference.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "Profiling 分析",
+              "desc": "对 Baseline 做 Profiling，定位 RMSNorm 等小算子链路瓶颈",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/03_profiling_analysis.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/03_profiling_analysis.ipynb&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "跑通推理-0",
+          "index": 0
+        },
+        {
+          "title": "融合优化与量化",
+          "duration": "约 4-6h",
+          "level": "进阶",
+          "goal": "走完「融合优化 → 量化 → 自定义算子接入」工程闭环。",
+          "courses": [
+            {
+              "title": "Dense RMSNorm NPU 融合优化",
+              "desc": "切换融合开关，A/B 对比验证算子融合的性能收益",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/04_npu_optimization.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/04_npu_optimization.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "量化 Qwen3-8B 模型",
+              "desc": "AMCT 工具导出 W8A8 权重 → 量化推理 → Profiling 定位 QuantBatchMatmulV3 瓶颈",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/05_quantization_qwen3_8b.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/05_quantization_qwen3_8b.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "自定义量化算子开发并接入 Qwen3-8B",
+              "desc": "用 Ascend C 实现 QmmCustom → 编译 → 替换瓶颈算子 → 验证收益",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/06_custom_matmul_operator_development_and_integration_with_qwen3_8b.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/06_custom_matmul_operator_development_and_integration_with_qwen3_8b.ipynb&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "融合优化与量化-1",
+          "index": 1
+        },
+        {
+          "title": "图模式调优与高级理论",
+          "duration": "按阶段学习",
+          "level": "高阶",
+          "goal": "掌握图执行模式调优与权重预取，系统理解大模型推理高级优化技术。",
+          "courses": [
+            {
+              "title": "图模式优化：GE Graph vs NPU Graph EX",
+              "desc": "对比 eager、ge_graph 与 npugraph_ex 三种执行模式，给出图后端选择建议",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/07_npu_graph_optimization.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/07_npu_graph_optimization.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "GE Graph o_proj 权重预取",
+              "desc": "固定 GE 图模式，对比 o_proj 权重预取关闭/16MiB/32MiB 三组性能收益",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/08_ge_o_proj_prefetch.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=tutorials/llm_inference/qwen3_8b/08_ge_o_proj_prefetch.ipynb&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "图模式调优与高级理论-2",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "id": "operator",
+      "color": "#7448EB",
+      "soft": "#F2ECFF",
+      "icon": "cpu",
+      "en": "OPERATOR",
+      "name": "算子开发",
+      "audience": "想掌握底层编程、做算子级优化",
+      "duration": "~20h",
+      "output": "自定义算子开发与接入",
+      "difficulty": 3,
+      "summary": "从「10 分钟体验算子」到系统掌握 Ascend C 编程范式，具备自定义算子开发与工程化能力。",
+      "stages": [
+        {
+          "title": "体验算子",
+          "duration": "约 2h",
+          "level": "初阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "10 分钟体验自定义算子",
+              "desc": "第一个自定义算子开发，感知 Ascend C 编写与编译全流程",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/first_custom_operator/first_custom_operator.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/first_custom_operator&scanFilePath=quick_start/first_custom_operator/first_custom_operator.ipynb"
+            },
+            {
+              "title": "10 分钟体验算子 API 调用",
+              "desc": "第一个算子调用，感知算子调用与价值",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/quick_start/first_operator_api_call/first_operator_api_call.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=quick_start/first_operator_api_call&scanFilePath=quick_start/first_operator_api_call/first_operator_api_call.ipynb"
+            }
+          ],
+          "id": "体验算子-0",
+          "index": 0
+        },
+        {
+          "title": "系统学习",
+          "duration": "约 12h",
+          "level": "进阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "Ascend C 算子开发系列（Kernel 直调版）",
+              "desc": "算子基础概念、编程范式、Vector/Cube/融合算子开发与调试调优",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development_light",
+              "online": "./tutorials/ascendc_operator_development_light"
+            }
+          ],
+          "id": "系统学习-1",
+          "index": 1
+        },
+        {
+          "title": "算子开发实战",
+          "duration": "按阶段学习",
+          "level": "进阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "Ascend C 算子开发系列（算子工程版）",
+              "desc": "工程化开发流程、开源社区贡献规范与玩法",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development",
+              "online": "./tutorials/ascendc_operator_development"
+            },
+            {
+              "title": "Vector 算子开发",
+              "desc": "Vector 算子开发实战",
+              "path": "",
+              "online": ""
+            },
+            {
+              "title": "Conv 算子开发实战",
+              "desc": "卷积算子开发核心概念与实践",
+              "path": "",
+              "online": ""
+            },
+            {
+              "title": "MC2 融合算子实战",
+              "desc": "Matmul/Conv/通算融合等典型算子实战",
+              "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/MC2_fused_operator_development",
+              "online": "./tutorials/MC2_fused_operator_development"
+            }
+          ],
+          "id": "算子开发实战-2",
+          "index": 2
+        },
+        {
+          "title": "算子性能优化",
+          "duration": "按阶段学习",
+          "level": "进阶",
+          "goal": "通过典型算子实践，掌握从性能基线、瓶颈分析到分步优化与精度校验的调优流程。",
+          "courses": [
+            {
+              "title": "Vector 算子优化",
+              "desc": "逐元素、归约、归一化与路由算子的 RegBase 改写、融合、多核并行及访存优化",
+              "path": "https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/gelu_eltwise_regbase_story",
+              "online": ""
+            },
+            {
+              "title": "矩阵乘算子优化",
+              "desc": "矩阵乘与分组矩阵乘的 Tiling、数据搬运、尾轮负载均衡及低精度量化",
+              "path": "https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/matmul_story",
+              "online": ""
+            },
+            {
+              "title": "Cube/Vector 融合优化",
+              "desc": "极简 FA 的 CV 核融合优化实践、全量化 FA 实现、注意力残差的模板选择与两阶段流水，以及 KDA 的 Chunkwise 并行",
+              "path": "https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/flash_attn_lite_story",
+              "online": ""
+            },
+            {
+              "title": "通信与计算融合优化",
+              "desc": "MoE Token 分发与合并中的通信、计算融合及性能优化",
+              "path": "https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/moe_dispatch_and_combine_story",
+              "online": ""
+            },
+            {
+              "title": "SIMD VF、SIMT 与 Scalar 优化专题",
+              "desc": "SIMD VF 广播、归约与数据变换；SIMT 不规则访存与并行计数；ScalarBound 诊断及标量开销优化",
+              "path": "https://gitcode.com/cann/cann-samples/tree/master/Samples/2_Performance/simd_vf_story",
+              "online": ""
+            }
+          ],
+          "id": "算子性能优化-3",
+          "index": 3
+        }
+      ]
+    },
+    {
+      "id": "appdev",
+      "color": "#1D6CEB",
+      "soft": "#EAF2FF",
+      "icon": "phone",
+      "en": "APP",
+      "name": "应用开发（离线推理）",
+      "audience": "想做 ACL 离线推理与应用部署",
+      "duration": "~6h",
+      "output": "ATC 编译 + ACL 推理 + 调优",
+      "difficulty": 2,
+      "summary": "以 YOLOv13 目标检测为例，走通 ONNX 导出 → ATC 离线编译 → ACL 推理 → 性能调优全流程，掌握昇腾应用开发核心能力。",
+      "stages": [
+        {
+          "title": "YOLOv13 离线推理实战",
+          "duration": "约 4h",
+          "level": "初阶",
+          "goal": "在昇腾 NPU 上完成 YOLOv13 端到端离线推理，掌握 ATC 模型编译与 ACL 推理应用开发。",
+          "courses": [
+            {
+              "title": "章节介绍",
+              "desc": "学习目标、流程和目录说明",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/01_chapter_intro.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=reference_practice/yolov13_offline_inference/01_chapter_intro.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "环境准备与模型转换",
+              "desc": "准备 YOLOv13、导出 ONNX 并使用 ATC 生成 OM",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/02_model_prepare.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=reference_practice/yolov13_offline_inference/02_model_prepare.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "ACL 离线推理",
+              "desc": "编译并运行 ACL C++ 推理程序",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/03_acl_offline_inference.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=reference_practice/yolov13_offline_inference/03_acl_offline_inference.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "结果处理与性能调优",
+              "desc": "后处理、可视化和多流参数调优",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/04_result_and_tuning.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=reference_practice/yolov13_offline_inference/04_result_and_tuning.ipynb&repo_name=cann/cann-learning-hub"
+            },
+            {
+              "title": "章节练习",
+              "desc": "巩固模型转换、推理和调优知识",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/05_chapter_practice.ipynb",
+              "online": "https://gitcode.com/org/cann/cannlab/environment?folder=/mnt/workspace/gitCode/cann/cann-learning-hub&autoverify=1&repo_url=https://gitcode.com/cann/cann-learning-hub.git&file=reference_practice/yolov13_offline_inference/05_chapter_practice.ipynb&repo_name=cann/cann-learning-hub"
+            }
+          ],
+          "id": "YOLOv13 离线推理实战-0",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "id": "recsys",
+      "color": "#008B79",
+      "soft": "#E7F9F4",
+      "icon": "bars",
+      "en": "RECSYS",
+      "name": "推荐系统",
+      "audience": "想做推荐/召回业务落地",
+      "duration": "~8h",
+      "output": "CTR 排序 + 召回全链路",
+      "difficulty": 2,
+      "summary": "基于 Torch-RecHub 跑通推荐系统全链路：排序 → 召回 → 多任务 → 工程化 → NPU 推理优化。",
+      "stages": [
+        {
+          "title": "跑通 CTR",
+          "duration": "约 2h",
+          "level": "初阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "QuickStart：CTR 预测（DeepFM）",
+              "desc": "DataFrame → Feature → DeepFM → CTRTrainer → AUC",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb"
+            }
+          ],
+          "id": "跑通 CTR-0",
+          "index": 0
+        },
+        {
+          "title": "进阶建模",
+          "duration": "约 4h",
+          "level": "进阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "序列兴趣建模：DIN",
+              "desc": "历史行为序列、SequenceFeature 与 DIN attention",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/01_Ranking_DIN.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/01_Ranking_DIN.ipynb"
+            },
+            {
+              "title": "匹配/召回：DSSM + Annoy",
+              "desc": "双塔召回与向量 Top-K 检索",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/02_Matching_DSSM.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/02_Matching_DSSM.ipynb"
+            },
+            {
+              "title": "多任务学习：MMOE",
+              "desc": "多目标建模、expert、gate 与 tower",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb"
+            }
+          ],
+          "id": "进阶建模-1",
+          "index": 1
+        },
+        {
+          "title": "工程化",
+          "duration": "约 2h",
+          "level": "进阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "实验跟踪：WandB / SwanLab / TensorBoardX",
+              "desc": "WandB / SwanLab / TensorBoardX 轻量实验跟踪",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb"
+            },
+            {
+              "title": "模型导出与推理验证：ONNX",
+              "desc": "ONNX 导出、ONNXRuntime 推理验证和量化入口",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/05_Model_Export_and_Serving.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/05_Model_Export_and_Serving.ipynb"
+            }
+          ],
+          "id": "工程化-2",
+          "index": 2
+        },
+        {
+          "title": "NPU 推理优化",
+          "duration": "约 1h",
+          "level": "高阶",
+          "goal": "",
+          "courses": [
+            {
+              "title": "DIN 多进程控核推理",
+              "desc": "多进程（spawn Pool）运行 DIN 推理，通过 TorchAir ge.aicoreNum 整图控核，含 1000 请求基准与 latency 统计",
+              "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/10_NPU_DIN_Inference_MultiInstance_CoreControl.ipynb",
+              "online": "https://ai.gitcode.com/user/username/notebookcann?repoUrl=https://gitcode.com/cann/cann-learning-hub.git&ttl=120&diskSize=40Gi&path=contrib/tutorials/torch-rechub&scanFilePath=contrib/tutorials/torch-rechub/10_NPU_DIN_Inference_MultiInstance_CoreControl.ipynb"
+            }
+          ],
+          "id": "NPU 推理优化-3",
+          "index": 3
+        }
+      ]
+    }
+  ],
+  "knowledgeMap": [
+    {
+      "name": "AI 应用",
+      "rows": [
+        {
+          "name": "推荐系统",
+          "levels": [
+            [
+              {
+                "title": "CTR 预测",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb"
+              },
+              {
+                "title": "DIN",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/01_Ranking_DIN.ipynb"
+              },
+              {
+                "title": "DSSM",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/02_Matching_DSSM.ipynb"
+              },
+              {
+                "title": "MMOE",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb"
+              },
+              {
+                "title": "实验跟踪",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb"
+              },
+              {
+                "title": "模型导出",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/05_Model_Export_and_Serving.ipynb"
+              }
+            ],
+            [
+              {
+                "title": "DIN 多进程控核推理",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/10_NPU_DIN_Inference_MultiInstance_CoreControl.ipynb"
+              }
+            ],
+            []
+          ]
+        },
+        {
+          "name": "应用开发",
+          "levels": [
+            [
+              {
+                "title": "YOLOv13 离线推理",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/yolov13_offline_inference"
+              }
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "AI 应用开发",
+          "levels": [
+            [
+              {
+                "title": "AI 应用开发实践",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/ai_application_development"
+              },
+              {
+                "title": "RAG 知识库问答",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/ai_application_development/rag_knowledge_base.ipynb"
+              }
+            ],
+            [],
+            []
+          ]
+        }
+      ],
+      "levels": [
+        [
+          {
+            "title": "CTR 预测",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb"
+          },
+          {
+            "title": "DIN",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/01_Ranking_DIN.ipynb"
+          },
+          {
+            "title": "DSSM",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/02_Matching_DSSM.ipynb"
+          },
+          {
+            "title": "MMOE",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb"
+          },
+          {
+            "title": "实验跟踪",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb"
+          },
+          {
+            "title": "模型导出",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/05_Model_Export_and_Serving.ipynb"
+          },
+          {
+            "title": "YOLOv13 离线推理",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/yolov13_offline_inference"
+          },
+          {
+            "title": "AI 应用开发实践",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/ai_application_development"
+          },
+          {
+            "title": "RAG 知识库问答",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/ai_application_development/rag_knowledge_base.ipynb"
+          }
+        ],
+        [
+          {
+            "title": "DIN 多进程控核推理",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/10_NPU_DIN_Inference_MultiInstance_CoreControl.ipynb"
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "name": "AI 框架",
+      "rows": [
+        {
+          "name": "大模型推理",
+          "levels": [
+            [
+              {
+                "title": "大模型推理初级",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/intermediate"
+              },
+              {
+                "title": "Qwen3_1.7B 实践",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_1.7B"
+              }
+            ],
+            [
+              {
+                "title": "大模型推理中级",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/intermediate"
+              },
+              {
+                "title": "Qwen3-8B 实践",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/qwen3_8b"
+              }
+            ],
+            [
+              {
+                "title": "大模型推理高级",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/advance"
+              },
+              {
+                "title": "Sana-Video",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/model_inference_optimization/sana_video"
+              },
+              {
+                "title": "PyTorch 算子优化",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/pytorch_online_inference_operator_optimize"
+              }
+            ]
+          ]
+        },
+        {
+          "name": "大模型训练",
+          "levels": [
+            [
+              {
+                "title": "SFT 初阶",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline"
+              },
+              {
+                "title": "RL 初阶",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline"
+              },
+              {
+                "title": "SwanLab 微调",
+                "path": "https://gitcode.com/cann/cann-learning-hub#swanlab"
+              }
+            ],
+            [
+              {
+                "title": "SFT 进阶",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline"
+              },
+              {
+                "title": "RL 进阶",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline"
+              }
+            ],
+            []
+          ]
+        },
+        {
+          "name": "图框架",
+          "levels": [
+            [
+              {
+                "title": "GE 图引擎",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development"
+              },
+              {
+                "title": "TorchAir",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/TorchAir_development"
+              },
+              {
+                "title": "AutoFusion",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development"
+              }
+            ],
+            [
+              {
+                "title": "GE 图编译与优化",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development"
+              },
+              {
+                "title": "TorchAir 进阶",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/TorchAir_development/README.md"
+              },
+              {
+                "title": "AutoFusion 融合原理",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development/02_autofusion_principles"
+              }
+            ],
+            [
+              {
+                "title": "GE 实践与问题定位",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development/05_practice_and_troubleshooting"
+              },
+              {
+                "title": "TorchAir 实践",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/TorchAir_development/04_advanced_features"
+              },
+              {
+                "title": "AutoFusion 实战",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development/03_practice_and_debugging"
+              }
+            ]
+          ]
+        }
+      ],
+      "levels": [
+        [
+          {
+            "title": "大模型推理初级",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/intermediate"
+          },
+          {
+            "title": "Qwen3_1.7B 实践",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_1.7B"
+          },
+          {
+            "title": "SFT 初阶",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline"
+          },
+          {
+            "title": "RL 初阶",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline"
+          },
+          {
+            "title": "SwanLab 微调",
+            "path": "https://gitcode.com/cann/cann-learning-hub#swanlab"
+          },
+          {
+            "title": "GE 图引擎",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development"
+          },
+          {
+            "title": "TorchAir",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/TorchAir_development"
+          },
+          {
+            "title": "AutoFusion",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development"
+          }
+        ],
+        [
+          {
+            "title": "大模型推理中级",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/intermediate"
+          },
+          {
+            "title": "Qwen3-8B 实践",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/qwen3_8b"
+          },
+          {
+            "title": "SFT 进阶",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline"
+          },
+          {
+            "title": "RL 进阶",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline"
+          },
+          {
+            "title": "GE 图编译与优化",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development"
+          },
+          {
+            "title": "TorchAir 进阶",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/TorchAir_development/README.md"
+          },
+          {
+            "title": "AutoFusion 融合原理",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development/02_autofusion_principles"
+          }
+        ],
+        [
+          {
+            "title": "大模型推理高级",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/slides/advance"
+          },
+          {
+            "title": "Sana-Video",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/model_inference_optimization/sana_video"
+          },
+          {
+            "title": "PyTorch 算子优化",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/pytorch_online_inference_operator_optimize"
+          },
+          {
+            "title": "GE 实践与问题定位",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ge_development/05_practice_and_troubleshooting"
+          },
+          {
+            "title": "TorchAir 实践",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/TorchAir_development/04_advanced_features"
+          },
+          {
+            "title": "AutoFusion 实战",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/autofusion_development/03_practice_and_debugging"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "算子开发",
+      "rows": [
+        {
+          "name": "算子开发 · Ascend C",
+          "levels": [
+            [
+              {
+                "title": "Ascend C算子开发系列（Kernel 直调版）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development_light"
+              },
+              {
+                "title": "Ascend C算子开发系列(工程版)",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development"
+              }
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "算子开发 · PyASC",
+          "levels": [
+            [
+              {
+                "title": "PyASC 初级（概述/核函数基础）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+              }
+            ],
+            [
+              {
+                "title": "PyASC 中级（Vector/Matmul）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+              }
+            ],
+            [
+              {
+                "title": "PyASC 高级（融合/调优）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+              }
+            ]
+          ]
+        },
+        {
+          "name": "算子开发 · PyPTO",
+          "levels": [
+            [
+              {
+                "title": "PyPTO 初级（概述/基础/实践）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pypto_development"
+              }
+            ],
+            [
+              {
+                "title": "PyPTO 进阶（中高级算子实践）",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pypto_development"
+              }
+            ],
+            []
+          ]
+        },
+        {
+          "name": "算子开发实战（Ascend 950）",
+          "levels": [
+            [],
+            [
+              {
+                "title": "Conv 实战",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/conv_operator_development"
+              }
+            ],
+            [
+              {
+                "title": "MC2 融合算子",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/MC2_fused_operator_development"
+              }
+            ]
+          ]
+        },
+        {
+          "name": "CANNBot",
+          "levels": [
+            [
+              {
+                "title": "CANNBot技能仓",
+                "path": "https://gitcode.com/cann/cannbot-skills"
+              },
+              {
+                "title": "CANNBot零基础",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+              }
+            ],
+            [
+              {
+                "title": "CANNBot中级",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+              }
+            ],
+            [
+              {
+                "title": "CANNBot高级",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+              }
+            ]
+          ]
+        }
+      ],
+      "levels": [
+        [
+          {
+            "title": "Ascend C算子开发系列（Kernel 直调版）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development_light"
+          },
+          {
+            "title": "Ascend C算子开发系列(工程版)",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/ascendc_operator_development"
+          },
+          {
+            "title": "PyASC 初级（概述/核函数基础）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+          },
+          {
+            "title": "PyPTO 初级（概述/基础/实践）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pypto_development"
+          },
+          {
+            "title": "CANNBot技能仓",
+            "path": "https://gitcode.com/cann/cannbot-skills"
+          },
+          {
+            "title": "CANNBot零基础",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+          }
+        ],
+        [
+          {
+            "title": "PyASC 中级（Vector/Matmul）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+          },
+          {
+            "title": "PyPTO 进阶（中高级算子实践）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pypto_development"
+          },
+          {
+            "title": "Conv 实战",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/conv_operator_development"
+          },
+          {
+            "title": "CANNBot中级",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+          }
+        ],
+        [
+          {
+            "title": "PyASC 高级（融合/调优）",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/pyasc_operator_development"
+          },
+          {
+            "title": "MC2 融合算子",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/MC2_fused_operator_development"
+          },
+          {
+            "title": "CANNBot高级",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/CANNBot/README.md"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "通信与工具",
+      "rows": [
+        {
+          "name": "通信",
+          "levels": [
+            [
+              {
+                "title": "HiXL 单边通信",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hixl_development"
+              },
+              {
+                "title": "集合通信",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hccl_development"
+              }
+            ],
+            [
+              {
+                "title": "HiXL 传输优化",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hixl_development"
+              },
+              {
+                "title": "HCCL 算子开发",
+                "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hccl_development"
+              }
+            ],
+            [
+              {
+                "title": "HCCL AIV 引擎算子开发",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/hccl_development/slides/07_hccl_aiv_engine.pdf"
+              },
+              {
+                "title": "AI 大集群问题定位",
+                "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/hccl_development/slides/08_troubleshooting_hccl_for_ai_clusters.pdf"
+              }
+            ]
+          ]
+        }
+      ],
+      "levels": [
+        [
+          {
+            "title": "HiXL 单边通信",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hixl_development"
+          },
+          {
+            "title": "集合通信",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hccl_development"
+          }
+        ],
+        [
+          {
+            "title": "HiXL 传输优化",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hixl_development"
+          },
+          {
+            "title": "HCCL 算子开发",
+            "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/hccl_development"
+          }
+        ],
+        [
+          {
+            "title": "HCCL AIV 引擎算子开发",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/hccl_development/slides/07_hccl_aiv_engine.pdf"
+          },
+          {
+            "title": "AI 大集群问题定位",
+            "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/hccl_development/slides/08_troubleshooting_hccl_for_ai_clusters.pdf"
+          }
+        ]
+      ]
+    }
+  ],
+  "teaching": {
+    "general": [
+      {
+        "id": "plan-0",
+        "name": "一天营",
+        "duration": "1 天 ≈ 6.5h",
+        "allocation": "理论 2.5h + 实践 1h + 结业作业 2~3h",
+        "mainline": "add_rms_norm（矢量单算子，功能跑通）→ 可选性能优化",
+        "audience": "零基础、时间有限、希望一天体验 NPU 算子开发的工程师",
+        "prerequisites": "C/C++ 基础；了解Makefile/GIT操作等",
+        "outcome": "独立完成矢量算子开发，功能跑通",
+        "outline": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_one_day_bootcamp.md",
+        "outlineTitle": ""
+      },
+      {
+        "id": "plan-1",
+        "name": "两天营",
+        "duration": "2 天 ≈ 16h",
+        "allocation": "理论 7h + 实践 7h（每讲 1:1 配实践）+ 结业作业 2~3h",
+        "mainline": "add_rms_norm（矢量单算子，Qwen3-1.7B 场景）→ 可选 PyTorch 接入 / 性能优化",
+        "audience": "有 C/C++ 基础、希望快速了解 NPU 算子开发的工程师",
+        "prerequisites": "C/C++ 基础；了解Makefile/GIT操作等",
+        "outcome": "独立完成矢量算子开发（Qwen3-1.7B 场景），理解 NPU 编程模型",
+        "outline": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_two_days_bootcamp.md",
+        "outlineTitle": ""
+      },
+      {
+        "id": "plan-2",
+        "name": "两周营",
+        "duration": "10 个工作日 ≈ 60h",
+        "allocation": "理论 20h + 实践 40h（D1–D8 上午理论 2h + 下午实践 2~4h；D7 全天调试调优上下两讲）",
+        "mainline": "add_rms_norm + quant_matmul（双算子，与 Qwen3-1.7B 大模型匹配）+ 必选 PyTorch 集成 + 可选优化",
+        "audience": "有一定编程基础、希望系统掌握 NPU 算子开发与优化的工程师",
+        "prerequisites": "C/C++ 基础；了解Makefile/GIT操作等",
+        "outcome": "独立完成矢量+矩阵双算子开发，并集成到 PyTorch 框架",
+        "outline": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_two_weeks_bootcamp.md",
+        "outlineTitle": ""
+      },
+      {
+        "id": "plan-3",
+        "name": "四周营",
+        "duration": "20 个工作日 ≈ 120h",
+        "allocation": "理论约 35h + 实践约 55h + 结业大作业与社区任务约 30h（上午理论 / 下午实践为主，含多个纯实践半日与全天实践日）",
+        "mainline": "add_rms_norm（QWen3-1.7B 场景）+ 必选整网集成 + 必选性能优化 + 必选社区任务；课内覆盖矢量 / 矩阵 / 融合算子与 AclGraph/GE 图接入",
+        "audience": "有一定编程基础、希望系统完整掌握 CANN 训推与算子开发全流程的工程师（无需先修其他启航营）",
+        "prerequisites": "C/C++ 基础；了解Makefile/GIT操作等",
+        "outcome": "独立完成 add_rms_norm 开发（QWen3-1.7B）、整网集成与性能优化，并完成一项社区任务",
+        "outline": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_four_weeks_bootcamp.md",
+        "outlineTitle": ""
+      }
+    ],
+    "topics": [
+      {
+        "title": "模型部署与优化专题",
+        "status": "已就绪——《AI 模型部署与工程实践》（4 次课 × 4h ≈ 16h，理论 : 实践 1:1，面向大模型推理优化与昇腾 NPU 入门）",
+        "ready": true,
+        "link": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/ai_model_deployment_and_engineering_practice.md",
+        "linkTitle": "ai_model_deployment_and_engineering_practice.md"
+      },
+      {
+        "title": "Ascend C 算子（A2/A3）开发与优化专题",
+        "status": "大纲已就绪（5 天培训 + 2 天校园赛：编程模型 → 矢量/矩阵算子 → 调试调优 → 极致性能双案例）",
+        "ready": true,
+        "link": "https://gitcode.com/cann/cann-learning-hub/tree/master/standard_course/00_atomic_courses/04_ops_programming/01_ascendc/a2a3",
+        "linkTitle": "01_ascendc/a2a3"
+      },
+      {
+        "title": "Ascend C 算子（Ascend 950）开发与优化专题",
+        "status": "大纲待规划",
+        "ready": false,
+        "link": "https://gitcode.com/cann/cann-learning-hub/tree/master/standard_course/00_atomic_courses/04_ops_programming/01_ascendc/ascend950",
+        "linkTitle": "01_ascendc/ascend950"
+      },
+      {
+        "title": "PyPTO 算子开发与优化专题",
+        "status": "大纲待规划",
+        "ready": false,
+        "link": "https://gitcode.com/cann/cann-learning-hub/tree/master/standard_course/00_atomic_courses/04_ops_programming/02_pypto",
+        "linkTitle": "02_pypto"
+      },
+      {
+        "title": "CANNBot DSL 算子开发与优化专题",
+        "status": "大纲待规划",
+        "ready": false,
+        "link": "",
+        "linkTitle": ""
+      },
+      {
+        "title": "通信算子开发与优化专题",
+        "status": "大纲待规划",
+        "ready": false,
+        "link": "",
+        "linkTitle": ""
+      }
+    ],
+    "traditional": [
+      {
+        "title": "计算机组成原理 / 计算机组成与系统结构",
+        "subtitle": "课程十四；2024 版 64 学时 + 未来学院版 80 学时，双版适配",
+        "mode": "M2/M5 + 专题主讲",
+        "delivery": "新增 2~3 学时专题\"从 CPU 到 NPU——AI 算力底座与 Ascend C 实践\"（●：算力之问 → 芯片之芯 → 编程之道，两版通用；理论讲义已就绪：NPU 架构与 Ascend C 编程导论（64 页三篇），实践 quick_start）+ 五处小节扩充；未来学院版另享模块 8 并行架构 × NPU 实例深化与分层实验对接（试点首选）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_organization.md"
+      },
+      {
+        "title": "计算机体系结构",
+        "subtitle": "本科高年级/研究生，13 次大课",
+        "mode": "M2/M5 主讲融入",
+        "delivery": "\"AI 时代的体系结构挑战\"三幕剧三次主讲课（各 135 分钟）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_architecture.md"
+      },
+      {
+        "title": "计算机体系结构与硬件安全",
+        "subtitle": "天津大学网络空间安全拔尖创新班，64 学时 = 授课 48 + 实验 16",
+        "mode": "M2 + 实验融入（大纲原生内置）",
+        "delivery": "体系结构 × 硬件安全双线课：第 4 章\"并行与异构计算\"为 ● 昇腾/CANN 主讲章（8 课时：AI 大模型诉求与 CPU 困境 → GPU/NPU 与 SPMD+SIMD/SIMT → Ascend 950 架构设计 → CANN 异构计算架构 → Ascend C 算子编程（SIMD 为主、SIMT 为辅）→ 调试调优实践，约 6 学时主讲）＋ 第 7 章异构可信边界（◐）＋ 实验 1 昇腾运行基线与接口观测（全程 CANN）＋ 实验 3 教学 AI 加速器 RTL 改进（NPU 缓冲/调度思想教学化）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_architecture_and_hardware_security.md"
+      },
+      {
+        "title": "数字系统设计",
+        "subtitle": "独立成纲，建议先修《现代体系结构》",
+        "mode": "M2/M5 主讲融入（微结构层）",
+        "delivery": "三部分独立闭环：DNN 算法知识（硬件视角）→ \"结合 CANN 的数字系统设计\"9 课时（3×3）：算子→数据通路 / AI Core 微结构 RTL / CANN 工具链软硬闭环 → quant_matmul 结业大作业（参考启航营三档：判题跑通 + 微结构剖析[本课特色] + 可选 PyTorch 集成与持续优化）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/digital_system_design.md"
+      },
+      {
+        "title": "并行计算",
+        "subtitle": "计算机类本科，学时暂定 42 = 授课 26 + 实验 16，对标 ECE408",
+        "mode": "M2 + 实验融入（第四部分 ● 融入单元）",
+        "delivery": "传统并行主体（并行基础 / 并行算法 / OpenMP 共享存储 / MPI 消息传递）＋ 第四部分\"面向 AI 的并行计算\"● 昇腾/CANN 融入单元（第 6 章，暂定 2 课时：CPU 与 NPU 异构计算 → NPU 架构 → Ascend C 算子编程），主线为并行思想范式迁移（数据划分→Tiling / 通信计算重叠→双缓冲 / 归约→集合通信）；实验 3/4（NPU 认知 + Ascend C 算子开发调优，承载上机深度）＋ \"同一负载、四种范式\"结业大作业（串行→OpenMP→MPI→Ascend C）＋ CANNJudge 四档（sigmoid 必选入门 + add_rms_norm 功能/集成/优化三档可选，对齐启航营一天大作业）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/parallel_computing.md"
+      },
+      {
+        "title": "实时系统设计",
+        "subtitle": "中国科学技术大学",
+        "mode": "M2 单元植入",
+        "delivery": "传统实时理论主体 + Ascend C 算子编程 6 次 × 3 课时（A2/A3 主线 + 950 新特性）+ 时延确定性分析大作业",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/real_time_system_design.md"
+      },
+      {
+        "title": "计算机网络",
+        "subtitle": "华东师范大学",
+        "mode": "M2 单元植入",
+        "delivery": "\"AI 集群通信\"专题 2 学时 + 分布式大模型通信分析大作业",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_network.md"
+      },
+      {
+        "title": "AI 芯片技术",
+        "subtitle": "华东师范大学",
+        "mode": "M2 主讲 + 实验融入",
+        "delivery": "达芬奇架构实例解剖 3 学时 + CANN-Lab 双模实验（真板跑分/仿真解剖）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/ai_chip_technology.md"
+      },
+      {
+        "title": "人工智能通识课程",
+        "subtitle": "课程十三",
+        "mode": "● 整课植入",
+        "delivery": "\"从图灵到 CANN\"4 学时通识讲座（75 页课件已就绪：AI 来龙去脉 → 大模型计算本质 → 昇腾 NPU/CANN 底座）+ quick_start 体验实践",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/ai_general_education.md"
+      },
+      {
+        "title": "CANN 基础介绍",
+        "subtitle": "课程九；高校公选 / 新生研讨 / 企业入门培训，16 学时",
+        "mode": "● 整课复用",
+        "delivery": "独立 CANN 入门课（非学科融入课）：4 次上课 × 4 课时，理论讲义、实践作业与 CANNJudge 判题全部复用启航营两天营成熟素材（生态架构 → 训推 → 矢量算子 → PyTorch/CANNBot），教师零改造开课；亦为 AI 通识三讲（03-cann-signature-courses）的进阶出口",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/cann_basics_introduction.md"
+      },
+      {
+        "title": "AI背后的中国芯——国产AI芯片与智能计算",
+        "subtitle": "校企共建通识课，16 学时",
+        "mode": "● 整课共建（换芯不换课）",
+        "delivery": "四模块课序（AI 浪潮 → 算力底座 → 行业与格局 → 挑战未来）；第 5 次\"一键部署大模型\"高光实践（GitCode Notebook / ModelArts，零代码）；考核：参与 20 + 实践 30 + 产业短文 20 + 方案展示 30",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/chinas_chips_behind_ai.md"
+      },
+      {
+        "title": "现代电子技术基础",
+        "subtitle": "人工智能专业基础课，40 学时",
+        "mode": "M2 前沿拓展单元 + ◐ 对照卡",
+        "delivery": "传统电子技术主体（电路 / 模电 / 数电 / 数模混合 30 学时 + 仿真实验 3 个）＋ 前沿拓展 6 学时\"AI 芯片与 NPU 认知\"（●：电子技术视角 NPU 映射总表 1 讲 → CANNLab 上机 4 学时：npu-smi 对照 + CPU vs NPU 对比 + 认知报告）；贯穿全课的 ◐ 昇腾对照卡（SRAM ↔ UB/L1/L0、CMOS 功耗 ↔ TOPS/W、加法器 ↔ Cube、量化 ↔ INT8/FP8 等）",
+        "path": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/modern_electronics_fundamentals.md"
+      },
+      {
+        "title": "其余学科方向",
+        "subtitle": "DL 系统 / 图像处理 / 编译 / OS / 嵌入式 / 数值 / 计算科学 / 数据科学 / HPC 等",
+        "mode": "M2–M4",
+        "delivery": "方向性规划（见第七章全学科覆盖总表）",
+        "path": ""
+      }
+    ],
+    "brandGeneral": [
+      {
+        "title": "人工智能基本原理与工程实践 I（智能导论）",
+        "year": "大一",
+        "theory": "32",
+        "practice": "0",
+        "level": "L4→L3→L1 认知",
+        "stack": "L4 AI 应用：企业应用案例、深度学习（初级）· L3 AI 框架：PyTorch 框架基础（初级）· L1 NPU 架构：NPU 芯片概览（初级）",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能基本原理与工程实践 II（机器学习、深度学习、强化学习）",
+        "year": "大二",
+        "theory": "48",
+        "practice": "0",
+        "level": "L3→L2",
+        "stack": "L3 AI 框架：PyTorch 训练与推理（中级）· L2 加速库：Aclnn 算子库（ops-nn / ops-math）、Thrust/C++ 并行算法库、通信库 HCCL（中级）· L1 算子编程：Ascend C / PyPTO（初级）",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能基本原理与工程实践 III（形式语言、自然语言、语音技术）",
+        "year": "大二",
+        "theory": "80",
+        "practice": "0",
+        "level": "L2→L3",
+        "stack": "L2 加速库：领域加速库 ops-transformer（中级）· Aclnn 算子库（Embedding/Attention/FFT）（中级）· L3 AI 框架：模型推理（中级）· L1 算子编程：Ascend C / PyPTO（初级）",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能基本原理与工程实践 IV（视觉与生成式 AI、大模型与开源、数据工程）",
+        "year": "大三",
+        "theory": "80",
+        "practice": "0",
+        "level": "L2→L1",
+        "stack": "L1 算子编程：Ascend C / PyPTO（中级）· 通算融合算子编程（中高级）· L2 加速库：ops-transformer（中级）· 图引擎 GE（中高级）· L3 AI 框架：PyTorch 训推含量化（中高级）· 模型部署与优化案例（中高级）",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能基本原理与工程实践 V（系统与实践）",
+        "year": "大三",
+        "theory": "0",
+        "practice": "48",
+        "level": "L1→社区",
+        "stack": "L1 算子编程：Ascend C / PyPTO / CANNBot DSL / Triton（中级）· AI 训练和推理优化（中高级）· CANN 社区任务（算子交付 + Skill 反哺 + Issue→PR）",
+        "status": "规划中",
+        "path": ""
+      }
+    ],
+    "brandProfessional": [
+      {
+        "title": "并行计算与算子编程",
+        "year": "大三",
+        "theory": "48",
+        "practice": "0",
+        "level": "L1",
+        "stack": "L1 算子编程：Ascend C（中高级）· PyPTO（中高级）· PyAsc · CANNBot DSL · L1 NPU 架构：多级内存 / SIMD/SIMT · 算子最佳案例 · CANN 社区任务",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能芯片设计",
+        "year": "大三",
+        "theory": "48",
+        "practice": "0",
+        "level": "L1",
+        "stack": "L1 NPU 架构（中高级）——达芬奇架构、SIMD/SIMT 新同构、多级存储、片上互联",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "人工智能芯片与系统（AI Chips and Systems）",
+        "year": "大三",
+        "theory": "20",
+        "practice": "20",
+        "level": "L1→L2→L3",
+        "stack": "L1 NPU 架构（高级）：达芬奇架构、SIMD/SIMT、多级存储、灵衢总线、超节点 · L1 算子编程：Ascend C SIMD/SIMT/融合/通信编程（中高级→高级）· L2 加速库：HCCL、GE 图引擎（中级）· L3 AI 框架：算子入图/图模式（中级）· 软芯协同：CANN 四层垂直栈",
+        "status": "规划中",
+        "path": ""
+      },
+      {
+        "title": "昇腾 AI 与复杂系统数据智能",
+        "year": "大三",
+        "theory": "32",
+        "practice": "0",
+        "level": "L3→L4",
+        "stack": "L3 AI 框架：torch_npu 大模型训推、MindIE 部署推理（中高级）· L2 加速库：ATC 离线编译、入图优化、PD 分离 & KV 池化（中高级）· L1 算子编程：Ascend C 算子编程实践（中级）",
+        "status": "已排课",
+        "path": ""
+      },
+      {
+        "title": "AI 计算与神经网络计算架构实践",
+        "year": "研究生",
+        "theory": "28",
+        "practice": "36",
+        "level": "L1→L2→L3 全栈",
+        "stack": "L3 AI 框架：大模型训推全链路（预训练/SFT/RL→Qwen3 部署）（高级）· L2 加速库：入图/PD 分离/KV 池化/自动融合（高级）· L1 算子编程：Ascend C 双路线全体系（A2/A3 + 950）+ PyPTO + CANN Bot（中高级）· 社区：开源贡献（PR 合入）",
+        "status": "已排课",
+        "path": ""
+      }
+    ],
+    "collaboration": [
+      {
+        "category": "计算机组成原理与体系结构",
+        "school": "华中科技大学",
+        "title": "计算机组成原理与体系结构",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/computer_composition_and_architecture"
+      },
+      {
+        "category": "面向昇腾智算平台的智能计算系统",
+        "school": "东南大学",
+        "title": "面向国产智算平台的智能计算系统（Qwen 算子开发）",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/qwen_ops"
+      },
+      {
+        "category": "基于昇腾处理器的深度学习实验",
+        "school": "哈尔滨工业大学（威海）",
+        "title": "基于昇腾处理器的深度学习实验",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ascend_ai_lab"
+      },
+      {
+        "category": "《人工智能安全》项目化实践案例",
+        "school": "南京信息工程大学",
+        "title": "《人工智能安全》项目化实践案例",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ai_security_nuist"
+      },
+      {
+        "category": "昇腾 AI 端云协同与多模态综合实验",
+        "school": "上海交通大学",
+        "title": "昇腾 AI 端云协同与多模态综合实验",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ascend_multimodal_practice"
+      },
+      {
+        "category": "智能计算系统",
+        "school": "北京航空航天大学",
+        "title": "智能计算系统（机器学习系统）",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/machine_learning_system"
+      },
+      {
+        "category": "智能计算系统",
+        "school": "华南理工大学",
+        "title": "嵌入式智能计算课程",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ai_computing_embedded_system"
+      },
+      {
+        "category": "人工智能开源通识",
+        "school": "华东师范大学",
+        "title": "算子开发与应用",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/operator_development_and_application"
+      },
+      {
+        "category": "并行计算",
+        "school": "北京师范大学",
+        "title": "并行编程原理与实践",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/parallel_programming_principles_and_practice"
+      },
+      {
+        "category": "并行计算",
+        "school": "深圳职业技术大学",
+        "title": "并行计算：基于鲲鹏与昇腾的实践",
+        "status": "已迁移",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/parallel_computing_practices_on_kunpeng_ascend"
+      },
+      {
+        "category": "编译原理",
+        "school": "哈尔滨工业大学",
+        "title": "PyAsc 编译原理课程",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/pyasc_compiler_development"
+      },
+      {
+        "category": "数据结构与并行算法",
+        "school": "中国科学技术大学",
+        "title": "数据结构与算法设计（计算实践）",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/data_structures_compute"
+      },
+      {
+        "category": "数据结构与并行算法",
+        "school": "北京林业大学",
+        "title": "高性能计算数据结构课程",
+        "status": "已发布",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/data_structure_for_hpc"
+      }
+    ],
+    "atomic": {
+      "total": 135,
+      "levels": [
+        {
+          "name": "L1 应用层",
+          "beginner": 8,
+          "intermediate": 17,
+          "advanced": 19,
+          "total": 44,
+          "directions": "深度学习 / 计算机视觉 / 生成式 AI / 大语言模型 / 科学计算 / 推荐系统"
+        },
+        {
+          "name": "L2 框架层",
+          "beginner": 7,
+          "intermediate": 11,
+          "advanced": 11,
+          "total": 29,
+          "directions": "框架基础 / 训练技术 / 推理技术 / 图框架 / 进阶主题"
+        },
+        {
+          "name": "L3 加速库",
+          "beginner": 3,
+          "intermediate": 8,
+          "advanced": 2,
+          "total": 13,
+          "directions": "Aclnn / GE / 通信库 / C++ 并行算法 / Python 加速库"
+        },
+        {
+          "name": "L4 编程·编译·NPU 架构",
+          "beginner": 5,
+          "intermediate": 30,
+          "advanced": 14,
+          "total": 49,
+          "directions": "Ascend C / PyPTO / TileLang / PyAsc / CANNBot / NPU 架构"
+        }
+      ]
+    },
+    "links": {
+      "bootcamp": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/README.md",
+      "traditional": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/README.md",
+      "brand": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/README.md",
+      "atomic": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/00_atomic_courses/README.md",
+      "guide": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/README.md",
+      "newBooks": "https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/04_new_books/README.md"
+    }
+  },
+  "materials": {
+    "research": [
+      {
+        "title": "Qwen3-VL-2B LoRA 微调",
+        "author": "樵明朗、陈兴昊 / 北京航空航天大学 MC2 实验室",
+        "desc": "在单张昇腾 NPU 上完成 Qwen3-VL-2B LoRA 微调，贯通模型训练、权重保存、推理及视觉定位效果验证流程",
+        "date": "2026.10",
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/blogs/research_cases/qwen3_vl_lora_ascend",
+        "tags": [
+          "Qwen3-VL",
+          "LoRA",
+          "NPU"
+        ]
+      }
+    ],
+    "blogs": [
+      {
+        "title": "PyPTO+CANNBot 7 日交付实践：KDA 算子快速实现",
+        "desc": "PyPTO Tensor API + CANNBot Agent，7 天完成百灵 Ling-3.0-flash KDA 融合算子开发与调优",
+        "date": "2026.8",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/pypto_cannbot_kda_operator_delivery"
+      },
+      {
+        "title": "Reg 矢量计算编程优化实践",
+        "desc": "ZERO/ONE 寄存器布局将 BF16 拆为两组 FP32 计算链路，向量粒度与寄存器利用率翻倍",
+        "date": "2026.8",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/reg_vector_programming_optimization"
+      },
+      {
+        "title": "昇腾950 AIV 直驱 URMA 的 SHMEM 跨 PE 通信实践",
+        "desc": "AIV 在 Device 侧构造 WQE，借助 URMA 与 SHMEM 完成跨 PE 远端写和通知，减少 Host 往返",
+        "date": "2026.7",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/ascend950_aiv_urma_shmem_communication"
+      },
+      {
+        "title": "多 Vendor 自定义算子并行编译实践",
+        "desc": "统一调度多个独立 Vendor 子工程，并行完成算子编译、打包和产物隔离",
+        "date": "2026.7",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/multi_vendor_operator_parallel_compilation"
+      },
+      {
+        "title": "TileLang 与 xLLM 驱动 Qwen3.5 昇腾算子适配",
+        "desc": "以 TileLang Python DSL 为开发入口，结合 xLLM 完成 Qwen3.5 算子适配",
+        "date": "2026.7",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/tilelang_xllm_qwen35_operator_adaptation"
+      },
+      {
+        "title": "基于 PyPTO 与 Agent，2 周完成模型 QAT 算子开发与优化",
+        "desc": "PyPTO 张量 API + Agent 辅助编程，2 周完成 QAT 算子功能开发、三大调优与整网接入",
+        "date": "2026.7",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/pypto_agent_qat_operator_development"
+      },
+      {
+        "title": "GroupedMatmul MX 量化矩阵乘深度性能优化实践",
+        "desc": "三种负载均衡、scalar 优化、私有格式搬运、双页表与 3-Buffer 等 GMM MX 优化实践",
+        "date": "2026.6",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "量化",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/grouped_matmul_mx_optimization"
+      },
+      {
+        "title": "DSA 算子开源共建之路",
+        "desc": "围绕 DSA 长序列训练算子 FP32 支持，从需求到反向贡献 ops-transformer 社区",
+        "date": "2026.6",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "训练"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/dsa_operator_open_source_contribution"
+      },
+      {
+        "title": "Ascend 950 RmsNormQuant 算子分阶段优化",
+        "desc": "Gamma 预加载、多核并行、寄存器数据流、Double Buffer 与二分累加优化",
+        "date": "2026.5",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "量化",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/ascend950_rmsnormquant_optimization"
+      },
+      {
+        "title": "MoE Dispatch 与 Combine 算子优化",
+        "desc": "跨 Rank 通信去重、本地加权合并、AIV 直驱 RDMA 与多流并行",
+        "date": "2026.5",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "通信",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/moe_dispatch_combine_optimization"
+      },
+      {
+        "title": "MX 量化矩阵乘性能优化",
+        "desc": "结合 SWAT、尾轮负载均衡和 UnitFlag 提升流水并行效率",
+        "date": "2026.5",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "量化",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/mx_quantized_matmul_optimization"
+      },
+      {
+        "title": "Scalar 对 NPU 算子性能的影响与优化",
+        "desc": "从寄存器 Spill、I-Cache、指针解引用等角度分析 ScalarBound 并给出优化方法",
+        "date": "2026.5",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/scalar_npu_operator_performance_optimization"
+      },
+      {
+        "title": "TileLang-Ascend 算子性能优化",
+        "desc": "流水级数、核间同步、数据切分和调试分析方面的优化方法",
+        "date": "2026.5",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/tilelang_ascend_operator_optimization"
+      },
+      {
+        "title": "DumpTensor 定位算子计算异常",
+        "desc": "利用 DumpTensor 观察 GM、UB、L1 中间数据，逐步定位结果异常",
+        "date": "2026.4",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/dumptensor_operator_debugging"
+      },
+      {
+        "title": "AICPU 点对点通信算子开发",
+        "desc": "基于 AICPU+TS 实现 HCCL 自定义 Send/Recv 算子",
+        "date": "2026.2",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/hccl_custom_operator_aicpu_p2p"
+      },
+      {
+        "title": "AICPU Tiling 下沉编程",
+        "desc": "Tiling 计算下沉到 AICPU，减少 Host 与 Device 交互",
+        "date": "2025.12",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/aicpu_tiling_sink"
+      },
+      {
+        "title": "Ascend C RTC 即时编译",
+        "desc": "运行时按 shape 即时编译，兼顾性能与迭代灵活性",
+        "date": "2025.12",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "Ascend C",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/ascendc_rtc_compilation"
+      },
+      {
+        "title": "DeepXTrace 快慢卡在线检测",
+        "desc": "MOE 推理集群轻量级快慢卡诊断，分钟级定位",
+        "date": "2025.12",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "推理"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/deepxtrace_moe_slow_card_detection"
+      },
+      {
+        "title": "HCCL ReduceScatter 精度优化",
+        "desc": "开源 ReduceScatter 精度增强改造",
+        "date": "2025.12",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "通信",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/hccl_reducescatter_high_precision_redevelopment"
+      },
+      {
+        "title": "MIX 算子开发贡献",
+        "desc": "矩阵化重构 RoPE，落地首个开源 MIX 算子",
+        "date": "2025.12",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/transformer_experimental_mix_operator"
+      },
+      {
+        "title": "CrossEntropyLoss 与 Zloss 融合",
+        "desc": "损失函数融合，MoE 场景端到端 5.2% 效率提升",
+        "date": "2025.11",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/cross_entropy_zloss_fusion"
+      },
+      {
+        "title": "算子 Kernel 直调编程",
+        "desc": "异构混合编程，简化编译部署，降低开发门槛",
+        "date": "2025.11",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/kernel_direct_call_programming"
+      },
+      {
+        "title": "TilingKey 模板化编程",
+        "desc": "统一多场景算子管理，减少 icache miss",
+        "date": "2025.11",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/tilingkey_template_programming"
+      },
+      {
+        "title": "Ascend C 矩阵乘接口选型指南",
+        "desc": "矩阵乘 API 接口对比与选型建议",
+        "date": "2025.10",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "Ascend C"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/ascend_c_mmad_selection_guide"
+      },
+      {
+        "title": "msSanitizer 异常检测工具",
+        "desc": "单算子异常检测，定位内存访问、数据竞争与同步问题",
+        "date": "2025.10",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/ms_sanitizer"
+      },
+      {
+        "title": "NDDMA 多维数据搬运",
+        "desc": "多维 DMA 搬运与 Padding、Transpose、Broadcast、Slice 变换",
+        "date": "2025.10",
+        "category": "算子",
+        "tags": [
+          "算子"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/nddma_introduction"
+      },
+      {
+        "title": "Regbase 编程范式",
+        "desc": "从向量加法理解寄存器级编程与底层性能优化",
+        "date": "2025.10",
+        "category": "算子",
+        "tags": [
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/operator/regbase_vec_add"
+      },
+      {
+        "title": "AOT SuperKernel 图执行优化",
+        "desc": "融合任务并减少启动、调度等待和算子间流水开销",
+        "date": "2026.7",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/aot_superkernel_graph_execution"
+      },
+      {
+        "title": "LongCat-Flash-Lite 昇腾推理优化",
+        "desc": "N-gram Embedding 与 EAGLE3 投机解码，结合 SuperKernel 提升推理效率",
+        "date": "2026.6",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/longcat_flash_lite_inference_optimization"
+      },
+      {
+        "title": "星火大模型昇腾集群吞吐优化",
+        "desc": "CANN DSA 算子将长上下文 Attention 动态稀疏化，128K 场景约 4.5 倍 Decode 提升",
+        "date": "2026.6",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/spark_model_cluster_throughput_optimization"
+      },
+      {
+        "title": "TensorFlow 与 AutoFuse 推荐模型融合",
+        "desc": "打通 TensorFlow 到 Ascend IR 与 AutoFuse 自动融合链路",
+        "date": "2026.5",
+        "category": "推理",
+        "tags": [
+          "推理"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/tensorflow_autofuse_recommendation_fusion"
+      },
+      {
+        "title": "AutoFuse 与 TorchInductor 的 DeepSeek 融合",
+        "desc": "扩展 TorchInductor NPU Codegen，将 Loop IR 转 Ascend IR 接入 AutoFuse",
+        "date": "2026.4",
+        "category": "推理",
+        "tags": [
+          "推理"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/autofuse_torchinductor_deepseek_fusion"
+      },
+      {
+        "title": "NPU DeepSeek-V4 推理优化",
+        "desc": "稀疏 Attention 与 mHC 结构，结合融合算子、上下文并行、量化与多流并行",
+        "date": "2026.4",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "量化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/deepseek_v4_npu_inference_optimization"
+      },
+      {
+        "title": "DeepSeek V4 昇腾超节点支持",
+        "desc": "昇腾950 与 A3 超节点适配，含融合 Kernel、多流并行、量化与自动融合",
+        "date": "2026.4",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "量化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/deepseek_v4_supernode_support"
+      },
+      {
+        "title": "SALS 长序列推理优化",
+        "desc": "稀疏 Token 选择、SFAA 计算、离散访存、Preload 流水和 AICPU Tiling 优化",
+        "date": "2026.4",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/sals_long_sequence_inference"
+      },
+      {
+        "title": "xLLM 大模型推理性能优化",
+        "desc": "图融合、多流并行、投机推理和动态负载均衡优化 Qwen/DeepSeek/ChatGLM",
+        "date": "2026.4",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/xllm_inference_performance_optimization"
+      },
+      {
+        "title": "HIXL 快速适配 NIXL 昇腾后端",
+        "desc": "基于 NIXL 插件架构将 HIXL 点对点通信映射为昇腾后端",
+        "date": "2026.3",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/hixl_nixl_ascend_backend"
+      },
+      {
+        "title": "Overlap Scheduling 吞吐优化",
+        "desc": "CPU 与 NPU 执行重叠，TPS 提升约 70%",
+        "date": "2026.3",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "训练",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/overlap_scheduling_throughput_optimization"
+      },
+      {
+        "title": "HIXL FabricMem 高性能 KV Cache 传输",
+        "desc": "超节点 DRAM 统一编址与 HCCS/SDMA 单边传输，提供高带宽 FabricMem 通道",
+        "date": "2026.2",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "通信",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/hixl_fabricmem_kv_cache_transfer"
+      },
+      {
+        "title": "npugraph_ex 第三方框架集成",
+        "desc": "图编译与编译缓存能力接入，降低冷启动耗时",
+        "date": "2026.2",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "图引擎"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/npugraph_ex_third_party_framework_integration"
+      },
+      {
+        "title": "DeepSeek-R1 SuperPoD 推理优化",
+        "desc": "全栈协同，TTFT<2s、TPOT<50ms，608 QPM",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/deepseek_r1_superpod_inference_optimization"
+      },
+      {
+        "title": "HIXL、Mooncake 与 vLLM KV Cache 池化",
+        "desc": "KV Cache 池化 + D2D/H2H 传输，降低 TTFT",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/hixl_mooncake_vllm_kv_cache_pooling"
+      },
+      {
+        "title": "HIXL RL 长尾时延优化",
+        "desc": "PD 分离与高效传输，缓解千卡集群长尾",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "训练",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/hixl_rl_tail_latency_optimization"
+      },
+      {
+        "title": "LongCat-Flash SuperPod 推理优化",
+        "desc": "多流并发 + 控核 + SuperKernel，TPOT 10ms",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/longcat_flash_superpod_inference_optimization"
+      },
+      {
+        "title": "npugraph_ex 图模式优化",
+        "desc": "aclGraph 图捕获与重放，减少 Host 下发",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "图引擎",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/npugraph_ex_aclgraph_graph_mode"
+      },
+      {
+        "title": "torch_npu IPC 特性",
+        "desc": "跨进程共享设备内存，节省显存",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/torch_npu_ipc"
+      },
+      {
+        "title": "TorchAir 自定义 FX Pass",
+        "desc": "多流并行自动图变换，减少适配代码",
+        "date": "2025.12",
+        "category": "推理",
+        "tags": [
+          "推理"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/torchair_fx_pass_multi_stream"
+      },
+      {
+        "title": "SGLang、Mooncake 与 HIXL PD 分离",
+        "desc": "加速 PD 分离 D2D 特性落地",
+        "date": "2025.11",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "通信"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/sglang_mooncake_hixl_pd_separation_d2d"
+      },
+      {
+        "title": "SuperKernel 技术综述",
+        "desc": "整网编译为大算子，性能再提升 10%-20%",
+        "date": "2025.11",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/superkernel_inference_acceleration"
+      },
+      {
+        "title": "vLLM-Ascend 推理优化",
+        "desc": "PagedAttention + 昇腾适配，提升吞吐",
+        "date": "2025.11",
+        "category": "推理",
+        "tags": [
+          "推理",
+          "算子",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/inference/vllm_ascend_inference_optimization"
+      },
+      {
+        "title": "基于昇腾集群的词元星火 RL 优化实践",
+        "desc": "MoE 专家负载均衡、P/D 两阶段采样、统一 KVStore 与 Decode 动态调度，推理加速 30%",
+        "date": "2026.9",
+        "category": "训练",
+        "tags": [
+          "训练",
+          "推理",
+          "性能优化"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/training/token_spark_rl_optimization"
+      },
+      {
+        "title": "AReaL 全异步 RL 训练",
+        "desc": "全异步 RL + Single Controller，解耦式 Agentic RL",
+        "date": "2026.3",
+        "category": "训练",
+        "tags": [
+          "训练"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/training/areal_async_rl_training"
+      },
+      {
+        "title": "FlashRecovery 训练故障恢复",
+        "desc": "降低检查点 I/O 与回滚重算损失",
+        "date": "2025.12",
+        "category": "训练",
+        "tags": [
+          "训练"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/training/flashrecovery_training_fault_recovery"
+      },
+      {
+        "title": "SAM 投机解码 RL 训练",
+        "desc": "无辅助模型 SAM 投机解码，超 35% 长尾加速",
+        "date": "2025.12",
+        "category": "训练",
+        "tags": [
+          "训练"
+        ],
+        "path": "https://gitcode.com/cann/cann-learning-hub/tree/master/blogs/training/sam_speculative_decoding_rl_training"
+      }
+    ],
+    "blogTotal": 54,
+    "note": "技术博客按最后更新时间收录，点击卡片前往 GitCode 阅读原文。"
+  },
+  "ecosystem": [
+    {
+      "title": "cann-learning-hub（本仓）",
+      "desc": "系列教程 + 快速上手 + 参考实践 + 技术博客",
+      "url": "",
+      "badge": " 学"
+    },
+    {
+      "title": "CANNJudge",
+      "desc": "开放题库，Ascend C 算子编程在线刷题，实时评测",
+      "url": "https://cannjudge.cn",
+      "badge": " 练"
+    },
+    {
+      "title": "CANNLab",
+      "desc": "任意 CANN 代码仓一键启动 NPU 环境（初始 100 小时，积分可兑换时长）",
+      "url": "https://gitcode.com/org/cann/cannlab",
+      "badge": " 练"
+    },
+    {
+      "title": "CANN 大赛专区",
+      "desc": "官方/社区大赛报名入口",
+      "url": "https://competition.gitcode.com/competition?type=cann",
+      "badge": "🏆 赛"
+    }
+  ],
+  "contribution": {
+    "intro": "欢迎贡献教程、文档与案例！请阅读 贡献指南，并前往 cann/community 了解社区行为准则与 CLA 签署流程。",
+    "channels": [
+      {
+        "title": "提问 / 反馈 Bug",
+        "url": "https://gitcode.com/cann/cann-learning-hub/issues"
+      },
+      {
+        "title": "交流讨论",
+        "url": "https://gitcode.com/cann/cann-learning-hub/discussions"
+      },
+      {
+        "title": "技术专栏",
+        "url": "https://gitcode.com/cann/cann-learning-hub/wiki"
+      }
+    ],
+    "guide": "https://gitcode.com/cann/cann-learning-hub/blob/master/CONTRIBUTING.md",
+    "community": "https://gitcode.com/cann/community",
+    "issues": "https://gitcode.com/cann/cann-learning-hub/issues",
+    "discussions": "https://gitcode.com/cann/cann-learning-hub/discussions",
+    "wiki": "https://gitcode.com/cann/cann-learning-hub/wiki"
+  },
+  "links": {
+    "repo": "https://gitcode.com/cann/cann-learning-hub",
+    "issues": "https://gitcode.com/cann/cann-learning-hub/issues",
+    "discussions": "https://gitcode.com/cann/cann-learning-hub/discussions",
+    "wiki": "https://gitcode.com/cann/cann-learning-hub/wiki",
+    "guide": "https://gitcode.com/cann/cann-learning-hub/blob/master/CONTRIBUTING.md",
+    "community": "https://gitcode.com/cann/community",
+    "judge": "https://cannjudge.cn",
+    "lab": "https://gitcode.com/org/cann/cannlab",
+    "competition": "https://competition.gitcode.com/competition?type=cann",
+    "pathSkill": "downloads/cann-learning-journey-gitcode.zip"
+  },
+  "sections": {
+    "teachingIntro": "以原子课程为基础积木，支撑启航营、传统学科课程、CANN 品牌课程与教材四大课程形态，覆盖从短期集训到高校学分课的完整教学路径。",
+    "materialsIntro": "行业与科研实战案例，持续收录 CANN 实践与科研成果"
+  }
+}

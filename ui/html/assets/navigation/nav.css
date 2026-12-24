@@ -1,0 +1,178 @@
+/* Shared Ascend C / Learning Hub header. Keep the hero behind the sticky bar. */
+:root {
+  --nav-height: 48px;
+  --nav-name-size: 18px;
+  --nav-icon-size: 16px;
+  --nav-icon-gap: 6px;
+}
+@media (min-width: 1920px) {
+  :root {
+    --nav-height: 64px;
+    --nav-name-size: 20px;
+    --nav-icon-size: 18px;
+    --nav-icon-gap: 8px;
+  }
+}
+.cann-nav {
+  --nav-ink: #3b3e55;
+  --nav-ink-strong: #252b3a;
+  --nav-title: #000;
+  --nav-surface: #fff;
+  --nav-divider: rgb(0 0 0 / 10%);
+  --nav-border: rgb(0 0 0 / 25%);
+  --nav-muted: rgb(0 0 0 / 40%);
+  --nav-line: #e0e3ea;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 80;
+  height: var(--nav-height);
+  background: transparent;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+[data-theme="dark"] .cann-nav {
+  --nav-ink: #e6e8f7;
+  --nav-ink-strong: var(--nav-ink);
+  --nav-title: #fff;
+  --nav-surface: #20232b;
+  --nav-divider: #ffffff38;
+  --nav-border: #ffffff52;
+  --nav-muted: #bac0cf;
+  --nav-line: #ffffff24;
+}
+.cann-nav.is-scrolled, .cann-nav:has(.primary-nav.open) { background: var(--nav-surface); }
+.cann-nav.is-scrolled { box-shadow: 0 1px 0 var(--nav-line); }
+.cann-nav .nav-shell {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 60px;
+  column-gap: 48px;
+}
+.cann-nav .brand {
+  display: flex;
+  align-items: center;
+  color: var(--nav-title);
+  font: 550 var(--nav-name-size)/28px var(--font);
+}
+.cann-nav .brand img { display: block; width: 54px; height: auto; margin-inline: 2px; }
+.cann-nav .brand-name { display: flex; align-items: center; }
+.cann-nav .brand-name::before {
+  display: block;
+  content: "";
+  width: 1px;
+  height: 16px;
+  margin: 0 16px 0 14px;
+  background: var(--nav-divider);
+}
+.cann-nav .primary-nav { display: flex; align-self: stretch; gap: clamp(14px, 6vw - 54px, 30px); }
+.cann-nav .primary-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nav-icon-gap);
+  color: var(--nav-ink);
+  font: 600 14px/22px var(--font);
+}
+.cann-nav .primary-nav a[aria-current] { color: var(--nav-ink-strong); }
+@media (hover: hover) {
+  .cann-nav .primary-nav a[data-nav]:hover { color: var(--nav-ink-strong); }
+}
+.cann-nav [data-nav]::before {
+  content: "";
+  flex: none;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
+  background: var(--nav-icon) center / contain no-repeat;
+}
+.cann-nav [data-nav]:is(:hover, :focus-visible, [aria-current])::before { background-image: var(--nav-active); }
+.cann-nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 0;
+  background: currentColor;
+}
+.cann-nav [data-nav="home"]       { --nav-icon: url(home.svg);       --nav-active: url(home-active.svg); }
+.cann-nav [data-nav="guide"]      { --nav-icon: url(guide.svg);      --nav-active: url(guide-active.svg); }
+.cann-nav [data-nav="api"]        { --nav-icon: url(api.svg);        --nav-active: url(api-active.svg); }
+.cann-nav [data-nav="overview"]   { --nav-icon: url(overview.svg);   --nav-active: url(overview-active.svg); }
+.cann-nav [data-nav="learn"]      { --nav-icon: url(learn.svg);      --nav-active: url(learn-active.svg); }
+.cann-nav [data-nav="teach"]      { --nav-icon: url(teach.svg);      --nav-active: url(teach-active.svg); }
+.cann-nav [data-nav="contribute"] { --nav-icon: url(contribute.svg); --nav-active: url(contribute-active.svg); }
+.cann-nav [data-nav="materials"]  { --nav-icon: url(materials.svg);  --nav-active: url(materials-active.svg); }
+
+.cann-nav .nav-tools { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.cann-nav .nav-tools button { color: var(--nav-title); font: 400 14px/22px var(--font); cursor: pointer; }
+.cann-nav .nav-tools .search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 160px;
+  height: 32px;
+  border: 1px solid var(--nav-border);
+  border-radius: 40px;
+  background: transparent;
+  padding: 0 16px;
+  margin: 0;
+  color: var(--nav-muted);
+}
+.cann-nav .search-trigger svg { width: 16px; height: 16px; color: var(--nav-ink); }
+.cann-nav .nav-tools .search-trigger:hover { border-color: var(--nav-ink); color: var(--nav-ink); }
+.cann-nav .nav-tools .support-trigger {
+  width: 46px;
+  text-align: left;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+}
+.cann-nav .support-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cann-nav .theme, .cann-nav .mobile-menu-trigger {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+.cann-nav .nav-tools :is(.theme, .mobile-menu-trigger):hover { background: var(--nav-divider); }
+.cann-nav .mobile-menu-trigger, .cann-nav .primary-nav .mobile-source { display: none; }
+
+@media (max-width: 1759px) {
+  .cann-nav .nav-shell { padding-inline: 40px; }
+}
+@media (max-width: 1279px) {
+  .cann-nav .nav-shell { padding-inline: 20px; }
+}
+@media (max-width: 1080px) {
+  .cann-nav .nav-tools { gap: 10px; }
+  .cann-nav .nav-tools .search-trigger { width: 34px; height: 34px; padding: 0; justify-content: center; border: 0; }
+  .cann-nav .search-trigger > span:last-child { display: none; }
+  .cann-nav .search-trigger svg { width: 19px; height: 19px; }
+}
+@media (max-width: 900px) {
+  .cann-nav .nav-shell { padding-inline: 16px; gap: 8px; }
+  .cann-nav .mobile-menu-trigger { display: inline-flex; }
+  .cann-nav .primary-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 6px 16px 14px;
+    background: var(--nav-surface);
+    box-shadow: 0 10px 18px #2027420a;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+  }
+  .cann-nav .primary-nav.open { display: block; }
+  .cann-nav .primary-nav a, .cann-nav .primary-nav .mobile-source { display: flex; width: fit-content; min-height: 44px; }
+  .cann-nav .nav-tools .support-trigger { width: auto; }
+}
+@media (max-width: 540px) {
+  .cann-nav .nav-shell { padding-inline: 12px 4px; }
+  .cann-nav .brand img { width: 46px; }
+  .cann-nav .brand-name::before { margin-inline: 8px; }
+  .cann-nav .nav-tools { gap: clamp(0px, 10vw - 32px, 6px); }
+}

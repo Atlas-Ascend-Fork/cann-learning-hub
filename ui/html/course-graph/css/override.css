@@ -1,0 +1,7 @@
+/* 站点适配：不引入 HarmonyOS 字体包；面板移到右侧；图例挪到左下 */
+body, button, input, textarea { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+
+.panel { left: auto; right: 24px; }
+.panel.collapsed { transform: translateX(420px); }
+.panel-open { left: auto; right: 24px; }
+.legend { left: 24px; top: 1024px; }
