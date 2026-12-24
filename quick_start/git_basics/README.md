@@ -6,7 +6,7 @@
 
 | 序号 | 课程 | 内容概要 |
 |:----:|------|---------|
-| 1 | [Git 简介与版本控制基础](./01_git_intro.ipynb) | 版本控制概念 → Git 诞生与核心特点 → 三个区域（办公桌/文件篮/档案柜） → Linux 安装与首次配置 |
+| 1 | [Git 简介与版本控制基础](./01_git_intro.ipynb) | 版本控制概念 → Git 诞生与核心特点 → 三个区域（办公桌/文件篮/档案柜） → Linux / Windows 安装与首次配置 |
 | 2 | [Git 本地基本操作](./02_git_local.ipynb) | 仓库准备 → add/status → commit（Conventional Commits、Co-authored-by） → log → diff → 撤销操作 → .gitignore |
 | 3 | [分支管理](./03_git_branch.ipynb) | 分支本质（核心原理 + 书签三步图解） → 创建/切换/删除 → 分支模型与最佳实践 |
 | 4 | [远程仓库协作](./04_git_remote.ipynb) | 远程仓库概念 → HTTPS/SSH 克隆 → remote 管理 → push/pull/fetch → 跟踪分支 → 同步 upstream |
@@ -68,9 +68,10 @@ git push -u origin <branch>     # 推到自己的 fork
 
 1. 按顺序学习：概念（第 1 课）→ 本地操作（第 2-3 课）→ 远程协作（第 4 课）→ PR 实战（第 6 课）
 2. 第 2-4、6 课穿插可执行代码 cell，建议在 Notebook 环境中逐个运行体验
-3. 第 5 课是指令速查表，不必通读——收藏它，用到时查阅
-4. 第 6 课是重头戏，建议结合实际的 GitCode 仓库完整走一遍
-5. 学完后，推荐向 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub) 提交一个练手 PR（如修复文档错别字）
+3. Windows 用户：先按第 1 课 3.1 安装 Git for Windows；建议使用 Git Bash 执行命令行练习。Notebook cell 中的 `!` 是 Jupyter 语法，在本地终端执行时请去掉。
+4. 第 5 课是指令速查表，不必通读——收藏它，用到时查阅
+5. 第 6 课是重头戏，建议结合实际的 GitCode 仓库完整走一遍
+6. 学完后，推荐向 [cann-learning-hub](https://gitcode.com/cann/cann-learning-hub) 提交一个练手 PR（如修复文档错别字）
 
 ## 目录结构
 
