@@ -166,4 +166,4 @@ https://gitcode.com/cann/pypto-gym
 
 QAT算子目录：
 
-https://gitcode.com/cann/pypto-gym/tree/master/src/pypto_gym/ops/pypto_tensor/qat
+https://gitcode.com/cann/pypto-gym/tree/master/ops/pypto_tensor/qat

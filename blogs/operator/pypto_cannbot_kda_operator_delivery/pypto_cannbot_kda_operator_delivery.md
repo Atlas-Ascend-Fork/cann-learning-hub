@@ -144,7 +144,7 @@ Agent 在核内优化阶段完成了这一优化改写：将 M=1 的 matmul 修�
 
 KDA 算子源码：
 
-https://gitcode.com/cann/pypto-gym/tree/master/src/pypto_gym/ops/pypto_tensor/ling_3_0_flash
+https://gitcode.com/cann/pypto-gym/tree/master/ops/pypto_tensor/ling_3_0_flash
 
 PyPTO 仓库：
 
