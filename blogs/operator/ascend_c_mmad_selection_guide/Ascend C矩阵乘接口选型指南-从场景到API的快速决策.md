@@ -87,4 +87,4 @@ LoadData3DV2支持更灵活的分块配置，对于大尺寸矩阵的分块加�
 ## 总结
 Ascend C的矩阵乘接口虽然看起来很多，但其实都是围绕硬件特性做的场景化封装，不用死记硬背。核心原则就一个：**能用硬件原生实现的特性，就不要自己用软件实现**，这样才能最大化发挥Ascend硬件的性能优势，还能少写很多代码。
 
-> 本文参考Ascend C官方样例集（https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/02_features/03_basic_api/01_matrix_compute/README.md）编写，所有样例均可直接运行验证。
+> 本文参考Ascend C官方样例集（<https://gitcode.com/cann/asc-devkit/blob/master/examples/01_simd_cpp_api/03_basic_api/03_matrix_compute/README.md>）编写，所有样例均可直接运行验证。
