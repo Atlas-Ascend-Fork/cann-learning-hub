@@ -5,6 +5,9 @@
 
 #include <chrono>
 #include <cmath>
+#include <cctype>
+#include <cerrno>
+#include <climits>
 #include <cstdlib>
 #include <filesystem>
 #include <stdexcept>
@@ -82,7 +85,17 @@ bool XyceLinearSolverAdapter::prepare(const XyceSparseMatrixAdapter& matrix, std
     device_->matrix.rows=source.rows;device_->matrix.cols=source.cols;
     device_->matrix.row_ptr=source.row_ptr;device_->matrix.col_idx=source.col_idx;device_->matrix.values=source.values;
     device_->partitions=dis_gmres::partition_rows(device_->matrix,1,false);
-    const int device_id = std::getenv("DEVICE_ID") ? std::stoi(std::getenv("DEVICE_ID")) : 0;
+    int device_id = 0;
+    const char* device_env = std::getenv("DEVICE_ID");
+    if (device_env != nullptr && device_env[0] != '\0' &&
+        std::isspace(static_cast<unsigned char>(device_env[0])) == 0) {
+        errno = 0;
+        char* end = nullptr;
+        const long parsed = std::strtol(device_env, &end, 10);
+        if (errno == 0 && end != device_env && *end == '\0' && parsed >= 0L && parsed <= INT_MAX) {
+            device_id = static_cast<int>(parsed);
+        }
+    }
     return device_->communicator.initialize(device_id,0,1,"",error);
 #endif
 }

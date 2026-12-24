@@ -6,6 +6,9 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cctype>
+#include <cerrno>
+#include <climits>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -40,7 +43,17 @@ struct Options {
 
 int environment_integer(const char* name, int fallback) {
   const char* value = std::getenv(name);
-  return value ? std::stoi(value) : fallback;
+  if (value == nullptr || value[0] == '\0' ||
+      std::isspace(static_cast<unsigned char>(value[0])) != 0) {
+    return fallback;
+  }
+  errno = 0;
+  char* end = nullptr;
+  const long parsed = std::strtol(value, &end, 10);
+  if (errno != 0 || end == value || *end != '\0' || parsed < 0L || parsed > INT_MAX) {
+    return fallback;
+  }
+  return static_cast<int>(parsed);
 }
 
 void print_usage() {
